@@ -1,0 +1,1303 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,float,afterpage,needspace,placeins}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc}
+\usepgfplotslibrary{fillbetween}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,
+  pdftitle={The Boyle-Handelman (1991) Spectral Conjecture Is True, and Its Trace Scaling Exponent Equals 1},
+  pdfauthor={Dave Goel}]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{conjecture}[proposition]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{example}[proposition]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\trunc}{trunc}
+\DeclareMathOperator{\GL}{GL}
+
+\title{\vspace{-1.8em}\textbf{The Boyle--Handelman (1991) Spectral Conjecture Is True, and Its Trace Scaling Exponent Equals 1}}
+\author{Dave Goel}
+\date{First version: December 7, 2026.\quad This version (1.15): December 8, 2026.}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+We prove the Boyle--Handelman (1991) spectral conjecture. Over every dense unital subring of the real numbers, a finite tuple of nonzero complex numbers is the nonzero spectrum of a primitive nonnegative matrix if and only if it satisfies the Perron, coefficients, and trace conditions; together with the Kim--Ormes--Roush theorem for the integers, this completes the conjecture for all unital subrings of the real numbers. Our proof is short, elementary, and division-free, yielding a direct new proof of Boyle and Handelman's real theorem alongside complete characterizations for irreducible periodic, nonnegative, and all-dimension realizations. Upgrading the construction gives an explicit polynomial dimension bound across all dense unital subrings and vanishing-trace patterns, exponentially improving Laffey's bound and matching the Johnson--Loewy--London lower bound to pin the universal trace scaling exponent to $1$.
+\end{abstract}
+
+\vspace*{-0.4em}
+\section{Introduction}
+\label{sec:intro}
+
+\afterpage{
+\begin{figure}[p]
+  \centering
+  \resizebox{\textwidth}{!}{\begin{tikzpicture}[font=\small, >=Stealth]
+  \definecolor{priorFill}{RGB}{190,224,198}
+  \definecolor{priorDraw}{RGB}{90,142,102}
+  \definecolor{openFill}{RGB}{248,250,252}
+  \definecolor{openDraw}{RGB}{84,94,110}
+  \definecolor{newFill}{RGB}{16,112,58}
+  \definecolor{newDraw}{RGB}{8,66,34}
+  \definecolor{starGreen}{RGB}{30,210,96}
+  \definecolor{priorRed}{RGB}{236,162,162}
+  \definecolor{priorRedDraw}{RGB}{176,88,88}
+  \definecolor{newRed}{RGB}{192,38,38}
+  \definecolor{newRedDraw}{RGB}{125,18,18}
+
+  \node[anchor=west, font=\normalsize\bfseries] at (0.35, 11.15)
+    {(a) Complete resolution of the Boyle--Handelman (1991) Spectral Conjecture (Theorem~1)};
+
+  \def\colW{2.24}
+  \def\rowH{0.96}
+  \def\leftX{3.85}
+  \def\rightX{11.95}
+  \def\topY{9.65}
+  \pgfmathsetmacro{\gridTop}{\topY - 0.44}
+
+  \node[font=\small\bfseries, fill=openFill, draw=openDraw, rounded corners=2pt,
+        minimum width=6.72cm, minimum height=0.50cm]
+        at (\leftX + 1.5*\colW, \topY + 0.74) {BEFORE (1991--2026)};
+  \node[font=\small\bfseries, text=white, fill=newFill, draw=newDraw, rounded corners=2pt,
+        minimum width=6.72cm, minimum height=0.50cm]
+        at (\rightX + 1.5*\colW, \topY + 0.74) {AFTER (This paper, Theorem~1)};
+
+  \draw[->, line width=2.2pt, newFill] (\leftX + 3*\colW + 0.24, \gridTop - 2.5*\rowH)
+        -- (\rightX - 0.24, \gridTop - 2.5*\rowH);
+  \node[font=\scriptsize\bfseries, text=newDraw, align=center]
+        at (0.5*\leftX + 1.5*\colW + 0.5*\rightX, \gridTop - 2.5*\rowH + 0.40) {Thm.~1};
+
+  \foreach \baseX in {\leftX, \rightX} {
+    \node[anchor=center, font=\scriptsize\bfseries, align=center] at (\baseX + 0.5*\colW, \topY + 0.04) {$s_1 > 0$};
+    \node[anchor=center, font=\scriptsize\bfseries, align=center] at (\baseX + 1.5*\colW, \topY + 0.04) {$s_1 = 0$,\\$s_{n\ge 2} > 0$};
+    \node[anchor=center, font=\scriptsize\bfseries, align=center] at (\baseX + 2.5*\colW, \topY + 0.04) {$s_1 = 0$,\\$\exists\, n \ge 2:\, s_n = 0$};
+  }
+
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (\leftX - 0.18, \gridTop - 0.5*\rowH)
+    {$\mathcal{R} = \mathbb{R}$};
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (\leftX - 0.18, \gridTop - 1.5*\rowH)
+    {$\mathcal{R} = \mathbb{Z}$};
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (\leftX - 0.18, \gridTop - 2.5*\rowH)
+    {Dense $\mathcal{R} \subseteq \mathbb{Q}$\\{\normalfont\scriptsize (e.g.\ $\mathbb{Z}[1/2],\,\mathbb{Q}$)}};
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (\leftX - 0.18, \gridTop - 3.5*\rowH)
+    {Irrational $\mathcal{R} \supseteq \mathbb{Q}$\\{\normalfont\scriptsize (e.g.\ $\mathbb{Q}(\sqrt{2}),\,\mathbb{Q}[\pi]$)}};
+  \node[anchor=east, align=right, font=\footnotesize\bfseries] at (\leftX - 0.18, \gridTop - 4.5*\rowH)
+    {Irrational $\mathcal{R} \not\supseteq \mathbb{Q}$\\{\normalfont\scriptsize (e.g.\ $\mathbb{Z}[\sqrt{2}],\,\mathbb{Z}[2\sqrt{10}]$)}};
+
+  \foreach \baseX in {\leftX, \rightX} {
+    \fill[priorFill, draw=priorDraw, line width=0.65pt]
+      (\baseX, \gridTop - \rowH) rectangle (\baseX + 3*\colW, \gridTop);
+    \node[font=\footnotesize, text=black!85] at (\baseX + 1.5*\colW, \gridTop - 0.5*\rowH)
+      {Boyle--Handelman (1991)};
+
+    \fill[priorFill, draw=priorDraw, line width=0.65pt]
+      (\baseX, \gridTop - 2*\rowH) rectangle (\baseX + 3*\colW, \gridTop - \rowH);
+    \node[font=\footnotesize, text=black!85] at (\baseX + 1.5*\colW, \gridTop - 1.5*\rowH)
+      {Kim--Ormes--Roush (2000)};
+
+    \fill[priorFill, draw=priorDraw, line width=0.65pt]
+      (\baseX, \gridTop - 3*\rowH) rectangle (\baseX + 3*\colW, \gridTop - 2*\rowH);
+    \node[font=\footnotesize, text=black!85] at (\baseX + 1.5*\colW, \gridTop - 2.5*\rowH)
+      {KOR (2000) scaling};
+
+    \fill[priorFill, draw=priorDraw, line width=0.65pt]
+      (\baseX, \gridTop - 5*\rowH) rectangle (\baseX + \colW, \gridTop - 3*\rowH);
+    \node[font=\scriptsize, align=center, text=black!85] at (\baseX + 0.5*\colW, \gridTop - 4.0*\rowH)
+      {BH--Kim--\\Roush\\(1991)};
+
+    \fill[priorFill, draw=priorDraw, line width=0.65pt]
+      (\baseX + \colW, \gridTop - 4*\rowH) rectangle (\baseX + 2*\colW, \gridTop - 3*\rowH);
+    \node[font=\scriptsize, align=center, text=black!85] at (\baseX + 1.5*\colW, \gridTop - 3.5*\rowH)
+      {Laffey\\(2012)};
+  }
+
+  \fill[openFill]
+    (\leftX + 2*\colW, \gridTop - 4*\rowH) rectangle (\leftX + 3*\colW, \gridTop - 3*\rowH);
+  \fill[openFill]
+    (\leftX + \colW, \gridTop - 5*\rowH) rectangle (\leftX + 3*\colW, \gridTop - 4*\rowH);
+  \draw[openDraw, dashed, line width=1.15pt]
+    (\leftX + 2*\colW, \gridTop - 3*\rowH) -- (\leftX + 3*\colW, \gridTop - 3*\rowH)
+    -- (\leftX + 3*\colW, \gridTop - 5*\rowH) -- (\leftX + \colW, \gridTop - 5*\rowH)
+    -- (\leftX + \colW, \gridTop - 4*\rowH) -- (\leftX + 2*\colW, \gridTop - 4*\rowH) -- cycle;
+
+  \node[font=\footnotesize\bfseries, text=openDraw] at (\leftX + 2.5*\colW, \gridTop - 3.5*\rowH)
+    {Open (?)};
+  \node[font=\footnotesize\bfseries, text=openDraw, align=center] at (\leftX + 2.0*\colW, \gridTop - 4.5*\rowH)
+    {Open for 35 years (?)};
+
+  \fill[newFill]
+    (\rightX + 2*\colW, \gridTop - 4*\rowH) rectangle (\rightX + 3*\colW, \gridTop - 3*\rowH);
+  \fill[newFill]
+    (\rightX + \colW, \gridTop - 5*\rowH) rectangle (\rightX + 3*\colW, \gridTop - 4*\rowH);
+  \draw[newDraw, line width=1.15pt]
+    (\rightX + 2*\colW, \gridTop - 3*\rowH) -- (\rightX + 3*\colW, \gridTop - 3*\rowH)
+    -- (\rightX + 3*\colW, \gridTop - 5*\rowH) -- (\rightX + \colW, \gridTop - 5*\rowH)
+    -- (\rightX + \colW, \gridTop - 4*\rowH) -- (\rightX + 2*\colW, \gridTop - 4*\rowH) -- cycle;
+
+  \node[font=\footnotesize\bfseries, text=white] at (\rightX + 2.5*\colW, \gridTop - 3.5*\rowH)
+    {PROVED};
+  \node[font=\footnotesize\bfseries, text=white, align=center] at (\rightX + 2.0*\colW, \gridTop - 4.5*\rowH)
+    {NEWLY PROVED\\[-1pt]{\normalfont\scriptsize (Theorem~1)}};
+
+  \def\legYa{3.80}
+  \fill[priorFill, draw=priorDraw, line width=0.65pt] (3.85, \legYa) rectangle (4.30, \legYa+0.26);
+  \node[anchor=west, font=\scriptsize] at (4.42, \legYa+0.13) {Prior proved (1991--2012)};
+  \fill[openFill, draw=openDraw, dashed, line width=0.95pt] (8.95, \legYa) rectangle (9.40, \legYa+0.26);
+  \node[anchor=west, font=\scriptsize] at (9.52, \legYa+0.13) {Open before this paper (?)};
+  \fill[newFill, draw=newDraw, line width=0.75pt] (13.85, \legYa) rectangle (14.30, \legYa+0.26);
+  \node[anchor=west, font=\scriptsize] at (14.42, \legYa+0.13) {Newly proved (Theorem~1)};
+
+  \node[anchor=west, font=\normalsize\bfseries] at (0.35, 2.86)
+    {(b) The universal trace scaling exponent equals $1$ for every $k \ge 3$ (Theorem~2)};
+
+  \def\legYb{2.12}
+  \fill[priorRed, draw=priorRedDraw, line width=0.6pt] (1.15, \legYb) rectangle (1.56, \legYb+0.24);
+  \node[anchor=west, font=\scriptsize] at (1.66, \legYb+0.12) {Ruled out before this paper};
+  \fill[newRed, draw=newRedDraw, line width=0.6pt] (5.95, \legYb) rectangle (6.36, \legYb+0.24);
+  \node[anchor=west, font=\scriptsize] at (6.46, \legYb+0.12) {Ruled out by Theorem~2};
+  \fill[openFill, draw=black!75, line width=0.65pt] (10.30, \legYb) rectangle (10.71, \legYb+0.24);
+  \node[anchor=west, font=\scriptsize] at (10.81, \legYb+0.12) {Not ruled out};
+  \node[star, star points=5, star point ratio=2.25, fill=white, draw=none, inner sep=2.9pt]
+        at (13.48, \legYb+0.12) {};
+  \node[star, star points=5, star point ratio=2.25, fill=starGreen, draw=newDraw, line width=0.7pt, inner sep=2.1pt]
+        at (13.48, \legYb+0.12) {};
+  \node[anchor=west, font=\scriptsize\bfseries] at (13.74, \legYb+0.12) {Exact universal $\nu_*(k) = 1$ ($k \ge 3$)};
+
+  \begin{scope}[shift={(6.75, -2.75)}, x=2.50cm, y=1.32cm]
+    \def\xmin{0.0}
+    \def\xmax{4.55}
+
+    \fill[openFill, draw=openDraw, rounded corners=2pt, line width=0.8pt]
+      (-2.60, 1.19) rectangle (-1.86, 2.98);
+    \node[font=\footnotesize\bfseries, text=black!85, align=center]
+      at (-2.23, 2.085) {BEFORE\\[1pt]{\normalfont\scriptsize 1978--2012}};
+
+    \fill[newFill, draw=newDraw, rounded corners=2pt, line width=0.8pt]
+      (-2.60, 0.00) rectangle (-1.86, 0.60);
+    \node[font=\footnotesize\bfseries, text=white, align=center]
+      at (-2.23, 0.30) {AFTER\\[-1pt]{\normalfont\scriptsize This paper}};
+
+    \draw[black!30, dashed, line width=0.65pt] (-2.60, 0.895) -- (\xmax, 0.895);
+
+    \fill[priorRed] (\xmin, 2.38) rectangle (1.0, 2.98);
+    \fill[openFill] (1.0, 2.38) rectangle (\xmax, 2.98);
+    \shade[left color=openFill, right color=white] (\xmax - 0.36, 2.38) rectangle (\xmax + 0.04, 2.98);
+    \draw[black!75, line width=0.65pt] (\xmax - 0.36, 2.38) -- (\xmin, 2.38) -- (\xmin, 2.98) -- (\xmax - 0.36, 2.98);
+    \draw[black!45, dashed, line width=0.65pt] (\xmax - 0.36, 2.38) -- (\xmax, 2.38);
+    \draw[black!45, dashed, line width=0.65pt] (\xmax - 0.36, 2.98) -- (\xmax, 2.98);
+    \node[anchor=east, align=right, font=\footnotesize] at (\xmin - 0.10, 2.68)
+      {JLL (1978, 1981) \cite{LoewyLondon1978,Johnson1981},\\Boyle--Handelman (1991) \cite{BoyleHandelman1991}};
+    \node[font=\scriptsize, text=black!85] at (0.50, 2.68) {$\nu < 1$};
+    \node[font=\footnotesize, text=black!85] at (2.68, 2.68) {$1 \le \nu_*(k) \le \infty$ ($k \ge 3$; over $\mathbb{R}$, no poly.\ bound)};
+
+    \fill[priorRed] (\xmin, 1.19) rectangle (1.0, 1.79);
+    \fill[openFill] (1.0, 1.19) rectangle (3.0, 1.79);
+    \fill[priorRed] (3.0, 1.19) rectangle (\xmax, 1.79);
+    \shade[left color=priorRed, right color=white] (\xmax - 0.36, 1.19) rectangle (\xmax + 0.04, 1.79);
+    \draw[black!75, line width=0.65pt] (\xmax - 0.36, 1.19) -- (\xmin, 1.19) -- (\xmin, 1.79) -- (\xmax - 0.36, 1.79);
+    \draw[black!45, dashed, line width=0.65pt] (\xmax - 0.36, 1.19) -- (\xmax, 1.19);
+    \draw[black!45, dashed, line width=0.65pt] (\xmax - 0.36, 1.79) -- (\xmax, 1.79);
+    \node[anchor=east, align=right, font=\footnotesize] at (\xmin - 0.10, 1.49)
+      {Laffey (2012) \cite{Laffey2012}\\{\scriptsize ($\mathbb{Q}\subseteq\mathcal{R},\, s_{n\ge 2}>0$ only)}};
+    \node[font=\footnotesize, text=black!85] at (2.00, 1.49) {$1 \le \nu_*(3) \le 3$ (general $k$: $\le k$)};
+    \node[font=\scriptsize, text=black!80] at (3.68, 1.49) {$O(M_+^{-3})$};
+
+    \fill[priorRed] (\xmin, 0.00) rectangle (1.0, 0.60);
+    \fill[newRed] (1.0, 0.00) rectangle (\xmax, 0.60);
+    \shade[left color=newRed, right color=white] (\xmax - 0.36, 0.00) rectangle (\xmax + 0.04, 0.60);
+    \draw[black!85, line width=0.75pt] (\xmax - 0.36, 0.00) -- (\xmin, 0.00) -- (\xmin, 0.60) -- (\xmax - 0.36, 0.60);
+    \draw[black!50, dashed, line width=0.70pt] (\xmax - 0.36, 0.00) -- (\xmax, 0.00);
+    \draw[black!50, dashed, line width=0.70pt] (\xmax - 0.36, 0.60) -- (\xmax, 0.60);
+    \node[anchor=east, align=right, font=\footnotesize\bfseries] at (\xmin - 0.10, 0.30)
+      {Theorem~2\\{\normalfont\scriptsize (all dense unital $\mathcal{R}$, all $k \ge 2$)}};
+    \node[font=\footnotesize\bfseries, text=white] at (2.26, 0.30) {Theorem~2: $O(M_+^{-1})$ ($k \ge 2$)};
+
+    \draw[line width=1.6pt, black] (1.0, -0.34) -- (1.0, 3.16);
+    \draw[line width=1.1pt, black!75, dashed] (3.0, -0.34) -- (3.0, 0.00);
+    \draw[line width=1.1pt, black!75, dashed] (3.0, 0.60) -- (3.0, 1.96);
+
+    \node[above, font=\scriptsize\bfseries] at (1.0, 3.18) {JLL witness $\Lambda_\varepsilon$: $\nu_*(k) \ge 1$ ($k \ge 3$)};
+    \node[above, font=\scriptsize] at (3.0, 1.98) {Laffey $\nu_*(3) \le 3$};
+
+    \node[star, star points=5, star point ratio=2.25, fill=white, draw=none, inner sep=4.8pt]
+      at (1.0, 0.30) {};
+    \node[star, star points=5, star point ratio=2.25, fill=starGreen, draw=newDraw, line width=1.0pt, inner sep=3.4pt]
+      at (1.0, 0.30) {};
+    \node[anchor=north, font=\footnotesize\bfseries, text=newDraw]
+      at (1.0, -0.80) {$\nu_*(k) = 1$ (exact, all $k \ge 3$)};
+
+    \draw[->, line width=0.75pt] (\xmin, -0.34) -- (\xmax + 0.18, -0.34) node[right, font=\footnotesize] {$\nu$};
+    \foreach \v in {0, 1, 2, 3, 4} {
+      \draw (\v, -0.27) -- (\v, -0.41) node[below, font=\footnotesize] {$\v$};
+    }
+    \node[below, font=\footnotesize] at (4.42, -0.41) {$\cdots$};
+  \end{scope}
+\end{tikzpicture}}
+  \caption{\textbf{Before and after this paper.}
+  \emph{Panel (a):} Status of the Boyle--Handelman (1991) Spectral Conjecture across unital subrings $\mathcal{R} \subset \mathbb{R}$ and trace regimes. Prior work settled $\mathcal{R} = \mathbb{R}$, $\mathcal{R} \subseteq \mathbb{Q}$, $s_1 > 0$, and $\mathbb{Q} \subseteq \mathcal{R}$ with $s_{n \ge 2} > 0$ (pale green, unchanged on both sides), leaving trace-zero spectra over irrational subrings $\mathcal{R} \not\supseteq \mathbb{Q}$ and vanishing higher traces over proper irrational $\mathcal{R} \supseteq \mathbb{Q}$ open for 35 years (dashed). Theorem~\ref{thm:main} resolves every remaining unital subring $\mathcal{R} \neq \mathbb{Z}$ (bold green).
+  \emph{Panel (b):} Universal trace scaling exponent (trace-floor dimension exponent) $\nu_*(k) := \inf\{\nu : D(\Lambda) = O_{k,G}(M_+(\Lambda)^{-\nu})\text{ for all valid }k\text{-tuples }\Lambda\}$ ($k \ge 3$; shown at $k = 3$, with spectral gap $G$, nonzero-trace floor $M_+(\Lambda)$, and minimum primitive realizing dimension $D(\Lambda)$ over $\mathcal{R}_{\ge 0}$; for $k = 2$, $M_+(\Lambda) > G$ is bounded below and $D(\Lambda) = 2$ trivially). The JLL witness family $\Lambda_\varepsilon = (1, i\sqrt{(1-\varepsilon)/2}, -i\sqrt{(1-\varepsilon)/2})$ (and its $k$-tuple perturbations for $k \ge 4$) rules out $\nu < 1$ \cite{LoewyLondon1978,Johnson1981}; Laffey \cite{Laffey2012} gave $\nu_*(k) \le k$ ($\nu_*(3) \le 3$, leaving $[1, 3]$ open) for $\mathbb{Q} \subseteq \mathcal{R}$ with $s_{n \ge 2} > 0$ only. Theorem~\ref{thm:size} proves linear scaling $O_{k,G}(M_+(\Lambda)^{-1})$ across all dense unital subrings and all $k \ge 2$ (ruling out all $\nu > 1$ in full generality), collapsing the open interval to the exact universal exponent $\nu_*(k) = 1$ for every $k \ge 3$ (green star); see Figure~\ref{fig:jll_bounds} for the quantitative log--log comparison.}
+  \label{fig:before_after}
+\end{figure}
+\clearpage
+}
+
+Which finite lists of complex numbers occur as the eigenvalues of a square matrix with nonnegative real entries? Known since Sule\u{\i}manova \cite{Suleimanova1949} as the Nonnegative Inverse Eigenvalue Problem (NIEP), this fixed-dimension question remains open for every matrix size $n \ge 5$ and is governed by size-dependent constraints such as the Johnson--Loewy--London (JLL) inequalities \cite{LoewyLondon1978,Johnson1981}. Motivated by Johnson's observation \cite{Johnson1981} that appending zero eigenvalues can save an unrealizable spectrum and by periodic-point zeta functions in symbolic dynamics, Boyle and Handelman \cite{BoyleHandelman1991} posed the stable problem: for a unital subring $\mathcal{R} \subset \mathbb{R}$ ($1 \in \mathcal{R}$), characterize the finite tuples $\Lambda = (\lambda_1, \dots, \lambda_k)$ of nonzero complex numbers occurring as the \emph{nonzero spectrum} (counted with algebraic multiplicity, allowing extra zero eigenvalues) of a \emph{primitive} matrix $A$ over $\mathcal{R}_{\ge 0} := \mathcal{R} \cap [0, \infty)$ (meaning $A^m > 0$ entrywise for some $m \ge 1$; we also write $\mathcal{R}_+ := \mathcal{R} \cap (0, \infty)$). For $\Lambda = (\lambda_1, \dots, \lambda_k)$ ($k \ge 1$), set
+\[
+  p_\Lambda(t) := \prod_{j=1}^k (t - \lambda_j), \qquad
+  q_\Lambda(t) := \prod_{j=1}^k (1 - \lambda_j t) = t^k p_\Lambda(t^{-1}), \qquad
+  s_n(\Lambda) := \sum_{j=1}^k \lambda_j^n \quad (n \ge 1).
+\]
+In their 1991 \emph{Annals of Mathematics} paper \cite{BoyleHandelman1991}, Boyle and Handelman formulated the \emph{Spectral Conjecture}—featured in Boyle's AMS open-problems collection \cite{Boyle2008} and Boyle and Schmieding's LMS survey \cite[Conjecture~4.6.3]{BoyleSchmieding2024}—asserting that three elementary necessary conditions are sufficient over every unital subring $\mathcal{R} \subset \mathbb{R}$:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=1pt, topsep=3pt]
+  \item \emph{Perron Condition:} $\Lambda$ contains a unique element of strictly maximal modulus, which is a positive real number (ordered as $\lambda_1 > \max_{2 \le j \le k} |\lambda_j|$ for $k \ge 2$);
+  \item \emph{Coefficients Condition:} $p_\Lambda(t) \in \mathcal{R}[t]$ (equivalently $q_\Lambda(t) \in 1 + t\mathcal{R}[t]$);
+  \item \emph{Trace Condition:} if $\mathcal{R} \neq \mathbb{Z}$, then for all integers $n, m \ge 1$, $s_n(\Lambda) \ge 0$ and $s_n(\Lambda) > 0 \implies s_{nm}(\Lambda) > 0$; if $\mathcal{R} = \mathbb{Z}$, then all M\"obius net traces $\sum_{d \mid n} \mu(n/d) s_d(\Lambda)$ (where $\mu$ is the M\"obius function) are nonnegative integers.
+\end{enumerate}
+
+Over the ensuing thirty-five years, major cases were settled by deep, specialized machinery, yet the general conjecture over arbitrary unital subrings remained open:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{The real case $\mathcal{R} = \mathbb{R}$:} proved by Boyle and Handelman \cite[Theorem~1.1]{BoyleHandelman1991} (see \cite[Theorem~4.7.1]{BoyleSchmieding2024}) inside a 68-page paper developing symbolic-dynamics machinery, ordered rings, and positive polynomials, yielding matrices of enormous, non-explicit dimension (see \cite[\S4.7, \S4.10]{BoyleSchmieding2024}).
+  \item \emph{The positive-trace case $s_1(\Lambda) > 0$ ($\mathcal{R} \neq \mathbb{Z}$):} proved in Appendix~4 of \cite{BoyleHandelman1991} (with Kim and Roush; see \cite[Theorem~4.7.5]{BoyleSchmieding2024}) by perturbing a strictly positive real realization.
+  \item \emph{The integer and rational cases $\mathcal{R} = \mathbb{Z}, \mathbb{Q}$ (and subrings $\mathcal{R} \subseteq \mathbb{Q}$):} proved for $\mathcal{R} = \mathbb{Z}$ by Kim, Ormes, and Roush \cite{KimOrmesRoush2000} via formal power series, immediately yielding $\mathcal{R} = \mathbb{Q}$ \cite[Corollary~4.8.2]{BoyleSchmieding2024} and, by clearing denominators with a large invertible integer power, every unital subring $\mathcal{R} \subseteq \mathbb{Q}$.
+  \item \emph{Positive higher traces over rings containing $\mathbb{Q}$:} Laffey \cite{Laffey2012} gave a constructive proof over $\mathbb{R}$, extending via division by integers to any subfield $K \subseteq \mathbb{R}$ (and any unital $\mathbb{Q}$-algebra $\mathcal{R} \subseteq \mathbb{R}$), under the restriction $s_n(\Lambda) > 0$ for all $n \ge 2$, bounding the minimum primitive realizing dimension $D(\Lambda)$ over $\mathcal{R}_{\ge 0}$ super-exponentially by $D(\Lambda) \le \kappa_k (M G)^{-k}$ ($\kappa_k \ge k^k$; see \cite[\S4.10, (4.10.1)]{BoyleSchmieding2024}), where $G := 1 - \max_{j \ge 2} |\lambda_j|/\lambda_1$ and $M := \inf_{n \ge 2} s_n/\lambda_1^n$; McNew and Ormes \cite{McNewOrmes2015} obtained polynomial-matrix bounds in further restricted positive-trace real cases.
+\end{itemize}
+For thirty-five years, the trace-zero regime ($s_1(\Lambda) = 0$) over irrational unital subrings $\mathcal{R} \subsetneq \mathbb{R}$ (recall that every unital subring $\mathcal{R} \neq \mathbb{Z}$ of $\mathbb{R}$ is automatically dense in $\mathbb{R}$; Lemma~\ref{lem:dense})—both irrational rings not containing $\mathbb{Q}$ such as $\mathbb{Z}[\sqrt{2}]$ or non-PID orders such as $\mathbb{Z}[2\sqrt{10}]$, and irrational subfields such as $\mathbb{Q}(\sqrt{2})$ with vanishing higher traces—remained open. As Boyle and Schmieding remarked \cite[Remark~4.7.6]{BoyleSchmieding2024}: \emph{``Suppose $R \neq \mathbb{Z}$. It would be very satisfying to see the Spectral Conjecture proved in the remaining case, $\operatorname{trace}(\Lambda) = 0$, by some analogous perturbation argument. I have no idea how to do this, or if it can be done.''}
+
+\begin{table}[t]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} @{}}
+    \toprule
+    \textbf{Problem} & \textbf{Before this paper} & \textbf{After this paper} \\
+    \midrule
+    Boyle--Handelman (1991) Spectral Conjecture \cite{BoyleHandelman1991,BoyleSchmieding2024} &
+    Known for $\mathcal{R} = \mathbb{R}$, $s_1 > 0$, $\mathcal{R} = \mathbb{Z}$ and $\mathcal{R} \subseteq \mathbb{Q}$ \cite{KimOrmesRoush2000}, and $\mathbb{Q} \subseteq \mathcal{R}$ with $s_{n \ge 2} > 0$ \cite{Laffey2012}. General trace-zero case over irrational rings with $\mathbb{Q} \not\subseteq \mathcal{R}$ (including non-PIDs) and vanishing higher traces over irrational subfields \textbf{open for 35 years}. &
+    \textbf{Proved in full (Theorem~\ref{thm:main})} for every unital $\mathcal{R} \subset \mathbb{R}$ ($\mathcal{R} \neq \mathbb{Z}$) by a short, elementary, division-free proof (Section~\ref{sec:thm1}); simultaneously gives a direct new proof of the real case. \\
+    \addlinespace[4pt]
+    Realization-size upper bound $D(\Lambda)$ \cite{Laffey2012,BoyleSchmieding2024} &
+    $D(\Lambda) \le \kappa_k (M G)^{-k}$ ($\kappa_k \ge k^k$), super-exponential in $k$ and $O(\varepsilon^{-3})$ on the $k=3$ JLL family; restricted to $\mathbb{Q} \subseteq \mathcal{R}$ and $s_n > 0$ for all $n \ge 2$. &
+    \textbf{Explicit polynomial bound (Theorem~\ref{thm:size}):} $\widetilde{O}(k^2/(M_+ G^2) + (k/G)^{2.56})$ explicitly (and $O_\delta(\cdot)$ with exponent $2+\delta$ in $k$ and $G^{-1}$ separately; $M_+ := \inf_{s_n>0,\, n\ge 2} s_n/\lambda_1^n$, $\widetilde{O}$ hides $\ln^2(k/G)$) for all dense unital $\mathcal{R}$ and all trace patterns; matches JLL $\Omega(M_+^{-1})$. \\
+    \addlinespace[4pt]
+    Irreducible periodic, nonnegative, and all-dimension realizations &
+    Known over $\mathbb{R}$, $\mathbb{Z}$, $\mathcal{R} \subseteq \mathbb{Q}$, $s_1(\Lambda) > 0$, and $\mathbb{Q} \subseteq \mathcal{R}$ with $s_{n \ge 2}(\Lambda) > 0$ for the primitive $p$-th power tuple $\Lambda$ via Perron--Frobenius reductions \cite[\S1]{BoyleHandelman1991}; classical state-splitting already gives every dimension $N \ge d$ above any realizing dimension $d$ over dense $\mathcal{R}$ (while over $\mathbb{Z}$, Perron root $1$ forces $d = p$). &
+    \textbf{Extended to all unital $\mathcal{R} \neq \mathbb{Z}$} via Theorem~\ref{thm:main} (Theorem~\ref{thm:periodic}, Corollary~\ref{cor:nonneg}); recorded uniformly for every dimension $N \ge d$ above any realizing dimension $d$ via $\mathcal{R}_+$-state-splitting, with no exception at Perron root $1$ (Corollary~\ref{cor:alldim}). \\
+    \bottomrule
+  \end{tabular}
+  \caption{Comparison of the best prior results with the theorems proved in this paper.}
+  \label{tab:before_after}
+\end{table}
+
+\subsection*{Main results}
+
+This paper settles the Boyle--Handelman Spectral Conjecture completely and constructively for every unital subring $\mathcal{R} \subset \mathbb{R}$ with $\mathcal{R} \neq \mathbb{Z}$, and establishes an explicit polynomial upper bound on the realizing matrix dimension. Our main results are summarized visually in Figure~\ref{fig:before_after} and contrasted with prior literature in Table~\ref{tab:before_after}.
+
+\begin{theorem}[Boyle--Handelman Spectral Conjecture for all unital subrings $\mathcal{R} \neq \mathbb{Z}$]
+\label{thm:main}
+Let $\mathcal{R} \subset \mathbb{R}$ be any unital subring with $\mathcal{R} \neq \mathbb{Z}$, and let $\Lambda = (\lambda_1, \dots, \lambda_k)$ ($k \ge 1$) be a tuple of nonzero complex numbers. Then $\Lambda$ is the nonzero spectrum (counted with algebraic multiplicity) of a primitive matrix $A$ over $\mathcal{R}_{\ge 0}$ if and only if:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item \emph{(Perron Condition)} $\Lambda$ contains a unique element of strictly maximal modulus, which is a positive real number, ordered as $\lambda_1 > \max_{2 \le j \le k} |\lambda_j|$ (for $k \ge 2$);
+  \item \emph{(Coefficients Condition)} $p_\Lambda(t) = \prod_{j=1}^k (t - \lambda_j) \in \mathcal{R}[t]$ (equivalently $q_\Lambda(t) = \prod_{j=1}^k (1 - \lambda_j t) \in 1 + t\mathcal{R}[t]$);
+  \item \emph{(Trace Condition)} for all integers $n, m \ge 1$, $s_n(\Lambda) \ge 0$, and $s_n(\Lambda) > 0 \implies s_{nm}(\Lambda) > 0$.
+\end{enumerate}
+\end{theorem}
+
+Together with the Kim--Ormes--Roush theorem \cite{KimOrmesRoush2000} for $\mathcal{R} = \mathbb{Z}$, Theorem~\ref{thm:main} resolves the Boyle--Handelman (1991) Spectral Conjecture in full for every unital subring of $\mathbb{R}$. Our proof of Theorem~\ref{thm:main} in Section~\ref{sec:thm1} is short, self-contained, elementary, and division-free, relying on neither PID structure nor complex analysis; specialized to $\mathcal{R} = \mathbb{R}$, it provides a direct new proof of Boyle and Handelman's real theorem \cite{BoyleHandelman1991}.
+
+\Needspace{6\baselineskip}
+The proof combines four elementary algebraic mechanisms:
+\begin{enumerate}[label=(\roman*), leftmargin=2.4em]
+  \item \emph{Division-free $\mathcal{R}_+$-cycle peeling} (Lemma~\ref{lem:peel}): reading off each residual trace divided by its degree directly from the leading coefficient of the residual power series avoids dividing by integers in $\mathcal{R}$, and splitting each weight over the dense semiring $\mathcal{R}_+$ suppresses all higher power traces exponentially below the secondary spectral radius $\rho := \max_{j \ge 2} |\lambda_j|$;
+  \item \emph{Dickman--de Bruijn positivity and an $O(1)$ Mean Value Theorem bound} (Lemma~\ref{lem:dickman}): at a chosen peeling order $N$, factoring the peeled reciprocal polynomial via the truncated-logarithm exponential $(1 - u)\exp\bigl(\sum_{m=1}^N u^m/m\bigr)$ (whose series coefficients $\gamma_m$ satisfy the discrete Dickman--de Bruijn delay-difference recurrence $m(\gamma_m - \gamma_{m-1}) = -\gamma_{m-1-N}$ in the scaled variable $u = \lambda_1 t$) isolates strictly positive leading coefficients and a uniform bound on their weighted tail sum;
+  \item \emph{Three-line convex-combination positivity} (Proposition~\ref{prop:positivity}): dividing by $1 - d_0(t)$ for a primitive $\mathcal{R}_+$-polynomial $d_0(t)$ supported on degrees $[N+1, 2N]$ pins a unique dominant simple pole strictly between $1/\lambda_1$ and $1/\rho$, and proves strict positivity of every series coefficient from degree $N+1$ onward by a three-line convex-combination induction;
+  \item \emph{Upper-bidiagonal peeling and shared companion-chain subdivision} (Lemma~\ref{lem:bidiag} and Proposition~\ref{prop:subdiv}): an explicit polynomial matrix realizes $q_\Lambda(t)$ identically and subdivides with shared auxiliary paths into a scalar primitive matrix over $\mathcal{R}_{\ge 0}$ of strictly \emph{linear} dimension.
+\end{enumerate}
+
+In Section~\ref{sec:periodic}, combining Theorem~\ref{thm:main} with standard Perron--Frobenius reductions yields complete nonzero-spectrum characterizations for arbitrary irreducible matrices of period $p \ge 1$ (Theorem~\ref{thm:periodic}) and general nonnegative matrices (Corollary~\ref{cor:nonneg}) over every unital $\mathcal{R} \neq \mathbb{Z}$, together with an $\mathcal{R}_+$-state-splitting construction realizing every dimension $N \ge d$ above any realizing dimension $d$, with no exception at $\lambda_1 = 1$ (Corollary~\ref{cor:alldim}).
+
+Next, we make the construction quantitatively sharp. For $k \ge 2$ and $\Lambda = (\lambda_1, \dots, \lambda_k)$ satisfying Conditions~(1)--(3), define the scale-invariant spectral gap and nonzero-trace floor
+\[
+  G := 1 - \frac{\rho}{\lambda_1} \in (0, 1), \qquad
+  M_+(\Lambda) := \inf_{\substack{n \in S \\ n \ge 2}} \frac{s_n(\Lambda)}{\lambda_1^n} > 0, \qquad
+  S := \{n \ge 1 : s_n(\Lambda) > 0\},
+\]
+where $\rho := \max_{2 \le j \le k} |\lambda_j|$. (For $n \ge \max(2, \frac{\ln(2k)}{G})$, $s_n(\Lambda)/\lambda_1^n \ge 1 - (k-1)(1-G)^n \ge \frac{1}{2}$, so $S \cap \{n \ge 2\}$ is nonempty and $M_+(\Lambda) > 0$ always, matching Laffey's $n \ge 2$ floor $M$ whenever $s_n > 0$ for all $n \ge 2$.)
+
+\begin{theorem}[Explicit polynomial realization-dimension bound]
+\label{thm:size}
+Let $\mathcal{R} \subset \mathbb{R}$ be any unital subring with $\mathcal{R} \neq \mathbb{Z}$, and let $\Lambda = (\lambda_1, \dots, \lambda_k)$ ($k \ge 2$) satisfy Conditions~(1)--(3). Then $\Lambda$ is the nonzero spectrum of a primitive matrix $A$ over $\mathcal{R}_{\ge 0}$ of dimension $D \times D$ (so the minimum primitive realizing dimension $D(\Lambda) \le D$) satisfying
+\begin{equation}
+  D(\Lambda) \;\le\; \frac{22\, k^2}{M_+(\Lambda)\, G^2} \ln^2\!\left(\frac{21{,}000\, k}{G}\right) \;+\; 4.2 \times 10^8 \left(\frac{k}{G}\right)^{2.56} \ln^2\!\left(\frac{21{,}000\, k}{G}\right).
+  \label{eq:thm_size}
+\end{equation}
+More generally, for every $\alpha \in (0, 1)$, there is a primitive realization over $\mathcal{R}_{\ge 0}$ satisfying
+\[
+  D(\Lambda) \;=\; O_\alpha\!\left(\frac{k^2}{M_+(\Lambda)\, G^2} \ln^2\!\left(\frac{k}{G}\right) \;+\; \left(\frac{k}{G}\right)^{2 + \frac{2\alpha}{1-\alpha}} \ln^2\!\left(\frac{k}{G}\right)\right),
+\]
+which is polynomial in $(k, M_+(\Lambda)^{-1}, G^{-1})$ and sub-cubic in each parameter separately (linear in $M_+(\Lambda)^{-1}$ and of exponent $2 + \varepsilon$ in $k$ and in $G^{-1}$ separately, up to $\ln^2(k/G)$, for every $\varepsilon > 0$).
+\end{theorem}
+
+Theorem~\ref{thm:size} removes both structural restrictions of Laffey's theorem \cite{Laffey2012} (working over all dense unital subrings rather than rings containing $\mathbb{Q}$, and allowing arbitrary vanishing-trace patterns rather than $s_n > 0$ for all $n \ge 2$) while replacing the super-exponential bound $\kappa_k (M G)^{-k}$ ($\kappa_k \ge k^k$) with an explicit polynomial bound in $(k, M_+^{-1}, G^{-1})$ that is linear in $M_+^{-1}$ and sub-cubic in $k$ and in $G^{-1}$ separately. Boyle and Schmieding \cite[Propositions~4.12.12--4.12.13]{BoyleSchmieding2024} showed that neither $M_+^{-1}$ nor $G^{-1}$ can be omitted from any dimension bound; on their JLL witness family $\Lambda_\varepsilon = (1, i\sqrt{(1-\varepsilon)/2}, -i\sqrt{(1-\varepsilon)/2})$ ($k = 3$, $s_1 = 1$, $s_2 = \varepsilon = M_+(\Lambda_\varepsilon)$), the JLL inequality $s_1(\Lambda_\varepsilon)^2 \le D(\Lambda_\varepsilon)\, s_2(\Lambda_\varepsilon)$ forces $D(\Lambda_\varepsilon) \ge \varepsilon^{-1}$ (hence any universal bound $D(\Lambda) = O_{k,G}(M_+(\Lambda)^{-\nu})$ requires $\nu \ge 1$). While the specific closed-left-half-plane family $\Lambda_\varepsilon$ itself admits specialized real realizations of size $\lceil \varepsilon^{-1}\rceil$, comparing universal bounds on $\Lambda_\varepsilon$ contrasts Laffey's $O(\varepsilon^{-3})$ bound (and $O(M_+^{-k})$ for general $k$) against Theorem~\ref{thm:size}'s universal $O(M_+^{-1})$ scaling across all dense unital subrings and all $k \ge 2$. Together with the JLL lower bound, this pins the universal trace scaling exponent (with respect to the trace floor $M_+(\Lambda)$) to the exact value $\nu_*(k) = 1$ for every $k \ge 3$ (Figures~\ref{fig:before_after}(b) and~\ref{fig:jll_bounds}; for $k \in \{1, 2\}$, $D(\Lambda) = k$ trivially).
+
+To keep the main proof narrative unobstructed, Section~\ref{sec:size} presents the conceptual proof of Theorem~\ref{thm:size} (the zero-subtraction identities, degree-adaptive peeling, tight pole-ratio bracket, and final dimension assembly), while Appendix~\ref{app:renewal} supplies the elementary Dobrushin renewal-contraction estimates (with no complex analysis). Finally, Section~\ref{sec:examples} documents four concrete exact-arithmetic primitive matrix realizations over $\mathbb{Z}[1/2]$, $\mathbb{Z}[\sqrt{2}]$, and the non-PID, non-integrally closed order $\mathbb{Z}[2\sqrt{10}]$ (including a trace-zero spectrum over $\mathbb{Z}[\sqrt{2}]$ that is impossible over $\mathbb{Z}_{\ge 0}$), and Section~\ref{sec:discussion} discusses the necessity of unitality $1 \in \mathcal{R}$, open quantitative exponents, and the companion extensions to the generalized spectral conjecture and non-unital subrings developed in \cite{Goel2026BH2}.
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1}}
+\label{sec:thm1}
+
+We first record the density property that separates every unital subring $\mathcal{R} \neq \mathbb{Z}$ from $\mathbb{Z}$. Write $\mathcal{R}_+ := \mathcal{R} \cap (0, \infty)$.
+
+\begin{lemma}[Density of $\mathcal{R}_+$]
+\label{lem:dense}
+For every unital subring $\mathcal{R} \subset \mathbb{R}$ with $\mathcal{R} \neq \mathbb{Z}$, $\mathcal{R}_+$ is dense in $(0, \infty)$.
+\end{lemma}
+
+\begin{proof}
+Every discrete additive subgroup of $\mathbb{R}$ containing $1$ has the form $\frac{1}{m}\mathbb{Z}$ for some integer $m \ge 1$. Closure under multiplication forces $\frac{1}{m^2} = (\frac{1}{m})^2 \in \frac{1}{m}\mathbb{Z}$, whence $m = 1$ and $\mathcal{R} = \mathbb{Z}$. Hence every unital subring $\mathcal{R} \neq \mathbb{Z}$ is non-discrete as an additive subgroup of $\mathbb{R}$, so $\mathcal{R}$ is dense in $\mathbb{R}$ and $\mathcal{R}_+$ is dense in $(0, \infty)$.
+\end{proof}
+
+\subsection{Necessity and sufficiency setup}
+
+\emph{Necessity of (1)--(3).} If $A \in M_d(\mathcal{R}_{\ge 0})$ is primitive with nonzero spectrum $\Lambda$, then (1) follows from the Perron--Frobenius theorem, (2) follows from $\det(tI - A) = t^{d-k} p_\Lambda(t) \in \mathcal{R}[t]$, and (3) follows from $s_n(\Lambda) = \tr(A^n) \ge 0$ and the implication $\tr(A^n) > 0 \implies (A^n)_{ii} > 0 \text{ for some } i \implies (A^{nm})_{ii} \ge ((A^n)_{ii})^m > 0 \implies \tr(A^{nm}) > 0$.
+
+\emph{Sufficiency setup.} Assume henceforth that $\Lambda = (\lambda_1, \dots, \lambda_k)$ satisfies Conditions~(1)--(3). If $k = 1$, then $p_\Lambda(t) = t - \lambda_1 \in \mathcal{R}[t]$ gives $\lambda_1 \in \mathcal{R}_+$, realized by the $1 \times 1$ primitive matrix $A = (\lambda_1)$. Assume therefore that $k \ge 2$. Since every $\lambda_j$ is nonzero,
+\[
+  \rho := \max_{2 \le j \le k} |\lambda_j| \in (0, \lambda_1), \qquad
+  \tau := \frac{\rho}{\lambda_1} \in (0, 1), \qquad
+  \sigma := \sqrt{\tau} \in (\tau, 1).
+\]
+We abbreviate $q(t) := q_\Lambda(t) \in 1 + t\mathcal{R}[t]$, $s_n := s_n(\Lambda)$, and $S := \{n \ge 1 : s_n > 0\}$.
+
+\subsection{Division-free \texorpdfstring{$\mathcal{R}_+$}{R+}-cycle peeling}
+
+\begin{lemma}[Exact division-free $\mathcal{R}_+$-cycle peeling with exponential tail control]
+\label{lem:peel}
+For every integer $N \ge 1$, there exists a finite product of $\mathcal{R}_+$-cycle polynomials
+\[
+  P(t) = \prod_{j=1}^{R} (1 - w_j t^{k_j}) \in 1 + t\mathcal{R}[t]
+  \qquad \bigl(R \ge 0,\; k_j \in S \cap \{1, \dots, N\},\; w_j \in \mathcal{R}_+,\; w_j \le (\rho/2)^{k_j}\bigr)
+\]
+such that:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item $F_0(t) := \frac{q(t)}{P(t)} = 1 - \sum_{n=N+1}^\infty b_n t^n \in 1 + t^{N+1}\mathcal{R}[[t]]$ (in particular, every $b_n \in \mathcal{R}$);
+  \item for every integer $m \ge N+1$, the power-sum trace $\tr_m(P) := \sum_{j : k_j \mid m} k_j w_j^{m/k_j}$ satisfies $0 \le \tr_m(P) \le \frac{\rho^m}{4}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Set $P_0(t) := 1$ and $q_0(t) := q(t)$. Every element of $1 + t\mathcal{R}[t]$ is a unit in the formal power series ring $\mathcal{R}[[t]]$. Inductively construct $P_1, \dots, P_N \in 1 + t\mathcal{R}[t]$ so that $q_n(t) := q(t)/P_n(t) \in 1 + t^{n+1}\mathcal{R}[[t]]$, every factor $(1 - w t^d)$ of $P_n$ has $d \in S \cap \{1, \dots, n\}$ and $w \in \mathcal{R}_+ \cap (0, (\rho/2)^d]$, and the residual traces $s_m^{(n)} := s_m - \tr_m(P_n)$ satisfy:
+\begin{enumerate}[label=(\roman*), leftmargin=2.4em]
+  \item $s_m^{(n)} = 0$ for all $m \notin S$;
+  \item $s_m^{(n)} > \frac{1}{2} s_m > 0$ for all $m \in S$ with $n < m \le N$;
+  \item for every $d \in S \cap \{1, \dots, n\}$ and every $\ell \ge 2$ with $\ell d \ge N+1$, the degree-$d$ factors of $P_n$ contribute strictly less than $\frac{\rho^{\ell d}}{4N}$ to $\tr_{\ell d}(P_n)$.
+\end{enumerate}
+
+At step $n \in \{1, \dots, N\}$, write $q_{n-1}(t) = 1 + \xi_n t^n + O(t^{n+1}) \in 1 + t^n\mathcal{R}[[t]]$. Formal logarithmic differentiation yields
+\[
+  -\frac{t q'_{n-1}(t)}{q_{n-1}(t)} = -n \xi_n t^n + O(t^{n+1}) = \sum_{m=1}^\infty s_m^{(n-1)} t^m,
+\]
+forcing $\xi_n = -s_n^{(n-1)}/n \in \mathcal{R}$ \emph{with no division by $n$ in $\mathcal{R}$}.
+
+If $n \notin S$, then by Trace Condition~(3) no divisor $d \mid n$ lies in $S$, so $\tr_n(P_{n-1}) = 0$, $s_n^{(n-1)} = s_n = 0$, and $\xi_n = 0$; we set $P_n := P_{n-1}$ and $q_n := q_{n-1}$.
+
+If $n \in S$, then by the induction hypothesis $a_n := -\xi_n = s_n^{(n-1)}/n \in \mathcal{R}_+$ and $n a_n = s_n^{(n-1)} \le s_n$. Define (with the convention $\min \emptyset = +\infty$)
+\[
+  \eta_n := \min\bigl\{s_m/(2N) : m \in S,\; n < m \le N,\; n \mid m\bigr\} > 0,
+\]
+\[
+  \varepsilon_n := \min\!\left(\frac{1}{2},\; \left(\frac{\rho}{2}\right)^n,\; \frac{\rho^{2n}}{4 N s_n + 1},\; \min_{2 \le \ell \le \lfloor N/n \rfloor}\left(\frac{\eta_n}{s_n}\right)^{1/(\ell - 1)}\right) > 0.
+\]
+Choose an integer $M_n \ge 2$ with $\frac{2 a_n}{M_n} < \varepsilon_n$ and put $\delta := \frac{a_n}{2 M_n^2} > 0$. By Lemma~\ref{lem:dense}, choose $w_{n,1}, \dots, w_{n, M_n - 1} \in \mathcal{R}_+$ within distance $\delta$ of $\frac{a_n}{M_n}$ and define $w_{n, M_n} := a_n - \sum_{i=1}^{M_n - 1} w_{n,i} \in \mathcal{R}$. Then $|w_{n, M_n} - \frac{a_n}{M_n}| \le (M_n - 1)\delta < \frac{a_n}{2 M_n}$, so each $w_{n,i}$ lies in $\mathcal{R}_+ \cap (0, \varepsilon_n)$ and $\sum_{i=1}^{M_n} w_{n,i} = a_n$ identically. Setting $P_n(t) := P_{n-1}(t)\prod_{i=1}^{M_n}(1 - w_{n,i} t^n)$ and $q_n(t) := q(t)/P_n(t)$, we have:
+\begin{itemize}[leftmargin=1.8em]
+  \item $\prod_{i=1}^{M_n}(1 - w_{n,i} t^n) = 1 - a_n t^n + O(t^{2n})$ with $2n \ge n+1$, so $q_n(t) \in 1 + t^{n+1}\mathcal{R}[[t]]$;
+  \item if $m \notin S$, then $n \nmid m$ by Trace Condition~(3), so $s_m^{(n)} = s_m^{(n-1)} = 0$;
+  \item if $m = \ell n \le N$ with $\ell \ge 2$ and $m \in S$, the degree-$n$ factors subtract $n \sum_{i=1}^{M_n} w_{n,i}^\ell \le n a_n \varepsilon_n^{\ell - 1} \le \eta_n \le \frac{s_m}{2N}$, maintaining $s_m^{(n)} > \frac{1}{2} s_m$ across all $< N$ proper divisors of $m$;
+  \item if $m = \ell n \ge N+1$, then $\ell \ge 2$ (as $n \le N$) and $m - 2n \ge 0$, so splitting $\varepsilon_n^{\ell-1} = \varepsilon_n \cdot \varepsilon_n^{\ell-2}$ yields $n \sum_{i=1}^{M_n} w_{n,i}^\ell \le s_n \cdot \frac{\rho^{2n}}{4 N s_n + 1} \cdot (\rho/2)^{m-2n} < \frac{\rho^m}{4N}$.
+\end{itemize}
+Setting $P := P_N$ and summing (iii) over the at most $N$ indices $n \in S \cap \{1, \dots, N\}$ yields $0 \le \tr_m(P) \le \frac{\rho^m}{4}$ for every $m \ge N+1$.
+\end{proof}
+
+\subsection{Dickman--de Bruijn positivity and uniform \texorpdfstring{$O(1)$}{O(1)} tail bound}
+
+For a power series $H(u) = \sum_{s=0}^\infty h_s u^s$ and a radius $\theta \in (0, 1)$, we write $\|H\|_\theta := \sum_{s=0}^\infty |h_s|\, \theta^{-s}$. Denote the $N$-th truncated logarithm polynomial by $H_N(u) := \sum_{m=1}^N \frac{u^m}{m}$ and the $N$-th harmonic number by $H_N := H_N(1) = \sum_{m=1}^N \frac{1}{m}$.
+
+\begin{lemma}[Dickman--de Bruijn positivity, error factorization, and $O(1)$ MVT bound]
+\label{lem:dickman}
+Fix $N \ge 1$, let $P(t)$ be produced by Lemma~\ref{lem:peel}, set $u := \lambda_1 t$, and write $F_0(u/\lambda_1) = 1 - \sum_{n=N+1}^\infty \tilde{b}_n^{\mathrm{full}} u^n$ where $\tilde{b}_n^{\mathrm{full}} := b_n \lambda_1^{-n}$. Then:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item $\Phi_N(u) := (1 - u) e^{H_N(u)} = 1 - \sum_{m=N+1}^\infty \tilde{b}_m u^m$ is an entire power series with $\tilde{b}_m = \frac{\gamma_{m-1-N}}{m} > 0$ for all $m \ge N+1$, where $e^{H_N(u)} = \sum_{m=0}^\infty \gamma_m u^m$ satisfies $\gamma_0 = \dots = \gamma_N = 1$, $\gamma_m$ strictly decreases for $m \ge N$, $\tilde{b}_m = \frac{1}{m}$ for $N+1 \le m \le 2N+1$, and $\gamma_{2N-1} > 1 - \ln 2 > 0.3068$ for every $N \ge 1$.
+  \item $F_0(u/\lambda_1) = \Phi_N(u)\bigl(1 + H(u)\bigr)$ for a power series $H(u) = \sum_{s=N+1}^\infty h_s u^s$ such that whenever $\delta_N := k\sigma^{N+1}/\bigl((N+1)(1 - \sigma)\bigr) \le \ln 2$,
+  \[
+    \|H\|_\sigma = \sum_{s=N+1}^\infty |h_s|\, \sigma^{-s} \;\le\; 2\delta_N = \frac{2 k \sigma^{N+1}}{(N+1)(1 - \sigma)}.
+  \]
+  \item For every $\omega \in (1, e^{2/N})$ and every $N \ge 1$,
+  \[
+    1 + \sum_{m=N+1}^\infty \tilde{b}_m \omega^m \;=\; 2 + (\omega - 1) e^{H_N(\omega)} \;\le\; C_1 := 2 + 2 e^{3 + 2e^2}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Differentiating $E(u) := e^{H_N(u)} = \sum_{m=0}^\infty \gamma_m u^m$ gives $u E'(u) = (\sum_{j=1}^N u^j) E(u)$, hence $m \gamma_m = \sum_{j=1}^{\min(m, N)} \gamma_{m-j}$ for $m \ge 1$. Inductively $\gamma_0 = \dots = \gamma_N = 1$. For $m \ge N+1$, subtracting $(m-1)\gamma_{m-1} = \sum_{j=1}^N \gamma_{m-1-j}$ from $m \gamma_m = \sum_{j=1}^N \gamma_{m-j}$ yields $m(\gamma_m - \gamma_{m-1}) = -\gamma_{m-1-N} < 0$. Thus $\gamma_m$ strictly decreases for $m \ge N$, $[u^m]\Phi_N(u) = \gamma_m - \gamma_{m-1} = -\frac{\gamma_{m-1-N}}{m} < 0$ for $m \ge N+1$ (which equals $-\frac{1}{m}$ for $N+1 \le m \le 2N+1$), and
+\[
+  \gamma_{2N-1} = 1 - \sum_{m=N+1}^{2N-1} \frac{1}{m} > 1 - \int_N^{2N} \frac{dx}{x} = 1 - \ln 2 > 0.3068.
+\]
+
+(2) Because $F_0(u/\lambda_1) \equiv 1 \pmod{u^{N+1}}$, its formal logarithm is
+\[
+  -\log F_0(u/\lambda_1) = \sum_{m=N+1}^\infty \frac{u^m}{m} + \sum_{m=N+1}^\infty \frac{\tilde{e}_m}{m} u^m,
+\]
+where $\tilde{e}_m := \lambda_1^{-m}\bigl(\sum_{j=2}^k \lambda_j^m - \tr_m(P)\bigr)$ obeys $|\tilde{e}_m| \le (k - 1)\tau^m + \frac{1}{4}\tau^m < k \tau^m$ by Lemma~\ref{lem:peel}(2). Exponentiating gives $F_0(u/\lambda_1) = \Phi_N(u)(1 + H(u))$ with $H(u) := \exp(-\sum_{m=N+1}^\infty \frac{\tilde{e}_m}{m} u^m) - 1$. Termwise majorization at $u = \sigma^{-1}$ (using $\tau/\sigma = \sigma$) gives $\sum_{m=N+1}^\infty \frac{|\tilde{e}_m|}{m} \sigma^{-m} \le \delta_N$, so $\|H\|_\sigma \le e^{\delta_N} - 1 \le 2\delta_N$ for $\delta_N \le \ln 2$.
+
+(3) Evaluating $\Phi_N(\omega) = 1 - \sum_{m=N+1}^\infty \tilde{b}_m \omega^m$ gives $1 + \sum_{m=N+1}^\infty \tilde{b}_m \omega^m = 2 + (\omega - 1)e^{H_N(\omega)}$. For $x \in (0, 2]$, the Mean Value Theorem gives $e^x - 1 \le e^2 x$; hence $\omega - 1 < \frac{2e^2}{N}$ and $\omega^m - 1 < \frac{2e^2 m}{N}$ for $1 \le m \le N$. Therefore $H_N(\omega) = \sum_{m=1}^N \frac{1}{m} + \sum_{m=1}^N \frac{\omega^m - 1}{m} \le 1 + \ln N + 2e^2$, which gives $2 + (\omega - 1)e^{H_N(\omega)} \le 2 + \frac{2e^2}{N} \cdot e^{1 + 2e^2} N = C_1$.
+\end{proof}
+
+\subsection{Three-line convex-combination positivity}
+
+\begin{proposition}[Convex-combination $\ell^1(\mu^{-n})$ positivity]
+\label{prop:positivity}
+Choose any integer $N \ge 10$ such that
+\begin{equation}
+  \text{\textup{(i)}}\; e^{-2/N} > \sigma, \qquad
+  \text{\textup{(ii)}}\; \delta_N = \frac{k \sigma^{N+1}}{(N+1)(1 - \sigma)} \le \min\!\left(\ln 2,\; \frac{1}{400 N}\right), \qquad
+  \text{\textup{(iii)}}\; 2 C_1 \delta_N < \frac{1}{24 N}.
+  \label{eq:N_cond}
+\end{equation}
+Let $P(t)$ be produced by Lemma~\ref{lem:peel} for this $N$. Then $b_m \in \mathcal{R}_+$ for all $m \in [N+1, 2N]$. For any choice of $d_{0,m} \in \mathcal{R}_+ \cap (\frac{2}{5} b_m, \frac{1}{2} b_m)$ ($m = N+1, \dots, 2N$; nonempty by Lemma~\ref{lem:dense}), define $d_0(t) := \sum_{m=N+1}^{2N} d_{0,m} t^m \in t^{N+1}\mathcal{R}_+[t]$. Then:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item $d_0(t)$ is primitive ($\gcd(N+1, N+2) = 1$) and $1 - d_0(t) = 0$ has a unique minimum-modulus root $t_0 = 1/\mu$, which is simple and positive real, satisfying $\rho < \sigma\lambda_1 < e^{-2/N}\lambda_1 < \mu < \lambda_1$, $q(1/\mu) < 0$, and $w_j < \mu^{k_j}$ for all $1 \le j \le R$;
+  \item writing $\frac{q(t)}{P(t)(1 - d_0(t))} = 1 - \sum_{n=1}^\infty \alpha_n t^n \in 1 + t\mathcal{R}[[t]]$, we have $\alpha_1 = \dots = \alpha_N = 0$ and $\alpha_n \in \mathcal{R}_+$ for \emph{every} $n \ge N+1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\begin{tikzpicture}[font=\small, >=Stealth]
+  \definecolor{perronGreen}{RGB}{22,118,64}
+  \definecolor{poleTeal}{RGB}{12,115,155}
+  \definecolor{secRed}{RGB}{178,44,44}
+  \definecolor{cycleGray}{RGB}{110,118,132}
+  \definecolor{windowFill}{RGB}{216,238,220}
+
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=west, font=\small\bfseries] at (-3.15, 3.55)
+      {(a) Reciprocal-root separation in $\mathbb{C}$};
+
+    \fill[windowFill, opacity=0.55] (0,0) circle (1.62);
+    \fill[white] (0,0) circle (0.84);
+
+    \draw[->, black!45, line width=0.5pt] (-3.05, 0) -- (3.15, 0) node[right, font=\scriptsize] {$\operatorname{Re}(t)$};
+    \draw[->, black!45, line width=0.5pt] (0, -2.95) -- (0, 2.95) node[above, font=\scriptsize] {$\operatorname{Im}(t)$};
+
+    \draw[perronGreen, line width=1.0pt] (0,0) circle (0.84);
+    \draw[poleTeal, dashed, line width=1.1pt] (0,0) circle (1.24);
+    \draw[black!55, dotted, line width=0.9pt] (0,0) circle (1.62);
+    \draw[secRed, line width=0.9pt] (0,0) circle (2.02);
+    \draw[cycleGray, dash dot, line width=0.85pt] (0,0) circle (2.58);
+
+    \node[diamond, fill=perronGreen, draw=perronGreen!70!black, inner sep=1.6pt] at (0.84, 0) {};
+    \node[font=\scriptsize\bfseries, text=perronGreen, fill=white, inner sep=0.8pt] at (0.38, 0.44) {$1/\lambda_1$};
+    \draw[-{Stealth[length=4pt,width=3pt]}, perronGreen, line width=0.6pt] (0.54, 0.28) -- (0.77, 0.06);
+
+    \node[star, star points=5, star point ratio=1.9, fill=poleTeal, draw=poleTeal!80!black, inner sep=1.2pt] at (1.24, 0) {};
+    \node[font=\scriptsize\bfseries, text=poleTeal, fill=white, inner sep=1pt] (poleLbl) at (2.25, -2.28) {$t_0 = 1/\mu$};
+    \draw[->, poleTeal, line width=0.65pt] (poleLbl.north west) -- (1.30, -0.10);
+
+    \fill[secRed] (-0.95, 1.78) circle (2.4pt);
+    \fill[secRed] (-0.95, -1.78) circle (2.4pt);
+    \fill[secRed] (-1.34, 1.92) circle (2.0pt);
+    \fill[secRed] (-1.34, -1.92) circle (2.0pt);
+    \fill[secRed] (2.30, 0) circle (2.0pt);
+
+    \foreach \ang in {0, 60, 120, 180, 240, 300} {
+      \node[draw=cycleGray, fill=white, regular polygon, regular polygon sides=3, inner sep=1.2pt] at (\ang:2.71) {};
+    }
+
+    \node[font=\scriptsize, text=black!70, fill=white, inner sep=1pt] at (132:1.65) {$\frac{1}{\sigma\lambda_1}$};
+    \node[font=\scriptsize, text=secRed, fill=white, inner sep=1pt] at (52:2.12) {$\frac{1}{\rho}$};
+    \node[font=\scriptsize, text=cycleGray, fill=white, inner sep=1pt] at (228:2.69) {$\frac{2}{\rho}$};
+
+    \node[anchor=north west, font=\scriptsize, align=left] at (-3.15, -3.15) {
+      {\color{perronGreen}$\blacklozenge$}\ Dominant zero $1/\lambda_1$ \quad
+      {\color{poleTeal}$\star$}\ Pinned pole $1/\mu$\\[2pt]
+      {\color{secRed}$\bullet$}\ Secondary roots ($|t|\ge 1/\rho$) \quad
+      {\color{cycleGray}$\triangle$}\ Peeled roots ($|t|\ge 2/\rho$)
+    };
+  \end{scope}
+
+  \begin{axis}[
+    at={(5.35cm, -2.55cm)},
+    anchor=south west,
+    width=8.2cm,
+    height=6.25cm,
+    xmin=1.0, xmax=4.05,
+    ymin=0.0, ymax=1.06,
+    xlabel={Normalized degree $m/N$ (plotted at $N = 10$)},
+    ylabel={Scaled weights $N\tilde{b}_m,\, N\tilde{d}_m$},
+    grid=major,
+    major grid style={black!10, line width=0.3pt},
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    xtick={1, 2, 3, 4},
+    xticklabels={$1$, $2$, $3$, $4$},
+    legend style={
+      at={(0.98,0.97)}, anchor=north east,
+      font=\fontsize{6.0}{7.0}\selectfont, fill=white, fill opacity=0.95,
+      draw=black!25, rounded corners=2pt, inner sep=2pt, row sep=0.5pt,
+      cells={anchor=west}
+    }
+  ]
+    \fill[windowFill, opacity=0.45] (axis cs:1.1, 0) rectangle (axis cs:3.0, 1.06);
+
+    \addplot[perronGreen, line width=1.8pt, mark=*, mark size=1.4pt] coordinates {
+      (1.10, 0.9091) (1.20, 0.8333) (1.30, 0.7692) (1.40, 0.7143) (1.50, 0.6667)
+      (1.60, 0.6250) (1.70, 0.5882) (1.80, 0.5556) (1.90, 0.5263) (2.00, 0.5000)
+      (2.10, 0.4762) (2.20, 0.4132) (2.30, 0.3590) (2.40, 0.3120) (2.50, 0.2710)
+      (2.60, 0.2349) (2.70, 0.2031) (2.80, 0.1748) (2.90, 0.1496) (3.00, 0.1271)
+      (3.10, 0.1068) (3.20, 0.0886) (3.30, 0.0734) (3.40, 0.0607) (3.50, 0.0501)
+      (3.60, 0.0411) (3.70, 0.0337) (3.80, 0.0274) (3.90, 0.0223) (4.00, 0.0180)
+    };
+
+    \addplot[poleTeal, dashed, line width=1.5pt, mark=square*, mark size=1.3pt] coordinates {
+      (1.10, 0.4091) (1.20, 0.3750) (1.30, 0.3462) (1.40, 0.3214) (1.50, 0.3000)
+      (1.60, 0.2813) (1.70, 0.2647) (1.80, 0.2500) (1.90, 0.2368) (2.00, 0.2250)
+    };
+
+    \addplot[secRed, dotted, line width=1.3pt] coordinates {(1.1, 0.0833) (3.0, 0.0833)};
+    \addplot[perronGreen!70!black, dash dot, line width=1.2pt] coordinates {(1.1, 0.0417) (4.0, 0.0417)};
+
+    \legend{
+      {Dickman $N\tilde{b}_m$},
+      {Denom.\ $N\tilde{d}_m \in (\frac{2}{5},\frac{1}{2})N\tilde{b}_m$},
+      {Base floor $Nm_0 > 1/12$},
+      {All-$n$ floor $Ny_n > 1/24$}
+    }
+
+    \node[font=\fontsize{6.0}{7.0}\selectfont\bfseries, text=perronGreen!80!black, align=center] at (axis cs:1.49, 0.425)
+      {Base window\\$[N+1, 3N]$};
+    \node[font=\scriptsize, text=black!75, align=center] at (axis cs:3.52, 0.31)
+      {Convex\\induction\\($n > 3N$)};
+  \end{axis}
+  \node[anchor=west, font=\small\bfseries] at (5.15, 3.55)
+    {(b) Dickman coefficients and positivity floors};
+\end{tikzpicture}}
+  \caption{Geometry of Proposition~\ref{prop:positivity}. \emph{Left (a):} Reciprocal-root separation in the complex $t$-plane: the primitive denominator $1 - d_0(t)$ places a unique simple pole $t_0 = 1/\mu$ strictly between the dominant zero $1/\lambda_1$ and the circle $|t| = 1/(\sigma\lambda_1)$, separating it from all secondary roots of $q(t)$ ($|t| \ge 1/\rho$) and all peeled cycle roots ($|t| \ge 2/\rho$). \emph{Right (b):} Scaled Dickman profile $N\tilde{b}_m$ at $N = 10$, the denominator strip $\tilde{d}_m$ on $[N+1, 2N]$, the base floor $m_0 > 1/(12N)$ on $[N+1, 3N]$, and the convex-combination floor $y_n > 1/(24N)$ holding for every $n \ge N+1$.}
+  \label{fig:spectral_annuli}
+\end{figure}
+
+\begin{proof}
+Set $\tilde{d}_m := d_{0,m}\lambda_1^{-m}$, $\tilde{\alpha}_n := \alpha_n \lambda_1^{-n}$, $\tilde{\mu} := \mu/\lambda_1$, and $\omega := 1/\tilde{\mu}$. By Lemma~\ref{lem:dickman}(2),
+\[
+  \tilde{b}_n^{\mathrm{full}} = \tilde{b}_n - h_n + \sum_{\substack{m+s=n\\ m,s \ge N+1}} \tilde{b}_m h_s \qquad (n \ge N+1).
+\]
+
+\emph{Step 1 (Pinning $\tilde{\mu} \in (e^{-2/N}, 1)$).} For $m \in [N+1, 2N]$, the convolution sum is empty, so $\tilde{b}_m^{\mathrm{full}} = \frac{1}{m} - h_m$ with $|h_m| \le \|H\|_\sigma \le 2\delta_N \le \frac{1}{200 N} \le \frac{1}{100 m}$. Hence $\tilde{b}_m^{\mathrm{full}} \in [\frac{0.99}{m}, \frac{1.01}{m}]$, $b_m \in \mathcal{R}_+$, and $\tilde{d}_m \in (\frac{0.39}{m}, \frac{0.51}{m})$. Setting $\tilde{d}(u) := \sum_{m=N+1}^{2N} \tilde{d}_m u^m$, we obtain $\tilde{d}(1) < 0.51 \ln 2 < 0.36 < 1$, whereas
+\[
+  \tilde{d}(e^{2/N}) \;\ge\; 0.39\, e^2 \sum_{m=N+1}^{2N} \frac{1}{m} \;\ge\; 0.39\, e^2 \int_{N+1}^{2N+1} \frac{dx}{x} \;\ge\; 0.39\, e^2 \ln\!\left(\frac{21}{11}\right) \;>\; 1.8 \;>\; 1
+\]
+for $N \ge 10$. Hence the unique positive root $\omega = 1/\tilde{\mu}$ of $\tilde{d}(\omega) = 1$ lies in $(1, e^{2/N})$, giving $\tau < \sigma < e^{-2/N} < \tilde{\mu} < 1$, i.e.\ $\rho < \sigma\lambda_1 < \mu < \lambda_1$ (Figure~\ref{fig:spectral_annuli}(a)). For any $z \in \mathbb{C}$ with $|z| < 1/\mu$, $|d_0(z)| \le d_0(|z|) < d_0(1/\mu) = 1$; on $|z| = 1/\mu$ with $z \neq 1/\mu$, equality $d_0(z) = d_0(1/\mu)$ would force both $z^{N+1}$ and $z^{N+2}$ to be positive real (as $d_{0,N+1}, d_{0,N+2} > 0$), forcing $z = z^{N+2}/z^{N+1} > 0$, a contradiction. Thus $t_0 = 1/\mu$ is the unique minimum-modulus root of $1 - d_0$, and it is simple since $d_0'(1/\mu) > 0$. Because $\rho < \mu < \lambda_1$, the factor $1 - \lambda_1/\mu$ is negative while all remaining real factors and complex-conjugate pairs in $q(1/\mu)$ are positive, giving $q(1/\mu) < 0$. Finally, $w_j \le (\rho/2)^{k_j} < \mu^{k_j}$.
+
+\emph{Step 2 (Base window $[N+1, 3N]$ and $\ell^1(\tilde{\mu}^{-n})$ tail).} From $(1 - \tilde{d}(u))(1 - \sum_{n \ge 1} \tilde{\alpha}_n u^n) = 1 - \sum_{n \ge N+1} \tilde{b}_n^{\mathrm{full}} u^n$, we have $\tilde{\alpha}_1 = \dots = \tilde{\alpha}_N = 0$. On $[N+1, 2N]$, $\tilde{\alpha}_m = \tilde{b}_m^{\mathrm{full}} - \tilde{d}_m > \frac{1}{2}\tilde{b}_m^{\mathrm{full}} > \frac{1}{12N}$. On $[2N+1, 3N]$, $\tilde{d}_m = 0$ and (since $\tilde{b}_r \le 1/r < 1$) $\tilde{b}_m^{\mathrm{full}} \ge \frac{\gamma_{2N-1}}{3N} - 2\|H\|_\sigma > \frac{0.3068}{3N} - \frac{1}{100N} > \frac{1}{12N}$, so $\tilde{\alpha}_m \ge \tilde{b}_m^{\mathrm{full}} > \frac{1}{12N}$. Putting $y_n := \tilde{\alpha}_n \tilde{\mu}^{-n} = \alpha_n \mu^{-n}$ and using $\tilde{\mu}^{-m} > 1$ yields $m_0 := \min_{m \in [N+1, 3N]} y_m > \frac{1}{12N}$. Writing $(\tilde{b}_n^{\mathrm{full}})^{\mathrm{neg}} := \max(0, -\tilde{b}_n^{\mathrm{full}}) \le |h_n| + \sum_{m+s=n} \tilde{b}_m |h_s|$, summing against $\tilde{\mu}^{-n} = \omega^n$ (noting $\tilde{\mu} > \sigma \implies \|H\|_{\tilde{\mu}} \le \|H\|_\sigma \le 2\delta_N$), and applying Lemma~\ref{lem:dickman}(3) gives
+\[
+  T_\infty := \sum_{n=3N+1}^\infty (\tilde{b}_n^{\mathrm{full}})^{\mathrm{neg}} \tilde{\mu}^{-n} \;\le\; \left(1 + \sum_{m=N+1}^\infty \tilde{b}_m \omega^m\right) \|H\|_{\tilde{\mu}} \;\le\; 2 C_1 \delta_N \;<\; \frac{1}{24 N} \;<\; \frac{1}{2} m_0.
+\]
+
+\emph{Step 3 (Three-line convex-combination induction).} Define weights $p_j := \tilde{d}_j \tilde{\mu}^{-j} > 0$ for $j \in [N+1, 2N]$ (so $\sum_{j=N+1}^{2N} p_j = 1$) and partial tail sums $T_n := \sum_{s=3N+1}^n (\tilde{b}_s^{\mathrm{full}})^{\mathrm{neg}} \tilde{\mu}^{-s}$ (with $T_n = 0$ for $n \le 3N$). We prove $y_n \ge m_0 - T_n$ for all $n \ge N+1$ by induction: for $N+1 \le n \le 3N$, $y_n \ge m_0 = m_0 - T_n$ by definition. For $n \ge 3N+1$, since $\tilde{d}_n = 0$, dividing $\tilde{\alpha}_n = \sum_{j=N+1}^{2N} \tilde{d}_j \tilde{\alpha}_{n-j} + \tilde{b}_n^{\mathrm{full}}$ by $\tilde{\mu}^n$ yields $y_n = \sum_{j=N+1}^{2N} p_j y_{n-j} + \tilde{b}_n^{\mathrm{full}} \tilde{\mu}^{-n}$. Every $j \in [N+1, 2N]$ satisfies $N+1 \le n - j \le n - 1$, so $y_{n-j} \ge m_0 - T_{n-j} \ge m_0 - T_{n-1}$, whence
+\[
+  y_n \;\ge\; (m_0 - T_{n-1}) - (\tilde{b}_n^{\mathrm{full}})^{\mathrm{neg}} \tilde{\mu}^{-n} \;=\; m_0 - T_n \;\ge\; m_0 - T_\infty \;>\; \frac{1}{24 N} \;>\; 0.
+\]
+Hence $\alpha_n = y_n \mu^n \in \mathcal{R}_+$ for every $n \ge N+1$ (Figure~\ref{fig:spectral_annuli}(b)).
+\end{proof}
+
+\subsection{Upper-bidiagonal realization and linear-size subdivision}
+
+\begin{lemma}[Explicit $(R+2) \times (R+2)$ realization matrix]
+\label{lem:bidiag}
+Let $q(t) \in 1 + t\mathcal{R}[t]$, $P(t) = \prod_{j=1}^R (1 - w_j t^{k_j}) \in 1 + t\mathcal{R}[t]$ ($R \ge 0$, $w_j \in \mathcal{R}_+$), and $d_0(t) = \sum_{m=1}^{d_*} d_{0,m} t^m \in t\mathcal{R}_{\ge 0}[t]$ ($d_* \ge 2$, $d_{0,d_*} > 0$, primitive with unique simple minimum-modulus root $t_0 = 1/\mu > 0$ of $1 - d_0(t) = 0$) satisfy $q(1/\mu) < 0$, $w_j < \mu^{k_j}$ for all $1 \le j \le R$, and
+\[
+  F(t) := \frac{q(t)}{P(t)(1 - d_0(t))} = 1 - \sum_{n=1}^\infty \alpha_n t^n
+  \qquad \text{with } \alpha_n \in \mathcal{R}_{\ge 0} \text{ for all } n \ge 1.
+\]
+Then for all sufficiently large $L \ge \max(2, \deg q + 1)$, there exist polynomials $a(t) = \sum_{n=1}^{L-1} \alpha_n t^n \in t\mathcal{R}_{\ge 0}[t]$ (with $\alpha_{L-1} > 0$), $v_j(t) \in \mathcal{R}_+[t]$ of exact degree $k_j - 1$ ($1 \le j \le R$), and $v_0(t) \in \mathcal{R}_+[t]$ of exact degree $d_* - 1$ (with every coefficient in degrees $0, \dots, k_j - 1$ and $0, \dots, d_* - 1$, respectively, strictly positive) such that the $(R+2) \times (R+2)$ polynomial matrix (indexing rows and columns by $0, 1, \dots, R+1$)
+\[
+  I - B(t) :=
+  \begin{pmatrix}
+    1 - a(t) & -t^{L-1} & 0 & \cdots & 0 & 0 \\
+    -t v_1(t) & 1 - w_1 t^{k_1} & -t^{k_1} & \cdots & 0 & 0 \\
+    -t v_2(t) & 0 & 1 - w_2 t^{k_2} & \cdots & 0 & 0 \\
+    \vdots & \vdots & \vdots & \ddots & \vdots & \vdots \\
+    -t v_R(t) & 0 & 0 & \cdots & 1 - w_R t^{k_R} & -t^{k_R} \\
+    -t v_0(t) & 0 & 0 & \cdots & 0 & 1 - d_0(t)
+  \end{pmatrix}
+\]
+satisfies $B(t) \in t M_{R+2}(\mathcal{R}_{\ge 0}[t])$ and $\det(I - B(t)) = q(t)$ identically.
+\end{lemma}
+
+\begin{proof}
+\emph{1. Algebraic partial-fraction asymptotics.} Every complex root $\xi$ of $P(t)(1 - d_0(t)) = 0$ other than the simple root $t_0 = 1/\mu$ satisfies $|\xi| > 1/\mu$, since $w_j^{-1/k_j} > 1/\mu$ and $t_0$ is the unique minimum-modulus root of $1 - d_0$. Near $t_0$, $1 - d_0(t) = t_0 d_0'(t_0)(1 - \mu t) + O((1 - \mu t)^2)$, so $\lim_{t \to t_0} (1 - \mu t) F(t) = -C < 0$ where $C := \frac{-q(t_0)}{P(t_0) d_0'(t_0) t_0} > 0$. Decomposing the rational function $F(t) \in \mathbb{C}(t)$ into partial fractions yields
+\[
+  F(t) = \mathrm{Poly}(t) - \frac{C}{1 - \mu t} + \sum_{\xi \neq t_0} \sum_{\ell=1}^{m_\xi} \frac{c_{\xi,\ell}}{(1 - \xi^{-1} t)^\ell},
+\]
+where every $\xi$ in the sum obeys $|\xi|^{-1} < \mu$. Picking $\theta' \in (\max_{\xi \neq t_0} |\xi|^{-1}, \mu)$ gives $\alpha_n = -[t^n] F(t) = C \mu^n + O((\theta')^n)$ as $n \to \infty$ (purely algebraically, with no complex analysis).
+
+\emph{2. Exact peeling and polynomiality of $v_0(t)$.} Set $a(t) := \sum_{n=1}^{L-1} \alpha_n t^n$ and $R_0(t) := \sum_{m=0}^\infty \alpha_{L+m} t^m$. Writing $\trunc_{< k}$ for truncation of a power series to terms of degree strictly less than $k$, define inductively for $j = 1, \dots, R$ the polynomial $v_j(t) := \trunc_{< k_j}(R_{j-1}(t))$ and remainder $R_j(t) := t^{-k_j}\bigl((1 - w_j t^{k_j}) R_{j-1}(t) - v_j(t)\bigr)$; finally put $v_0(t) := (1 - d_0(t)) R_R(t)$. Setting $S_j := \sum_{s=1}^j k_s$ ($S_0 := 0$), telescoping $(1 - w_j t^{k_j}) R_{j-1} = v_j + t^{k_j} R_j$ gives
+\[
+  P(t)(1 - d_0(t)) R_0(t) \;=\; \sum_{j=1}^R t^{S_{j-1}} v_j(t) \Bigl(\prod_{s>j} (1 - w_s t^{k_s})\Bigr)(1 - d_0(t)) \;+\; t^{S_R} v_0(t).
+\]
+Since $P(t)(1 - d_0(t)) R_0(t) = t^{-L}\bigl((1 - a(t)) P(t)(1 - d_0(t)) - q(t)\bigr)$ is a polynomial of degree $\le S_R + d_* - 1$ (because $\deg a \le L - 1$ and $L > \deg q$), and each summand has degree $\le S_R + d_* - 1$, subtracting forces $v_0(t) \in \mathcal{R}[t]$ to be a polynomial of degree $\le d_* - 1$.
+
+\emph{3. Strict positivity for large $L$.} Set $\Pi_j := \prod_{s=1}^j (1 - w_s \mu^{-k_s}) > 0$ ($\Pi_0 := 1$). Inductively, $[t^m] R_j(t) = C \Pi_j \mu^{L + S_j + m} + O((\theta')^{L + S_j + m})$ uniformly in $m \ge 0$. Hence $[t^m] v_j(t) = C \Pi_{j-1} \mu^{L + S_{j-1} + m} + O((\theta')^{L + S_{j-1} + m}) > 0$ for $0 \le m < k_j$, and
+\[
+  [t^m] v_0(t) = C \Pi_R \mu^{L + S_R + m}\Bigl(1 - \sum_{s=1}^m d_{0,s} \mu^{-s}\Bigr) + O\bigl((\theta')^{L + S_R + m}\bigr) > 0
+\]
+for $0 \le m < d_*$ (since $1 - \sum_{s=1}^m d_{0,s}\mu^{-s} \ge d_{0,d_*}\mu^{-d_*} > 0$) whenever $L$ is sufficiently large.
+
+\emph{4. Determinant identity.} Expanding $\det(I - B(t))$ along column~$0$ gives $(1 - a(t))P(t)(1 - d_0(t))$ from row~$0$, $-t^{L + S_{j-1}} v_j(t) \prod_{s>j}(1 - w_s t^{k_s})(1 - d_0(t))$ from row~$j$ ($1 \le j \le R$), and $-t^{L + S_R} v_0(t)$ from row~$R+1$. By the telescoping identity above, the sum equals $(1 - a(t))P(t)(1 - d_0(t)) - t^L P(t)(1 - d_0(t)) R_0(t) = q(t)$ identically.
+\end{proof}
+
+\begin{proposition}[Linear-size shared companion-chain subdivision]
+\label{prop:subdiv}
+For any polynomial matrix $I - B(t)$ of the form in Lemma~\ref{lem:bidiag} with $L \ge \max(2, \deg q + 1)$, $B(t) \in t M_{R+2}(\mathcal{R}_{\ge 0}[t])$, and $\det(I - B(t)) = q(t)$, assume $k_j \le d_*$ for all $1 \le j \le R$, set $S_R := \sum_{j=1}^R k_j$ and $M_0 := \max(L - 1, d_*)$, write $v_0(t) = \sum_{m=0}^{d_*-1} v_{0,m} t^m$, and assume $d_{0,d_*} > 0$, $\gcd\{d : d_{0,d} > 0\} = 1$, $\alpha_n \ge 0$ ($\alpha_{L-1} > 0$ if $M_0 = L - 1$, or $v_{0,d_*-1} > 0$ if $M_0 = d_*$), and $v_{0,0} > 0$. Then there exists a primitive matrix $A$ over $\mathcal{R}_{\ge 0}$ of exact linear dimension
+\[
+  D(A) \;=\; S_R + L + M_0 + d_* - 2
+  \qquad \bigl(\text{for } L \ge d_* + 1:\; D(A) = S_R + 2L + d_* - 3\bigr)
+\]
+such that:
+\begin{enumerate}[label=(\roman*), leftmargin=2.4em]
+  \item $\det(I - tA) = \det(I - B(t)) = q(t)$ identically;
+  \item $I - tA$ is $\GL(\mathcal{R}[t])$-equivalent to $(I - B(t)) \oplus I_{D(A) - R - 2}$;
+  \item every length-$1$ self-loop $w_j t$ ($k_j = 1$) in $B(t)$ remains an untouched diagonal entry $A_{j,j} = w_j$.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\begin{tikzpicture}[font=\small, >=Stealth]
+  \definecolor{baseFill}{RGB}{22,118,64}
+  \definecolor{baseDraw}{RGB}{12,78,40}
+  \definecolor{auxFill}{RGB}{230,242,248}
+  \definecolor{auxDraw}{RGB}{32,102,140}
+  \definecolor{loopFill}{RGB}{252,240,220}
+  \definecolor{loopDraw}{RGB}{175,105,22}
+  \definecolor{retCol}{RGB}{150,48,48}
+
+  \tikzset{
+    basev/.style={circle, draw=baseDraw, fill=baseFill, text=white, font=\footnotesize\bfseries, minimum size=0.74cm, inner sep=1pt},
+    auxv/.style={circle, draw=auxDraw, fill=auxFill, text=black!85, font=\scriptsize, minimum size=0.70cm, inner sep=0.5pt},
+    auxvt/.style={circle, draw=auxDraw, fill=auxFill, text=black!85, font=\fontsize{6.5}{7.5}\selectfont, minimum size=1.06cm, inner sep=0.5pt},
+    loopv/.style={circle, draw=loopDraw, fill=loopFill, text=black!85, font=\scriptsize, minimum size=0.70cm, inner sep=0.5pt},
+    loopvt/.style={circle, draw=loopDraw, fill=loopFill, text=black!85, font=\fontsize{6.5}{7.5}\selectfont, minimum size=1.04cm, inner sep=0.5pt},
+    unit/.style={->, line width=0.95pt, black!80},
+    unitplain/.style={-, line width=0.95pt, black!80},
+    weight/.style={->, line width=1.15pt, loopDraw},
+    ret/.style={->, line width=1.0pt, retCol, dashed}
+  }
+
+  \node[basev] (v0) at (0, 2.3) {$0$};
+  \node[auxv] (x1) at (1.60, 2.3) {$x_1$};
+  \node[font=\small] (xdots) at (2.80, 2.3) {$\cdots$};
+  \node[auxvt] (xL) at (4.05, 2.3) {$x_{L-2}$};
+  \node[basev] (v1) at (5.65, 2.3) {$1$};
+
+  \node[auxv] (z11) at (7.05, 2.3) {$z_{1,1}$};
+  \node[font=\small] (z1dots) at (8.00, 2.3) {$\cdots$};
+  \node[auxvt] (z1e) at (9.05, 2.3) {$z_{1,k_1-1}$};
+  \node[basev] (v2) at (10.55, 2.3) {$2$};
+
+  \node[font=\small] (vdots) at (11.65, 2.3) {$\cdots$};
+  \node[basev] (vR1) at (12.85, 2.3) {$R\!+\!1$};
+
+  \draw[unit] (v0) -- node[above, font=\scriptsize] {$1$} (x1);
+  \draw[unitplain] (x1) -- node[above, font=\scriptsize] {$1$} (xdots);
+  \draw[unit] (xdots) -- node[above, font=\scriptsize] {$1$} (xL);
+  \draw[unit] (xL) -- node[above, font=\scriptsize] {$1$} (v1);
+
+  \draw[unit] (v1) -- node[above, font=\scriptsize] {$1$} (z11);
+  \draw[unitplain] (z11) -- node[above, font=\scriptsize] {$1$} (z1dots);
+  \draw[unit] (z1dots) -- node[above, font=\scriptsize] {$1$} (z1e);
+  \draw[unit] (z1e) -- node[above, font=\scriptsize] {$1$} (v2);
+  \draw[unitplain] (v2) -- (vdots);
+  \draw[unit] (vdots) -- node[above, font=\scriptsize] {$1$} (vR1);
+
+  \draw[weight] (z1e) to[bend right=42] node[above, font=\scriptsize\bfseries, text=loopDraw] {$w_1$ (cycle length $k_1$)} (v1);
+
+  \node[font=\scriptsize, text=auxDraw, align=center] at (2.82, 3.24) {Superdiagonal chain $X$\\($L-2$ vertices)};
+  \node[font=\scriptsize, text=auxDraw, align=center] at (8.05, 4.02) {Shared out-chain $Z_1$ ($k_1-1$ vertices)};
+
+  \node[loopv] (u1) at (12.85, 0.72) {$u_1$};
+  \node[font=\small] (udots) at (12.85, -0.40) {$\vdots$};
+  \node[loopvt] (uD) at (12.85, -1.56) {$u_{d_*-1}$};
+
+  \draw[unitplain] (uD) -- node[left, font=\scriptsize] {$1$} (udots);
+  \draw[unit] (udots) -- node[left, font=\scriptsize] {$1$} (u1);
+  \draw[unit] (u1) -- node[left, font=\scriptsize] {$1$} (vR1);
+
+  \draw[weight] (vR1) to[bend left=28] (u1);
+  \node[font=\scriptsize\bfseries, text=loopDraw, fill=white, inner sep=0.8pt] at (13.30, 1.48) {$d_{0,2}$};
+  \draw[weight] (vR1) to[bend left=54] node[right=2pt, font=\scriptsize\bfseries, text=loopDraw] {$d_{0,d_*}$} (uD);
+  \node[font=\scriptsize, text=loopDraw, align=left] at (15.75, -0.45) {Shared loop-chain $U$\\($d_*-1$ vertices;\\primitive via $\gcd=1$)};
+
+  \node[auxv] (y1) at (0, 0.78) {$y_1$};
+  \node[auxv] (y2) at (0, -0.44) {$y_2$};
+  \node[font=\small] (ydots) at (0, -1.36) {$\vdots$};
+  \node[auxvt] (yM) at (0, -2.42) {$y_{M_0-1}$};
+
+  \draw[unitplain] (yM) -- node[left=1pt, font=\scriptsize] {$1$} (ydots);
+  \draw[unit] (ydots) -- node[left=1pt, font=\scriptsize] {$1$} (y2);
+  \draw[unit] (y2) -- node[left=1pt, font=\scriptsize] {$1$} (y1);
+  \draw[unit] (y1) -- node[left=1pt, font=\scriptsize] {$1$} (v0);
+
+  \node[font=\scriptsize, text=auxDraw, align=right] at (-1.85, -0.82) {Shared column-$0$\\in-chain $Y$\\($M_0-1$ vertices)};
+
+  \draw[ret] (v0) to[bend right=50] (y2);
+  \draw[ret] (v1) to[bend left=16] (y1);
+  \draw[ret] (v2) to[bend left=22] (y2);
+  \draw[ret] (vR1) to[bend left=18] (yM);
+  \node[font=\scriptsize, text=retCol, fill=white, inner sep=1pt] at (-1.04, 1.05) {$\alpha_d$};
+  \node[font=\scriptsize, text=retCol, fill=white, inner sep=1.2pt] at (3.22, 1.06) {$t v_1(t)$};
+  \node[font=\scriptsize, text=retCol, fill=white, inner sep=1.2pt] at (6.20, 0.36) {$t v_2(t)$};
+  \node[font=\scriptsize\bfseries, text=retCol, fill=white, inner sep=1.5pt] at (6.85, -2.52)
+    {return edges $t v_0(t)$ (plus direct edge $R{+}1 \xrightarrow{v_{0,0}} 0$)};
+\end{tikzpicture}}
+  \caption{Directed graph of Proposition~\ref{prop:subdiv}. Sharing the column-$0$ in-chain $Y$, the superdiagonal chain $X$, the cycle out-chains $Z_j$, and the primitive loop-chain $U$ keeps the scalar matrix dimension $D(A) = S_R + L + M_0 + d_* - 2$ strictly linear in $L$, $S_R$, and $d_*$, while preserving $\det(I - tA) = q(t)$ identically.}
+  \label{fig:subdiv}
+\end{figure}
+
+\begin{proof}
+On base vertices $V_0 = \{0, 1, \dots, R+1\}$, attach four pairwise disjoint auxiliary path families $V_{\mathrm{aux}} = Y \sqcup X \sqcup (\bigsqcup_{j=1}^R Z_j) \sqcup U$ using $1 \in \mathcal{R}_+$ (Figure~\ref{fig:subdiv}):
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item \emph{Shared column-$0$ in-chain $Y = \{y_1, \dots, y_{M_0-1}\}$ ($M_0 - 1$ vertices):} unit edges $y_{M_0-1} \xrightarrow{1} \dots \xrightarrow{1} y_1 \xrightarrow{1} 0$. For every $u \in V_0$ and monomial $c t^d$ of $B_{u,0}(t)$ ($1 \le d \le M_0$, since $\deg(t v_j) \le k_j \le d_* \le M_0$, $\deg(t v_0) \le d_* \le M_0$, and $\deg a \le L - 1 \le M_0$), add the edge $u \xrightarrow{c} 0$ (if $d = 1$) or $u \xrightarrow{c} y_{d-1}$ (if $d \ge 2$).
+  \item \emph{Superdiagonal chain $X = \{x_1, \dots, x_{L-2}\}$ ($L - 2$ vertices; empty if $L = 2$):} unit edges $0 \xrightarrow{1} x_1 \xrightarrow{1} \dots \xrightarrow{1} x_{L-2} \xrightarrow{1} 1$ (or directly $0 \xrightarrow{1} 1$ if $L = 2$).
+  \item \emph{Shared out-chains $Z_j = \{z_{j,1}, \dots, z_{j,k_j-1}\}$ ($1 \le j \le R$, total $S_R - R$ vertices):} if $k_j = 1$, set $Z_j = \emptyset$ and add direct edges $j \xrightarrow{w_j} j$ and $j \xrightarrow{1} j+1$ (keeping $A_{j,j} = w_j$ untouched); if $k_j \ge 2$, add unit edges $j \xrightarrow{1} z_{j,1} \xrightarrow{1} \dots \xrightarrow{1} z_{j,k_j-1}$ and exit edges $z_{j,k_j-1} \xrightarrow{w_j} j$ and $z_{j,k_j-1} \xrightarrow{1} j+1$.
+  \item \emph{Shared loop-chain $U = \{u_1, \dots, u_{d_*-1}\}$ ($d_* - 1$ vertices):} unit edges $u_{d_*-1} \xrightarrow{1} \dots \xrightarrow{1} u_1 \xrightarrow{1} R+1$, together with edges $R+1 \xrightarrow{d_{0,d}} u_{d-1}$ ($d \ge 2$) and $R+1 \xrightarrow{d_{0,1}} R+1$ (if $d_{0,1} > 0$).
+\end{enumerate}
+
+The total vertex count is $(R + 2) + (M_0 - 1) + (L - 2) + (S_R - R) + (d_* - 1) = S_R + L + M_0 + d_* - 2$. Partitioning $I - tA = \bigl(\begin{smallmatrix} M_{00} & M_{01} \\ M_{10} & M_{11} \end{smallmatrix}\bigr)$ along $V_0 \sqcup V_{\mathrm{aux}}$, the block $M_{11}$ is block-diagonal with directed-path blocks $I_m - t J_m$ (where $J_m$ is the $m \times m$ nilpotent shift matrix with $1$'s on the superdiagonal), hence invertible over $\mathcal{R}[t]$ with $\det M_{11} = 1$ and $(I_m - t J_m)^{-1} = \sum_{s=0}^{m-1} t^s J_m^s$. Block Gaussian elimination over $\mathcal{R}[t]$ reduces $I - tA$ to $(M_{00} - M_{01} M_{11}^{-1} M_{10}) \oplus M_{11}$, which is $\GL(\mathcal{R}[t])$-equivalent to $(I - B(t)) \oplus I_{|V_{\mathrm{aux}}|}$, proving (i)--(iii). Strong connectivity follows from the spine cycle $0 \xrightarrow{X} 1 \xrightarrow{Z_1} \dots \xrightarrow{Z_R} R+1 \xrightarrow{v_{0,0}} 0$ visiting all of $V_0$, $X$, and $\bigcup_j Z_j$, the maximal in-chain cycle visiting all of $Y$ (via $\alpha_{L-1} > 0$ or $v_{0,d_*-1} > 0$), and the $d_{0,d_*} > 0$ cycle visiting all of $U$. Primitivity follows immediately from $\gcd\{d : d_{0,d} > 0\} = 1$ at vertex $R+1$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+For $k \ge 2$, choose $N \ge 10$ satisfying \eqref{eq:N_cond} and combine Lemma~\ref{lem:peel}, Proposition~\ref{prop:positivity}, Lemma~\ref{lem:bidiag} (with $d_* = 2N$), and Proposition~\ref{prop:subdiv} directly.
+\end{proof}
+
+\section{Irreducible Periodic, Nonnegative, and All-Dimension Realizations}
+\label{sec:periodic}
+
+Combining Theorem~\ref{thm:main} with the classical Perron--Frobenius reductions of Boyle and Handelman \cite[\S1]{BoyleHandelman1991} (see also \cite[\S\S4.4--4.5]{BoyleSchmieding2024}) yields complete nonzero-spectrum characterizations for arbitrary irreducible and nonnegative matrices over every unital subring $\mathcal{R} \neq \mathbb{Z}$, together with exact realization in every dimension above the minimum.
+
+\begin{theorem}[Irreducible periodic-$p$ nonzero spectra over all unital $\mathcal{R} \neq \mathbb{Z}$]
+\label{thm:periodic}
+Let $\mathcal{R} \subset \mathbb{R}$ be any unital subring with $\mathcal{R} \neq \mathbb{Z}$, $p \ge 1$ an integer, and $\Gamma$ a nonempty tuple of nonzero complex numbers. Then $\Gamma$ is the nonzero spectrum of an irreducible matrix $A$ of period $p$ over $\mathcal{R}_{\ge 0}$ if and only if:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item $\Gamma = \Lambda^{1/p}$ for a $k$-tuple $\Lambda = (\lambda_1, \dots, \lambda_k)$ of nonzero complex numbers (each $\lambda_j$ replaced by all $p$ of its complex $p$-th roots), equivalently $q_\Gamma(t) = q_\Lambda(t^p)$;
+  \item $\Lambda$ has a unique element of strictly maximal modulus $\lambda_1 \in (0, \infty)$;
+  \item $q_\Lambda(t) \in 1 + t\mathcal{R}[t]$ (equivalently $p_\Gamma(t) \in \mathcal{R}[t]$);
+  \item $s_n(\Lambda) \ge 0$ for all $n \ge 1$, and $s_n(\Lambda) > 0 \implies s_{nm}(\Lambda) > 0$ for all $m \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) By Perron--Frobenius cyclic normal form, $A$ is permutation-similar to a $p \times p$ block-cyclic matrix with off-diagonal blocks $A_0, \dots, A_{p-1}$ cycling $C_0 \to C_1 \to \dots \to C_{p-1} \to C_0$. Block Gaussian elimination on $C_1, \dots, C_{p-1}$ in $I - tA$ yields $\det(I - tA) = \det(I - t^p D_0)$ where $D_0 := A_0 A_1 \cdots A_{p-1}$ is primitive over $\mathcal{R}_{\ge 0}$; the necessity direction of Theorem~\ref{thm:main} applied to $D_0$ gives (1)--(4).
+
+($\Leftarrow$) Realize $\Lambda$ by a primitive $m \times m$ matrix $D$ over $\mathcal{R}_{\ge 0}$ via Theorem~\ref{thm:main}. The $pm \times pm$ block-cyclic matrix $A$ with superdiagonal blocks $I_m$ ($1 \in \mathcal{R}_+$) and bottom-left block $D$ satisfies $A^p = \operatorname{diag}(D, \dots, D)$, hence is irreducible of period $p$ with $\det(I - tA) = \det(I - t^p D) = q_\Lambda(t^p) = q_\Gamma(t)$.
+\end{proof}
+
+\begin{corollary}[Arbitrary nonnegative matrices over $\mathcal{R} \neq \mathbb{Z}$]
+\label{cor:nonneg}
+Let $\mathcal{R} \subset \mathbb{R}$ be any unital subring with $\mathcal{R} \neq \mathbb{Z}$. A finite (possibly empty) tuple $\Gamma$ of nonzero complex numbers is the nonzero spectrum of a nonnegative matrix over $\mathcal{R}_{\ge 0}$ if and only if $\Gamma$ partitions as a finite disjoint union $\Gamma = \bigsqcup_{s=1}^r \Gamma_s$ ($r \ge 0$, with $r = 0$ corresponding to nilpotent matrices $\Gamma = \emptyset$) where each $\Gamma_s$ satisfies Conditions~(1)--(4) of Theorem~\ref{thm:periodic} for some period $p_s \ge 1$.
+\end{corollary}
+
+\begin{proof}
+Block-triangular Perron--Frobenius decomposition gives ($\Rightarrow$); direct sums of realizations from Theorem~\ref{thm:periodic} (or the $1 \times 1$ zero matrix for $r = 0$) give ($\Leftarrow$).
+\end{proof}
+
+\begin{corollary}[All-dimension realization via $\mathcal{R}_+$-state-splitting]
+\label{cor:alldim}
+Let $\mathcal{R} \subset \mathbb{R}$ be any unital subring with $\mathcal{R} \neq \mathbb{Z}$. If $\Gamma$ is realized by a $d \times d$ primitive (resp.\ irreducible period-$p$) matrix $A$ over $\mathcal{R}_{\ge 0}$, then for every integer $N \ge d$, $\Gamma$ is realized by an $N \times N$ primitive (resp.\ irreducible period-$p$) matrix over $\mathcal{R}_{\ge 0}$ (including when the Perron root equals $1$, unlike $\mathcal{R} = \mathbb{Z}$ where Perron root $1$ forces $d = 1$ in the primitive case and $d = p$ in the irreducible period-$p$ case).
+\end{corollary}
+
+\begin{proof}
+It suffices to pass from $d$ to $d + 1$. By Lemma~\ref{lem:dense}, pick $u \in \mathcal{R}_+ \cap (0, 1)$, so $1 - u \in \mathcal{R}_+$. Pick any vertex $v \in \{1, \dots, d\}$ (lying in cyclic class $C_0$). Define $R \in M_{(d+1) \times d}(\mathcal{R}_{\ge 0})$ duplicating row~$v$ ($e_v \mapsto e_{v'} + e_{v''}$, $e_w \mapsto e_w$ for $w \neq v$) and $S \in M_{d \times (d+1)}(\mathcal{R}_{\ge 0})$ splitting column~$v$ into $v', v''$ ($e_{v'} \mapsto u e_v$, $e_{v''} \mapsto (1 - u) e_v$, $e_w \mapsto e_w$). Then $S R = I_d$, so $\tilde{A} := R A S \in M_{d+1}(\mathcal{R}_{\ge 0})$ satisfies $\det(I_{d+1} - t\tilde{A}) = \det(I_d - t S R A) = \det(I_d - t A) = q_\Gamma(t)$. Both $v'$ and $v''$ belong to $C_0$, copying row~$v$'s outgoing edges into $C_1$ while splitting incoming edges from $C_{p-1}$ with positive weights $u$ and $1 - u$, which preserves irreducibility and exact period $p$.
+\end{proof}
+
+\section{Explicit Polynomial Realization-Size Bounds}
+\label{sec:size}
+
+We now turn the elementary construction of Section~\ref{sec:thm1} into the explicit dimension bound of Theorem~\ref{thm:size}. Throughout this section, $\mathcal{R} \subset \mathbb{R}$ is any unital subring with $\mathcal{R} \neq \mathbb{Z}$, $\Lambda = (\lambda_1, \dots, \lambda_k)$ ($k \ge 2$) satisfies Conditions~(1)--(3), $\tau = \rho/\lambda_1$, $G = 1 - \tau \in (0, 1)$, and $M_+(\Lambda) = \inf_{n \in S,\, n \ge 2} s_n/\lambda_1^n > 0$.
+
+\Needspace{5\baselineskip}
+Three refinements make the dimension bound completely explicit and polynomial:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item \emph{Zero-subtraction coefficient identities} (Lemma~\ref{lem:zerosub}) express every coefficient of $v_1, \dots, v_R, v_0$ as a strictly positive linear combination of coefficients of the partial-product series $P_r(t) A(t)$ (where $P_r(t) := \prod_{j=1}^r (1 - w_j t^{k_j})$ and $A(t) := \sum_{n=1}^\infty \alpha_n t^n$), eliminating cancellation in $v_0(t)$;
+  \item \emph{Degree-adaptive peeling} bounds $S_R = \sum_{j=1}^R k_j$ quadratically in $N$ times $M_+^{-1}$ plus a $(k/G)^{2.56}$ term;
+  \item \emph{Elementary Dobrushin renewal contraction} (proved in Appendix~\ref{app:renewal}, with no complex analysis) gives an explicit exponential convergence rate for the normalized sequence $y_m = \alpha_m \mu^{-m}$, pinning the truncation length $L$ linearly in $S_R$ plus an explicit threshold.
+\end{enumerate}
+
+\subsection{Zero-subtraction coefficient identities}
+
+Set $A(t) := \sum_{n=1}^\infty \alpha_n t^n = 1 - \frac{q(t)}{P(t)(1 - d_0(t))}$, $P_r(t) := \prod_{j=1}^r (1 - w_j t^{k_j})$ ($P_0 := 1$, $P_R = P$), and $S_r := \sum_{j=1}^r k_j$ ($S_0 := 0$).
+
+\begin{lemma}[Zero-subtraction identities for Lemma~\ref{lem:bidiag}]
+\label{lem:zerosub}
+Let $R_r(t)$, $v_r(t)$, and $v_0(t)$ be constructed in Lemma~\ref{lem:bidiag} with $\deg d_0 = 2N$ (supported on $[N+1, 2N]$).
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item For every $0 \le r \le R$ and every $m \ge 0$, $[t^m] R_r(t) = [t^{L + S_r + m}]\bigl(P_r(t) A(t)\bigr)$; in particular, $[t^m] v_r(t) = [t^{L + S_{r-1} + m}]\bigl(P_{r-1}(t) A(t)\bigr)$ for $1 \le r \le R$ and $0 \le m < k_r$.
+  \item Whenever $L > \max(2N, k - S_R)$, $v_0(t) = (1 - d_0(t)) R_R(t)$ has degree $\le 2N - 1$ and satisfies
+  \[
+    [t^m] v_0(t) \;=\; \sum_{j = \max(m+1,\, N+1)}^{2N} d_{0,j} \cdot [t^{L + S_R + m - j}]\bigl(P(t) A(t)\bigr)
+    \qquad (0 \le m \le 2N - 1).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At $r = 0$, $[t^m] R_0 = \alpha_{L+m} = [t^{L+m}](P_0 A)$. Inductively, $[t^m] R_r = [t^{m+k_r}] R_{r-1} - w_r [t^m] R_{r-1} = [t^{L + S_r + m}]\bigl((1 - w_r t^{k_r}) P_{r-1} A\bigr) = [t^{L + S_r + m}](P_r A)$.
+
+(2) Put $\beta_n := [t^n](P A)$. Since $(1 - d_0) P A = P(1 - d_0) - q$ is a polynomial of degree $\le \max(S_R + 2N, k)$, every $n > \max(S_R + 2N, k)$ satisfies $\beta_n = \sum_{j=N+1}^{2N} d_{0,j} \beta_{n-j}$. For $L > \max(2N, k - S_R)$ and $m \ge 0$, $n := L + S_R + m > \max(S_R + 2N, k)$, so $[t^m] v_0 = \beta_n - \sum_{j=N+1}^{\min(m, 2N)} d_{0,j} \beta_{n-j}$ vanishes for $m \ge 2N$ and equals $\sum_{j = \max(m+1, N+1)}^{2N} d_{0,j} \beta_{n-j}$ for $0 \le m \le 2N - 1$.
+\end{proof}
+
+\subsection{Sharp parameters, degree-adaptive peeling, and tight \texorpdfstring{$\omega$}{omega}-bracket}
+
+Set
+\[
+  r_0 := 1 - \frac{G}{5} \in \left(\frac{4}{5}, 1\right), \qquad
+  C_1' := 2 + e^{2 + e} < 115, \qquad
+  N := \left\lceil \frac{5}{4 G} \ln\!\left(\frac{21{,}000\, k}{G}\right) \right\rceil.
+\]
+Since $k \ge 2$ and $G < 1$, we have $\frac{21{,}000 k}{G} > 42{,}000$ ($\ln 42{,}000 > 10.645$), whence $N \ge 14$, $N > \frac{7.5}{G}$, and $N \le \frac{1.35}{G} \ln(\frac{21{,}000 k}{G})$. Moreover:
+\begin{itemize}[leftmargin=1.8em]
+  \item $1 - \frac{\tau}{r_0} = \frac{4G}{5 - G} \ge \frac{4}{5} G$, so $\frac{\tau}{r_0} \le e^{-4G/5}$;
+  \item $\frac{G}{5} < -\ln r_0 \le \ln(\frac{5}{4}) G$, so $\frac{1.5}{N} < -\ln r_0$, i.e.\ $e^{-1.5/N} > r_0$;
+  \item since $G N < \frac{5}{4} \ln(\frac{21{,}000 k}{G}) + 1$ and $\frac{5}{2} \ln(\frac{5}{4}) < 0.56$, we have $r_0^{-2N} \le (\frac{5}{4})^2 (\frac{21{,}000 k}{G})^{\frac{5}{2}\ln(5/4)} \le 410 (k/G)^{0.56}$, while $1 - r_0^2 \ge \frac{9}{25} G > \frac{G}{3}$ yields $\sum_{j=1}^N r_0^{-2j} \le \frac{3}{G} r_0^{-2N}$.
+\end{itemize}
+
+In the peeling induction of Lemma~\ref{lem:peel} over $j \in S \cap \{1, \dots, N\}$, replace $\varepsilon_j$ by the degree-adaptive scaled ceiling
+\[
+  \tilde{\varepsilon}_j := \min\!\left(\frac{M_+(\Lambda)}{2 k N},\; \frac{r_0^{2j}}{288 C_1' k N H_N}\right), \qquad
+  M_j := \max\!\left(2,\; \left\lceil \frac{2 \tilde{a}_j}{\tilde{\varepsilon}_j} \right\rceil\right),
+\]
+where $\tilde{a}_j := a_j \lambda_1^{-j} \le k/j$, and split $a_j = \sum_{i=1}^{M_j} w_{j,i}$ over $\mathcal{R}_+$ with $\tilde{w}_{j,i} := w_{j,i}\lambda_1^{-j} < \tilde{\varepsilon}_j$. Let us verify the three resulting estimates:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item \emph{Lower-degree trace preservation:} For $m = \ell j \le N$ ($\ell \ge 2$), $j \sum_{i=1}^{M_j} \tilde{w}_{j,i}^\ell \le k \tilde{\varepsilon}_j \le \frac{M_+(\Lambda)}{2N} \le \frac{\tilde{s}_m}{2N}$ (where $\tilde{s}_m := s_m \lambda_1^{-m}$), keeping $s_m^{(m-1)} > \frac{1}{2} s_m > 0$.
+  \item \emph{Weighted $\ell^1(r_0^{-n})$ error bound:} Factor $F_0(u/\lambda_1) = (1 - u) e^{H_N(u)} G_N(u) E_\varepsilon(u)$ with
+  \[
+    G_N(u) := \prod_{j=2}^k \Bigl((1 - \tilde{\lambda}_j u) e^{H_N(\tilde{\lambda}_j u)}\Bigr), \qquad
+    E_\varepsilon(u) := P(u/\lambda_1)^{-1} \exp\!\left(-\sum_{m=1}^N \frac{\tilde{s}_m}{m} u^m\right),
+  \]
+  where $\tilde{\lambda}_j := \lambda_j/\lambda_1$. Write $G_N(u) = \prod_{j=2}^k (1 + \varphi_j(u))$ with $\varphi_j(u) := (1 - \tilde{\lambda}_j u) e^{H_N(\tilde{\lambda}_j u)} - 1 = -\sum_{m=N+1}^\infty \frac{\gamma_{m-1-N}}{m} \tilde{\lambda}_j^m u^m$ ($0 < \gamma_{m-1-N} \le 1$ by Lemma~\ref{lem:dickman}(1)). Each factor satisfies
+  \[
+    \|\varphi_j\|_{r_0} \;\le\; \sum_{m=N+1}^\infty \frac{(\tau/r_0)^m}{m} \;\le\; \frac{(\tau/r_0)^{N+1}}{(N+1)(1 - \tau/r_0)} \;\le\; \frac{5 e^{-4GN/5}}{4 G N} \;\le\; \frac{1}{144 C_1' k N}
+  \]
+  (using $180 C_1' < 20{,}700 < 21{,}000$). By submultiplicativity of the $\ell^1(r_0^{-n})$ norm and $(1 + x)^{k-1} - 1 \le 2 k x$ for $k x \le \frac{1}{2}$, we get $\|G_N - 1\|_{r_0} \le \frac{1}{72 C_1' N}$.
+
+  For $E_\varepsilon(u)$, writing $P_{< m}$ for the product of all peeled factors of degree strictly less than $m$ (and $\tilde{a}_m := 0$ when $m \notin S$), at each degree $1 \le m \le N$ the $\ell = 1$ peeling weight $m \tilde{a}_m$ plus the $\ell \ge 2$ proper-divisor contributions $\tr_m(P_{< m})\lambda_1^{-m}$ sum identically to $\tilde{s}_m$, so every degree $1 \le m \le N$ cancels identically in $\log E_\varepsilon(u) = \sum_{j,i} \sum_{\ell=1}^\infty \frac{\tilde{w}_{j,i}^\ell}{\ell} u^{\ell j} - \sum_{m=1}^N \frac{\tilde{s}_m}{m} u^m$. The remaining terms have exclusively nonnegative coefficients with $\ell \ge 2$ and $\ell j \ge N + 1$. Since $\tilde{w}_{j,i} r_0^{-j} < \frac{1}{2}$ and $\sum_{j,i} \tilde{w}_{j,i} = \sum_{j=1}^N \tilde{a}_j \le k H_N$, we have
+  \[
+    \log E_\varepsilon(r_0^{-1}) \;\le\; \sum_{j,i} \sum_{\ell=2}^\infty \frac{(\tilde{w}_{j,i} r_0^{-j})^\ell}{\ell} \;\le\; 2 \sum_{j,i} \tilde{w}_{j,i}^2 r_0^{-2j} \;\le\; \frac{2 k H_N}{288 C_1' k N H_N} \;=\; \frac{1}{144 C_1' N},
+  \]
+  giving $\|E_\varepsilon - 1\|_{r_0} \le \frac{1}{72 C_1' N}$. Since both $G_N(u) - 1$ and $E_\varepsilon(u) - 1$ vanish through degree $N$, the error series $H := G_N E_\varepsilon - 1$ satisfies $H(u) = O(u^{N+1})$ and $\|H\|_{r_0} \le \frac{1}{24 C_1' N} < \frac{1}{2400 N}$.
+  \item \emph{Total peeling degree $S_R$:} Summing $j M_j \le 3j + \frac{2k}{\tilde{\varepsilon}_j}$ over $1 \le j \le N$ yields
+  \begin{equation}
+    S_R \;\le\; 2 N^2 \;+\; \frac{4 k^2 N^2}{M_+(\Lambda)} \;+\; \frac{1728\, C_1' k^2 N H_N}{G}\, r_0^{-2N}.
+    \label{eq:SR_bound}
+  \end{equation}
+\end{enumerate}
+
+\emph{Tight $\omega$-bracket.} Choosing $d_{0,m} \in \mathcal{R}_+ \cap (\frac{2}{5} b_m, \frac{1}{2} b_m)$ for $m \in [N+1, 2N]$ gives $\tilde{b}_m^{\mathrm{full}} \in [\frac{0.99}{m}, \frac{1.01}{m}]$ and $\tilde{d}_m \in (\frac{0.396}{m}, \frac{0.505}{m})$. Since $\tilde{d}(1) < 0.36 < 1$, we have $1 = \tilde{d}(\omega) \le \omega^{2N} \tilde{d}(1) < 0.36\,\omega^{2N}$, so $\omega^{2N} > \frac{25}{9} > e$ and hence $\omega > e^{1/(2N)} > 1 + \frac{1}{2N}$. Conversely, since $x \mapsto e^x/x$ attains its minimum $e$ on $[1, 2]$,
+\[
+  \tilde{d}(e^{1/N}) \;>\; \frac{0.396}{N} \sum_{m=N+1}^{2N} \frac{e^{m/N}}{m/N} \;\ge\; 0.396\, e \;>\; 1.07 \;>\; 1,
+\]
+forcing $\omega < e^{1/N}$. Thus
+\begin{equation}
+  e^{1/(2N)} \;<\; \omega \;<\; e^{1/N} \;<\; e^{1.5/N} \;<\; r_0^{-1}
+  \label{eq:omega_bracket}
+\end{equation}
+(in particular $\mu = \lambda_1/\omega > r_0 \lambda_1$, whence every peeled weight satisfies $w_{j,i} < \frac{1}{2} r_0^j \lambda_1^j < \mu^j$). By the Mean Value Theorem on $(0, 1]$, $H_N(\omega) \le 1 + \ln N + e$ and $1 + \sum_{m=N+1}^\infty \tilde{b}_m \omega^m = 2 + (\omega - 1)e^{H_N(\omega)} \le 2 + e^{2 + e} = C_1' < 115$. Therefore $T_\infty \le C_1' \|H\|_{r_0} \le \frac{1}{24N} < \frac{1}{2} m_0$, and repeating Steps~2--3 of the proof of Proposition~\ref{prop:positivity} (with $r_0$ and $C_1'$ in place of $\sigma$ and $C_1$, using $H(u) = O(u^{N+1})$ and $\|H\|_{r_0} < \frac{1}{2400 N}$) guarantees $\alpha_n \in \mathcal{R}_+$ for every $n \ge N + 1$.
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:size}}{2}}
+
+Let $p_j := \tilde{d}_j \omega^j$ ($j \in [N+1, 2N]$, $\sum p_j = 1$) and $\mathbb{E}[X] := \sum_{j=N+1}^{2N} j p_j \in [N+1, 2N]$, and define
+\[
+  C_{\mathrm{main}} := \frac{-q(1/\mu)}{P(1/\mu)\,\mathbb{E}[X]}, \qquad
+  \eta_0 := \frac{1}{373{,}248}.
+\]
+In Appendix~\ref{app:renewal} (Lemma~\ref{lem:app_ym}), we prove purely elementarily via Dobrushin renewal contraction that for all $N \ge 14$ and all $m \ge 32 N$,
+\begin{equation}
+  \bigl|y_m - C_{\mathrm{main}}\bigr| \;\le\; 35{,}000 \exp\!\left(-\frac{\eta_0 m}{30 N}\right).
+  \label{eq:ym_rate}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:size}]
+Write $P_r(t) = \sum_{s=0}^{S_r} p_{r,s} t^s$. For $0 \le r \le R$ and any $n \ge S_R + M_*$ (with $M_* \ge 32N$ chosen below),
+\[
+  \mu^{-n} [t^n]\bigl(P_r(t) A(t)\bigr) \;=\; P_r(1/\mu)\, C_{\mathrm{main}} \;+\; \sum_{s=0}^{S_r} p_{r,s} \mu^{-s} (y_{n-s} - C_{\mathrm{main}}).
+\]
+We lower-bound the main term and upper-bound the error sum:
+\begin{itemize}[leftmargin=1.8em]
+  \item Since $1 - \tau \omega > 1 - \tau/r_0 \ge \frac{4}{5} G > G/2$ and $\omega - 1 > \frac{1}{2N}$,
+  \[
+    P_r(1/\mu)\, C_{\mathrm{main}} \;\ge\; P(1/\mu)\, C_{\mathrm{main}} \;=\; \frac{-q(1/\mu)}{\mathbb{E}[X]} \;>\; \frac{(\omega - 1)(1 - \tau \omega)^{k-1}}{2 N} \;>\; \frac{(G/2)^{k-1}}{4 N^2}.
+  \]
+  \item For the coefficient sum of $P_r$, writing $\tilde{w}_j := w_j \lambda_1^{-k_j}$ and using $H_N(\omega) \le 1 + \ln N + e$,
+  \[
+    \sum_{s=0}^{S_r} |p_{r,s}| \mu^{-s} \;\le\; \prod_{j=1}^r (1 + w_j \mu^{-k_j}) \;\le\; \exp\!\left(\sum_{j=1}^R \tilde{w}_j \omega^{k_j}\right) \;\le\; \exp\bigl(k H_N(\omega)\bigr) \;\le\; e^{k(1+e)} N^k.
+  \]
+\end{itemize}
+Set
+\[
+  M_* := \max\!\left(32 N,\; \left\lceil \frac{30 N}{\eta_0}\left(12 + 4 k + (k + 2)\ln N + (k - 1)\ln\frac{2}{G}\right) \right\rceil\right),
+  \qquad L := S_R + 2N + M_* + k.
+\]
+Since $\ln(140{,}000) < 12$ and $1 + e < 4$, \eqref{eq:ym_rate} implies $e^{k(1+e)} N^k |y_m - C_{\mathrm{main}}| < \frac{(G/2)^{k-1}}{4 N^2} < P_r(1/\mu) C_{\mathrm{main}}$ for every $m \ge M_*$. Every index $n$ appearing in Lemma~\ref{lem:zerosub} obeys $n - s \ge M_*$, so every coefficient of $v_1, \dots, v_R$, and $v_0$ lies strictly in $\mathcal{R}_+$. Applying Proposition~\ref{prop:subdiv} with $d_* = 2N$ and $L \ge 2N + 1$ produces a primitive matrix $A$ over $\mathcal{R}_{\ge 0}$ with $\det(I - tA) = q(t)$ and exact dimension
+\[
+  D(A) \;=\; S_R + 2L + 2N - 3 \;=\; 3 S_R + 2 M_* + 6 N + 2 k - 3.
+\]
+Writing $\mathcal{L} := \ln(\frac{21{,}000 k}{G}) > 10.645$, we have $N \le \frac{1.35}{G}\mathcal{L}$, and using $\ln x \le x/e$ at $x = 1.35\,\mathcal{L}/42{,}000$ gives $\ln N \le \mathcal{L} + \ln\bigl(\frac{1.35\,\mathcal{L}}{21{,}000 k}\bigr) < 1.001\,\mathcal{L}$, whence $H_N \le 1 + \ln N < 1.1\,\mathcal{L}$, $\ln(2/G) < \mathcal{L}$, and $12 + 4k + (k+2)\ln N + (k-1)\ln(2/G) < (2.001 k + 1.002 + 4k/\mathcal{L} + 12/\mathcal{L})\mathcal{L} < 3.5\, k \mathcal{L}$ (for $k \ge 2$). Combining with $\frac{30}{\eta_0} < 1.12 \times 10^7$ and $\frac{k}{G} \ge 2 \implies \frac{k}{G} \le \frac{1}{2.94} (\frac{k}{G})^{2.56}$ gives:
+\begin{itemize}[leftmargin=1.8em]
+  \item $3 S_R \le 6 N^2 + \frac{22 k^2}{M_+(\Lambda)\, G^2}\mathcal{L}^2 + 3.7 \times 10^8 \left(\frac{k}{G}\right)^{2.56}\mathcal{L}^2$;
+  \item $2 M_* \le 1.25 \times 10^8 \frac{k}{G}\mathcal{L}^2 \le 0.43 \times 10^8 \left(\frac{k}{G}\right)^{2.56}\mathcal{L}^2$;
+  \item $6 N^2 + 6 N + 2 k < 15 \left(\frac{k}{G}\right)^{2.56}\mathcal{L}^2$ (since $k \ge 2$, $G < 1$, and $\mathcal{L} > 10.64$).
+\end{itemize}
+Summing ($3.7 \times 10^8 + 0.43 \times 10^8 + 15 < 4.2 \times 10^8$) establishes \eqref{eq:thm_size}.
+
+\emph{General-$\alpha$ exponent ($\alpha \in (0, 1)$).} Set $r_0 := 1 - \alpha G = (1 - \alpha)\cdot 1 + \alpha\cdot \tau \in (1 - \alpha, 1)$. By concavity of $\ln$ on $(0, \infty)$, $\ln r_0 \ge \alpha \ln \tau$, so $-\ln r_0 \le \alpha(-\ln \tau)$ and $\ln(r_0/\tau) = (-\ln \tau) - (-\ln r_0) \ge (1 - \alpha)(-\ln \tau) > 0$, giving the uniform ratio bound $\frac{-\ln r_0}{\ln(r_0/\tau)} \le \frac{\alpha}{1 - \alpha}$ for all $\tau \in (0, 1)$. Moreover, $1 - \frac{\tau}{r_0} = \frac{(1 - \alpha)G}{1 - \alpha G} \ge (1 - \alpha)G$ gives $\ln(r_0/\tau) \ge (1 - \alpha)G$, $-\ln r_0 > \alpha G$, and $1 - r_0^2 \ge \alpha G$. Choosing $C_\alpha := \frac{144 C_1'}{1 - \alpha}$ and
+\[
+  N_\alpha := \max\!\left(14,\; \left\lceil \frac{2}{-\ln r_0} \right\rceil,\; \left\lceil \frac{\ln(C_\alpha k/G)}{\ln(r_0/\tau)} \right\rceil\right) = O_\alpha\!\left(\frac{1}{G}\ln\frac{k}{G}\right)
+\]
+ensures $e^{-1.5/N_\alpha} > r_0$, $\|G_{N_\alpha} - 1\|_{r_0} \le \frac{1}{72 C_1' N_\alpha}$, and (using $-\ln r_0 \le \ln\frac{1}{1-\alpha}$ and $\frac{-\ln r_0}{\ln(r_0/\tau)} \le \frac{\alpha}{1-\alpha}$)
+\[
+  r_0^{-2 N_\alpha} \;=\; \exp\bigl(2(-\ln r_0) N_\alpha\bigr) \;=\; O_\alpha\!\left(\left(\frac{k}{G}\right)^{\frac{2\alpha}{1-\alpha}}\right).
+\]
+Substituting into $S_R \le 2 N_\alpha^2 + \frac{4 k^2 N_\alpha^2}{M_+(\Lambda)} + \frac{576 C_1' k^2 N_\alpha H_{N_\alpha}}{\alpha G} r_0^{-2 N_\alpha}$ and using $1 - \tau \omega > 1 - \frac{\tau}{r_0} \ge (1 - \alpha) G$ in $M_* = O_\alpha(\frac{k}{G}\ln^2\frac{k}{G})$ yields the general-$\alpha$ bound uniformly over all $k \ge 2$ and $G \in (0, 1)$ (Figure~\ref{fig:jll_bounds}).
+\end{proof}
+
+\begin{figure}[htb]
+  \centering
+  \resizebox{0.92\textwidth}{!}{\begin{tikzpicture}[font=\small, >=Stealth]
+  \definecolor{priorDraw}{RGB}{96,144,108}
+  \definecolor{openFill}{RGB}{236,238,242}
+  \definecolor{newFill}{RGB}{18,118,62}
+  \definecolor{newDraw}{RGB}{10,72,38}
+  \definecolor{forbFill}{RGB}{246,214,214}
+  \definecolor{forbDraw}{RGB}{178,44,44}
+
+  \begin{axis}[
+    scale only axis,
+    width=13.4cm,
+    height=5.05cm,
+    xmode=log,
+    ymode=log,
+    xmin=1e4, xmax=1e12,
+    ymin=1e4, ymax=1e43,
+    xlabel={Inverse trace floor $\varepsilon^{-1} = 1 / M_+(\Lambda_\varepsilon)$},
+    ylabel={Dimension bound $D(\Lambda_\varepsilon)$},
+    grid=major,
+    major grid style={black!12, line width=0.35pt},
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    xtick={1e4,1e6,1e8,1e10,1e12},
+    ytick={1e4,1e10,1e16,1e22,1e28,1e34,1e40},
+    clip=true,
+    legend style={
+      at={(0.02,0.97)}, anchor=north west,
+      font=\fontsize{6.3}{7.4}\selectfont, fill=white, fill opacity=0.95,
+      draw=black!25, rounded corners=2pt, inner sep=1.8pt, row sep=0.4pt,
+      cells={anchor=west}
+    }
+  ]
+    \addplot[name path=jll, forbDraw, dash dot, line width=1.6pt, domain=1e4:1e12, samples=2] {x};
+    \addplot[name path=bot, draw=none, forget plot, domain=1e4:1e12, samples=2] {1e4};
+    \addplot[forbFill, opacity=0.82, forget plot] fill between[of=jll and bot];
+
+    \addplot[name path=laffey, priorDraw, dashed, line width=1.8pt, domain=1e4:1e12, samples=3] {1.075e3 * x^3};
+
+    \addplot[name path=thm2, newFill, solid, line width=2.4pt, domain=1e4:1e12, samples=60] {3.48e5 * x + 2.445e13};
+
+    \addplot[openFill, opacity=0.55, forget plot] fill between[of=laffey and thm2];
+
+    \legend{
+      {JLL lower bound: $D \ge \varepsilon^{-1}$ (slope $1$)},
+      {Laffey (2012): $O(\varepsilon^{-3})$ ($\mathbb{Q}\subseteq\mathcal{R}$, $s_{n\ge 2}>0$)},
+      {Theorem~2: $O(\varepsilon^{-1})$ (all dense unital $\mathcal{R}$)}
+    }
+
+    \node[font=\scriptsize\bfseries, text=forbDraw, rotate=5.5] at (axis cs:6e9, 4e6)
+      {Impossible ($D < \varepsilon^{-1}$)};
+    \node[font=\scriptsize\bfseries, text=priorDraw!85!black, rotate=13.1] at (axis cs:1.8e10, 4e31)
+      {Laffey $O(\varepsilon^{-3})$ (slope $3$)};
+    \node[font=\scriptsize\bfseries, text=newDraw, rotate=5.5] at (axis cs:2.5e10, 1.2e18)
+      {Theorem~2 (slope $1$, matches JLL)};
+  \end{axis}
+\end{tikzpicture}}
+  \caption{Quantitative log--log comparison of universal realizing-dimension bounds evaluated on the $k = 3$ JLL witness family $\Lambda_\varepsilon = (1, i\sqrt{(1-\varepsilon)/2}, -i\sqrt{(1-\varepsilon)/2})$ ($M_+(\Lambda_\varepsilon) = \varepsilon$, spectral gap $G = 1 - \sqrt{(1-\varepsilon)/2}$) for $\varepsilon^{-1} \in [10^4, 10^{12}]$. Below the red dash-dotted line lies the impossible region $D < \varepsilon^{-1}$ \cite{LoewyLondon1978,Johnson1981}. (Although $\Lambda_\varepsilon$ itself lies in the closed left half-plane and admits specialized real realizations of size $\lceil \varepsilon^{-1} \rceil$, it serves as the standard JLL lower-bound witness for universal bounds.) Laffey's general bound \cite{Laffey2012} (shown at the conservative lower estimate $\kappa_3 = 27$, restricted to $\mathbb{Q} \subseteq \mathcal{R}$ with $s_{n \ge 2} > 0$) grows with slope~$3$, whereas Theorem~\ref{thm:size} holds over every dense unital subring $\mathcal{R}$ and bends from its $(k/G)^{2.56}$ plateau onto slope~$1$ beyond $\varepsilon^{-1} \approx 7 \times 10^7$, matching the JLL exponent.}
+  \label{fig:jll_bounds}
+\end{figure}
+
+\FloatBarrier
+\section{Explicit Realizations over Non-Field and Non-PID Subrings}
+\label{sec:examples}
+
+Although every proof in Sections~\ref{sec:thm1}--\ref{sec:size} is completely computer-free, our construction is directly executable. To illustrate how small the realized matrices are in practice—even in the trace-zero, non-field, and non-PID regimes that stood open for thirty-five years—we instantiated Lemma~\ref{lem:peel}, Proposition~\ref{prop:positivity}, Lemma~\ref{lem:bidiag}, and Proposition~\ref{prop:subdiv} on four trace-zero benchmark spectra, using in each case the smallest peeling order $N \in \{6, 8\}$ for which direct positivity of the coefficients $\alpha_n$ and $v_j, v_0$ succeeds (well below the uniform worst-case threshold $N \ge 10$ of Proposition~\ref{prop:positivity}). Every resulting scalar matrix $A \in M_D(\mathcal{R}_{\ge 0})$ was verified in exact, floating-point-free arithmetic over $\mathcal{R}$: entrywise nonnegativity in $\mathcal{R}_{\ge 0}$, exact Schur-complement identity $\det(I - tA) = q_\Lambda(t)$, exact power traces $\tr(A^n) = s_n(\Lambda)$ for $1 \le n \le 20$, and exact two-sided primitivity certification (verifying both that $A^{k_0}$ is entrywise strictly positive and exhibiting an explicit zero coordinate $(i_0, j_0)$ of $A^{k_0 - 1}$).
+
+\begin{figure}[htb]
+  \centering
+  \resizebox{\textwidth}{!}{\begin{tikzpicture}[font=\small, >=Stealth]
+  \definecolor{perronGreen}{RGB}{22,118,64}
+  \definecolor{secRed}{RGB}{178,44,44}
+  \definecolor{gapFill}{RGB}{216,238,220}
+
+  \begin{scope}[shift={(0, 0)}]
+    \node[font=\footnotesize\bfseries, align=center] at (0, 2.52) {(a) $\mathbb{Z}[\sqrt{2}]$ non-field ($D=135$)};
+    \node[font=\scriptsize, text=black!75, align=center] at (0, 2.15) {$s_1 = 0$, $\tau \approx 0.631$};
+    \fill[gapFill, opacity=0.55] (0,0) circle (1.72);
+    \fill[white] (0,0) circle (1.085);
+    \draw[->, black!40, line width=0.45pt] (-1.98, 0) -- (2.12, 0);
+    \draw[->, black!40, line width=0.45pt] (0, -1.96) -- (0, 1.96);
+    \draw[perronGreen, line width=1.0pt] (0,0) circle (1.72);
+    \draw[secRed, dashed, line width=0.85pt] (0,0) circle (1.085);
+    \fill[perronGreen] (1.72, 0) circle (2.7pt);
+    \node[font=\scriptsize\bfseries, text=perronGreen, anchor=south west] at (1.74, 0.08) {$1$};
+    \fill[secRed, draw=white, line width=0.45pt] (0.318, 0) circle (2.1pt);
+    \fill[secRed, draw=white, line width=0.45pt] (-1.085, 0) circle (2.1pt);
+    \fill[secRed, draw=white, line width=0.45pt] (-0.953, 0) circle (2.1pt);
+    \node[font=\scriptsize, text=secRed] at (130:1.28) {$\tau$};
+    \node[font=\scriptsize, align=center] at (0, -2.25) {$\Lambda=(4{+}\sqrt{2},\, 1,\, -2{-}\sqrt{2},\, -3)$};
+  \end{scope}
+
+  \begin{scope}[shift={(5.65, 0)}]
+    \node[font=\footnotesize\bfseries, align=center] at (0, 2.52) {(b) $\mathbb{Z}[2\sqrt{10}]$ non-PID ($D=201$)};
+    \node[font=\scriptsize, text=black!75, align=center] at (0, 2.15) {$s_1 = s_2 = s_5 = 0$, $\tau \approx 0.970$};
+    \fill[gapFill, opacity=0.55] (0,0) circle (1.72);
+    \fill[white] (0,0) circle (1.669);
+    \draw[->, black!40, line width=0.45pt] (-1.98, 0) -- (2.12, 0);
+    \draw[->, black!40, line width=0.45pt] (0, -1.96) -- (0, 1.96);
+    \draw[perronGreen, line width=1.0pt] (0,0) circle (1.72);
+    \draw[secRed, dashed, line width=0.85pt] (0,0) circle (1.669);
+    \fill[perronGreen] (1.72, 0) circle (2.7pt);
+    \node[font=\scriptsize\bfseries, text=perronGreen, anchor=south west] at (1.74, 0.08) {$1$};
+    \fill[secRed] (-0.806, 1.461) circle (2.4pt);
+    \fill[secRed] (-0.806, -1.461) circle (2.4pt);
+    \fill[secRed] (-0.301, 0.454) circle (2.2pt);
+    \fill[secRed] (-0.301, -0.454) circle (2.2pt);
+    \fill[secRed] (0.494, 0) circle (2.2pt);
+    \node[font=\scriptsize, text=secRed] at (45:1.42) {$\tau$};
+    \node[font=\scriptsize, align=center] at (0, -2.25) {$q=1-(2{+}2\sqrt{10})t^3-t^4+2t^6$};
+  \end{scope}
+
+  \begin{scope}[shift={(11.30, 0)}]
+    \node[font=\footnotesize\bfseries, align=center] at (0, 2.52) {(c) $\mathbb{Z}[\sqrt{2}]$ ($\mathbb{Z}$-impossible, $D=130$)};
+    \node[font=\scriptsize, text=black!75, align=center] at (0, 2.15) {$s_1 = 0,\ s_4 = 2 < s_2 = 6$};
+    \fill[gapFill, opacity=0.55] (0,0) circle (1.72);
+    \fill[white] (0,0) circle (1.216);
+    \draw[->, black!40, line width=0.45pt] (-1.98, 0) -- (2.12, 0);
+    \draw[->, black!40, line width=0.45pt] (0, -1.96) -- (0, 1.96);
+    \draw[perronGreen, line width=1.0pt] (0,0) circle (1.72);
+    \draw[secRed, dashed, line width=0.85pt] (0,0) circle (1.216);
+    \fill[perronGreen] (1.72, 0) circle (2.7pt);
+    \node[font=\scriptsize\bfseries, text=perronGreen, anchor=south west] at (1.74, 0.08) {$1$};
+    \fill[secRed] (0.86, 0) circle (2.5pt);
+    \draw[secRed, line width=0.75pt] (0.86, 0) circle (4.3pt);
+    \fill[secRed] (-0.86, 0.86) circle (2.5pt);
+    \draw[secRed, line width=0.75pt] (-0.86, 0.86) circle (4.3pt);
+    \fill[secRed] (-0.86, -0.86) circle (2.5pt);
+    \draw[secRed, line width=0.75pt] (-0.86, -0.86) circle (4.3pt);
+    \node[font=\tiny\bfseries, text=secRed, anchor=north] at (0.86, -0.22) {$\times 2$};
+    \node[font=\tiny\bfseries, text=secRed, anchor=north west] at (-0.70, 0.78) {$\times 2$};
+    \node[font=\tiny\bfseries, text=secRed, anchor=south west] at (-0.70, -0.78) {$\times 2$};
+    \node[font=\scriptsize, text=secRed] at (45:1.42) {$\tau$};
+    \node[font=\scriptsize, align=center] at (0, -2.25) {$\Lambda=(2,\, 1,\, 1,\, -1{\pm}i,\, -1{\pm}i)$};
+  \end{scope}
+\end{tikzpicture}}
+  \caption{Unit-normalized eigenvalue plots $\lambda_j/\lambda_1$ inside the Perron disk $|z| \le 1$ (secondary spectral radius $\tau = \rho/\lambda_1$ dashed in red) for our three irrational non-field and non-PID exact realizations (Examples~2--4 in Table~\ref{tab:certs}). Double circles in Panel~(c) indicate algebraic multiplicity~$2$; this spectrum fails the integer M\"obius net-trace condition ($s_4 = 2 < s_2 = 6$) and therefore cannot be realized over $\mathbb{Z}_{\ge 0}$, yet is realized by a $130 \times 130$ primitive matrix over $\mathbb{Z}[\sqrt{2}]_{\ge 0}$.}
+  \label{fig:exact_spectra}
+\end{figure}
+
+\begin{table}[htb]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.24}
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}c l l c c r@{}}
+    \toprule
+    \textbf{\#} & \textbf{Ring $\mathcal{R}$} & \textbf{Trace-zero spectrum $\Lambda$ / polynomial $q_\Lambda(t)$} & \textbf{$(N, R, L)$} & \textbf{$D$ (nnz)} & \textbf{$k_0$} \\
+    \midrule
+    1 & $\mathbb{Z}[1/2]$ & $\Lambda = (1, -\frac{1}{2}, -\frac{1}{2})$, $q = 1 - \frac{3}{4} t^2 - \frac{1}{4} t^3$ ($s_1 = 0$) & $(6, 16, 24)$ & $109$ ($211$) & $103$ \\
+    2 & $\mathbb{Z}[\sqrt{2}]$ & $\Lambda = (4{+}\sqrt{2}, 1, -2{-}\sqrt{2}, -3)$ ($s_1 = 0$, $[t^4]q_\Lambda > 0$) & $(6, 21, 24)$ & $135$ ($268$) & $129$ \\
+    3 & $\mathbb{Z}[2\sqrt{10}]$ & $q = 1 - (2{+}2\sqrt{10}) t^3 - t^4 + 2 t^6$ ($s_{1,2,5} = 0$, $\tau \approx 0.970$) & $(8, 24, 32)$ & $201$ ($395$) & $193$ \\
+    4 & $\mathbb{Z}[\sqrt{2}]$ & $\Lambda = (2, 1, 1, -1{\pm}i, -1{\pm}i)$ ($\mathbb{Z}$-imp., $s_4{=}2 < s_2{=}6$) & $(6, 27, 24)$ & $130$ ($264$) & $124$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Four exact-arithmetic primitive realizations produced by the construction of Section~\ref{sec:thm1}. Here nnz denotes the number of nonzero entries and $k_0$ is the exact primitivity exponent.}
+  \label{tab:certs}
+\end{table}
+
+\Needspace{5\baselineskip}
+Table~\ref{tab:certs} and Figure~\ref{fig:exact_spectra} highlight three regimes directly addressed by Theorem~\ref{thm:main}:
+\begin{itemize}[leftmargin=1.8em]
+  \item \emph{Example~1 ($\mathbb{Z}[1/2]$, $D = 109$):} Serves as a baseline dyadic-rational benchmark of the construction (showing concrete parameters $(N, R, L) = (6, 16, 24)$ and dimension $D = 109$, orders of magnitude below the worst-case bound of Theorem~\ref{thm:size}; for this specific spectrum, $2\Lambda$ is already realized by a $3 \times 3$ companion matrix over $\mathbb{Z}_{\ge 0}$).
+  \item \emph{Example~2 ($\mathbb{Z}[\sqrt{2}]$, $D = 135$) and Example~3 ($\mathbb{Z}[2\sqrt{10}]$, $D = 201$):} Realize trace-zero spectra over non-field rings (and in Example~3, a non-PID, non-integrally closed quadratic order with three vanishing traces $s_1 = s_2 = s_5 = 0$ and tight spectral gap $G \approx 0.0296$) where neither Laffey's division-based method nor perturbation from positive trace applies.
+  \item \emph{Example~4 ($\mathbb{Z}[\sqrt{2}]$, $D = 130$):} The integer-coefficient polynomial $q(t) = (1 - 2t)(1 - t)^2(1 + 2t + 2t^2)^2$ has trace sequence $(s_1, \dots, s_6) = (0, 6, 18, 2, 50, 66)$; its fourth M\"obius net trace is $s_4 - s_2 = 2 - 6 = -4 < 0$, so it is \emph{impossible} to realize over $\mathbb{Z}_{\ge 0}$, yet Theorem~\ref{thm:main} realizes it over $\mathbb{Z}[\sqrt{2}]_{\ge 0}$ in dimension~$130$.
+\end{itemize}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Theorem~\ref{thm:main} completes the Boyle--Handelman (1991) Spectral Conjecture across all unital subrings of $\mathbb{R}$, and Theorem~\ref{thm:size} brings the realization-size upper bound down from super-exponential in $k$ to an explicit polynomial bound (linear in $M_+(\Lambda)^{-1}$ and sub-cubic in $k$ and in $G^{-1}$ separately) that matches the JLL lower bound in $M_+(\Lambda)^{-1}$ to exact exponent~$1$. Three structural observations and open questions arise naturally from our construction.
+
+\emph{Necessity of unitality $1 \in \mathcal{R}$.} Both Boyle--Handelman \cite{BoyleHandelman1991} and our subdivision step (Proposition~\ref{prop:subdiv}) assume $1 \in \mathcal{R}$. Without unitality, the naive Coefficients Condition $p_\Lambda(t) = t^k + \sum_{m=1}^k (-1)^m e_m(\Lambda) t^{k-m}$ with $e_m(\Lambda) \in \mathcal{R}$ fails: any matrix $A$ over a non-unital subring $\mathcal{R} \subset \mathbb{R}$ must satisfy the graded necessity $e_m(\Lambda) \in \mathcal{R}^m := \operatorname{span}_{\mathbb{Z}}\{r_1 \cdots r_m : r_i \in \mathcal{R}\}$. For example, over the dense non-unital subring $\mathcal{R} = 2\mathbb{Z}[\sqrt{2}]$, the tuple $\Lambda = (1 + \sqrt{3}, 1 - \sqrt{3})$ satisfies Perron~(1), has $p_\Lambda(t) = t^2 - 2t - 2$ with lower coefficients in $\mathcal{R}$, and satisfies $s_n(\Lambda) > 0$ for all $n \ge 1$, yet $e_2(\Lambda) = -2 \notin 4\mathbb{Z}[\sqrt{2}] = \mathcal{R}^2$, so $\Lambda$ is not the nonzero spectrum of any matrix over $2\mathbb{Z}[\sqrt{2}]$.
+
+\emph{Cyclic cokernels and the Generalized Spectral Conjecture.} In Lemma~\ref{lem:bidiag}, deleting the bottom row and first column of $I - B(t)$ leaves a lower-triangular $(R+1) \times (R+1)$ submatrix with determinant $(-1)^{R+1} t^{L - 1 + S_R}$, which is a unit in the Laurent polynomial ring $\mathcal{R}[t, t^{-1}]$. Combined with Proposition~\ref{prop:subdiv}(ii), our realizing matrix $A$ automatically has cyclic Laurent cokernel $\mathcal{R}[t, t^{-1}]/(q_\Lambda(t))$, meaning that over $\operatorname{Frac}(\mathcal{R})$ its nonsingular part is always nonderogatory. Extending these upper-bidiagonal peeling tools to non-unital subrings and to derogatory Jordan canonical forms for the Boyle--Handelman Generalized Spectral Conjectures \cite{BoyleHandelman1993,BoyleSchmieding2016,BoyleSchmieding2024} is developed in our companion article \cite{Goel2026BH2}.
+
+\emph{Sharp dependence on the spectral gap $G$.} Theorem~\ref{thm:size} achieves $D(\Lambda) = \widetilde{O}_\varepsilon\bigl(k^2/(M_+ G^2) + (k/G)^{2+\varepsilon}\bigr)$ for every $\varepsilon > 0$, matching the JLL $\Omega(M_+^{-1})$ lower bound to exact exponent~$1$. On the other hand, our peeling length $N \asymp G^{-1}\ln(k/G)$ enters quadratically through the cycle-peeling degree sum $S_R$ (while the denominator degree $2N$ enters linearly), and Boyle and Schmieding's compactness argument \cite[Proposition~4.12.13]{BoyleSchmieding2024} shows that $D(\Lambda)$ must diverge as $G \to 0$ even when $M_+$ is bounded below. Motivated by this quadratic barrier in $N$ and by the fact that the JLL lower bound scales linearly in $M_+^{-1}$, we suspect that the additional $(k/G)^{\varepsilon}$ loss in Theorem~\ref{thm:size} can be removed and the mixed term sharpened toward linear dependence in $k/(M_+ G)$.
+
+\begin{conjecture}[Sharp spectral-gap exponent]
+\label{conj:gap}
+There exists an absolute constant $C > 0$ such that every tuple $\Lambda = (\lambda_1, \dots, \lambda_k)$ ($k \ge 2$) satisfying Conditions~(1)--(3) over a dense unital subring $\mathcal{R} \subset \mathbb{R}$ admits a primitive realization over $\mathcal{R}_{\ge 0}$ of dimension
+\[
+  D(\Lambda) \;\le\; C \left(\frac{k}{M_+(\Lambda)\, G} + \frac{k^2}{G^2}\right) \operatorname{polylog}\!\left(\frac{k}{G}\right).
+\]
+\end{conjecture}
+
+\appendix
+\section{Elementary Renewal-Contraction Estimates}
+\label{app:renewal}
+
+This appendix establishes the explicit convergence estimate \eqref{eq:ym_rate} used in the proof of Theorem~\ref{thm:size}, using only elementary finite-sum algebra and Dobrushin contraction (with no complex analysis).
+
+Keep the notation of Section~\ref{sec:size}: $N \ge 14$, $\tilde{d}_j \in (\frac{0.396}{j}, \frac{0.505}{j})$ for $j \in [N+1, 2N]$, $e^{1/(2N)} < \omega < e^{1/N} < e^{1.5/N} < r_0^{-1}$, $p_j := \tilde{d}_j \omega^j$ ($\sum_{j=N+1}^{2N} p_j = 1$), and $\mathbb{E}[X] := \sum_{j=N+1}^{2N} j p_j \in [N+1, 2N]$. Since $1 < \omega^j < e^2$ on $[N+1, 2N]$, we have
+\[
+  \frac{\kappa}{N} \;\le\; p_j \;\le\; \frac{4}{N} \qquad \left(\kappa := \frac{1}{6},\; j \in [N+1, 2N]\right).
+\]
+Define the renewal sequence $(u_s)_{s \in \mathbb{Z}}$ by $u_0 := 1$, $u_s := 0$ for $s < 0$, and $u_s := \sum_{j=N+1}^{2N} p_j u_{s-j}$ for $s \ge 1$. Inductively, $0 \le u_s \le \frac{4}{N}$ for all $s \ge 1$.
+
+\begin{lemma}[Renewal lower bound]
+\label{lem:app_lower}
+For all $N \ge 14$ and every integer $s \ge 3N + 2$,
+\[
+  u_s \;\ge\; \frac{c_0}{N}, \qquad c_0 := \frac{\kappa^4}{48} = \frac{1}{62{,}208}.
+\]
+\end{lemma}
+
+\begin{proof}
+We step through five ranges of $s$:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item For $s \in [N+1, 2N]$: $u_s = p_s \ge \frac{\kappa}{N}$.
+  \item For $s \in [2N+2, 3N+1]$: there are $s - 2N - 1$ indices $j \in [N+1, 2N]$ with $s - j \in [N+1, 2N]$, so $u_s \ge (s - 2N - 1)\frac{\kappa^2}{N^2}$.
+  \item For $s \in [3N+2, 4N]$, write $s = 3N + 1 + t$ with $1 \le t \le N - 1$, so $i := s - j$ ranges over $[N + 1 + t, 2N + t]$ as $j$ ranges over $[N+1, 2N]$. If $1 \le t \le N/2$, then $[N+1+t, 2N]$ contains $N - t \ge N/2$ integers with $u_i \ge \frac{\kappa}{N}$, giving $u_s \ge \frac{\kappa^2}{2N}$. If $N/2 < t \le N - 1$, then $[2N + 1 + \lceil t/2 \rceil, 2N + t] \subseteq [2N+2, 3N+1] \cap [N+1+t, 2N+t]$ contains $\lfloor t/2 \rfloor$ integers each with $i - 2N - 1 \ge \lceil t/2 \rceil$; since $t \ge \frac{N+1}{2}$,
+  \[
+    \lfloor t/2 \rfloor \lceil t/2 \rceil = \lfloor t^2/4 \rfloor \ge \frac{t^2 - 1}{4} \ge \frac{(N+1)^2 - 4}{16} = \frac{N^2 + 2N - 3}{16} > \frac{N^2}{16},
+  \]
+  giving $u_s \ge \frac{\kappa}{N} \cdot \lfloor t^2/4 \rfloor \frac{\kappa^2}{N^2} > \frac{\kappa^3}{16 N}$.
+  \item For $s \in [4N+1, 5N+1]$, write $s = 4N + t$ with $1 \le t \le N + 1$, so $i := s - j$ ranges over $[2N + t, 3N - 1 + t]$. If $1 \le t \le N/2$, then $[2N + \lceil N/2 \rceil + 1, 3N]$ contains $\lfloor N/2 \rfloor \ge N/3$ integers ($N \ge 14$) with $u_i \ge \frac{\kappa^2}{2N}$, giving $u_s \ge \frac{\kappa^3}{6N}$. If $N/2 < t \le N + 1$, then $[3N+2, 3N-1+t]$ contains $t - 2 \ge N/3$ integers ($N \ge 14$) with $u_i \ge \frac{\kappa^3}{16N}$, giving $u_s \ge \frac{\kappa^4}{48N} = \frac{c_0}{N}$.
+  \item For $s \ge 5N + 2$, strong induction from $[3N+2, 5N+1]$ gives $u_s \ge \frac{c_0}{N}$ for all $s \ge 3N + 2$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[Elementary Dobrushin renewal contraction]
+\label{lem:app_dobrushin}
+Set $\eta_0 := c_0 \kappa = \frac{1}{373{,}248}$. For all $N \ge 14$ and every integer $s \ge 1$,
+\[
+  \left|u_s - \frac{1}{\mathbb{E}[X]}\right| \;\le\; \frac{4}{N} (1 - \eta_0)^{\lfloor \frac{s-1}{7N+1} \rfloor}.
+\]
+\end{lemma}
+
+\begin{proof}
+For each integer $t \ge 0$, set $B_t := \{t, t+1, \dots, t + 2N - 1\}$, $O(t) := \max_{B_t} u - \min_{B_t} u$, and for $m \ge t + 2N$ and $a \in B_t$, define
+\[
+  P_t(m, a) := \sum_{\substack{r \ge t + 2N \\ N+1 \le r - a \le 2N}} u_{m-r}\, p_{r-a} \;\ge\; 0.
+\]
+Substituting $u_{m-r} = \delta_{m,r} + \sum_{j=N+1}^{2N} p_j u_{m-j-r}$ verifies that $\tilde{u}_m := \sum_{a \in B_t} P_t(m, a) u_a$ satisfies the same recurrence as $u_m$ for $m \ge t + 2N$ (noting that $u_{m-j-r} = 0$ whenever $m - j \in B_t$, while the $\delta_{m,r}$ term supplies the $B_t$ boundary terms $p_{m-a} u_a$), hence $u_m = \sum_{a \in B_t} P_t(m, a) u_a$ identically and $\sum_{a \in B_t} P_t(m, a) = 1$ (testing the constant solution $u \equiv 1$).
+
+For every $a \in [t+N, t+2N-1]$ and every $m \in B_{t+7N+1}$, every $r \in [a+N+1, a+2N]$ satisfies $t + 2N + 1 \le r \le t + 4N - 1$, hence $m - r \ge 3N + 2$. By Lemma~\ref{lem:app_lower}, $P_t(m, a) \ge N \cdot \frac{c_0}{N} \cdot \frac{\kappa}{N} = \frac{\eta_0}{N}$. Summing over all $N$ indices $a \in [t+N, t+2N-1]$ gives $\sum_{a \in B_t} \min\bigl(P_t(m_1, a), P_t(m_2, a)\bigr) \ge \eta_0$ for all $m_1, m_2 \in B_{t+7N+1}$, which implies the Dobrushin contraction $O(t + 7N + 1) \le (1 - \eta_0) O(t)$.
+
+Setting $t_r := 1 + r(7N + 1)$ and $I_r := [\min_{B_{t_r}} u,\, \max_{B_{t_r}} u]$, every $s \ge t_r$ expresses $u_s$ as a convex combination of $\{u_a : a \in B_{t_r}\}$, so $I_{r+1} \subseteq I_r$, $u_s \in I_r$ for all $s \ge t_r$, and $|I_r| \le \frac{4}{N} (1 - \eta_0)^r \to 0$. Thus $u_\infty := \lim_{s \to \infty} u_s$ exists in $\bigcap_{r \ge 0} I_r$ with $|u_s - u_\infty| \le |I_r|$ for $r = \lfloor \frac{s-1}{7N+1} \rfloor$. Finally, setting $p_j := 0$ for $1 \le j \le N$, the conserved quantity $W_m := \sum_{a=0}^{2N-1} (\sum_{j=a+1}^{2N} p_j) u_{m-a}$ satisfies $W_0 = 1$ and $W_m - W_{m-1} = u_m - \sum_{j=N+1}^{2N} p_j u_{m-j} = 0$, so $1 = \lim_{m \to \infty} W_m = u_\infty \mathbb{E}[X]$, proving $u_\infty = 1/\mathbb{E}[X]$.
+\end{proof}
+
+\begin{lemma}[Explicit convergence rate for $y_m$]
+\label{lem:app_ym}
+With $\tilde{d}_j := 0$ for $j > 2N$, let $C_{\mathrm{main}} := \frac{-q(1/\mu)}{P(1/\mu)\,\mathbb{E}[X]} = \frac{1}{\mathbb{E}[X]} \sum_{j=N+1}^\infty (\tilde{b}_j^{\mathrm{full}} - \tilde{d}_j) \omega^j$. For all $N \ge 14$ and every integer $m \ge 32 N$,
+\[
+  \bigl|y_m - C_{\mathrm{main}}\bigr| \;\le\; 35{,}000 \exp\!\left(-\frac{\eta_0 m}{30 N}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+From $(1 - \tilde{d}(u))(1 - \sum_{n \ge 1} \tilde{\alpha}_n u^n) = 1 - \sum_{j \ge N+1} \tilde{b}_j^{\mathrm{full}} u^j$, multiplying by $(1 - \tilde{d}(u))^{-1}$ and rescaling by $\omega^m$ gives $y_m = \sum_{j=N+1}^m (\tilde{b}_j^{\mathrm{full}} - \tilde{d}_j) \omega^j u_{m-j}$. Put $M := \lfloor m/2 \rfloor \ge 16 N$ and split
+\[
+  y_m - C_{\mathrm{main}} \;=\; \sum_{j=N+1}^m (\tilde{b}_j^{\mathrm{full}} - \tilde{d}_j) \omega^j \!\left(u_{m-j} - \frac{1}{\mathbb{E}[X]}\right) \;-\; \frac{1}{\mathbb{E}[X]} \sum_{j > m} (\tilde{b}_j^{\mathrm{full}} - \tilde{d}_j) \omega^j
+\]
+into the head $N+1 \le j \le M$ and the tail $j \ge M + 1$:
+\begin{enumerate}[label=(\arabic*), leftmargin=2.4em]
+  \item \emph{Head ($N+1 \le j \le M$):} Using $\sum_{j=N+1}^\infty |\tilde{b}_j^{\mathrm{full}} - \tilde{d}_j| \omega^j \le C_1'(1 + \|H\|_{r_0}) < 116$ and $\lfloor \frac{m - j - 1}{7N+1} \rfloor \ge \frac{M - 7N - 2}{7N+1} > \frac{m}{30 N}$ (for $N \ge 14$ and $m \ge 32N$), Lemma~\ref{lem:app_dobrushin} bounds the head by $\frac{464}{N} e^{-\frac{\eta_0 m}{30N}} < 34 e^{-\frac{\eta_0 m}{30N}}$.
+  \item \emph{Tail ($j \ge M+1$):} Put $v_1 := e^{1.5/N} < r_0^{-1}$, so $\omega/v_1 < e^{-0.5/N}$. By the Mean Value Theorem on $(0, 1.5]$, $1 + \sum_{s=N+1}^\infty \tilde{b}_s v_1^s \le 2 + 1.5 e^{2.5 + 1.5 e^{1.5}} < 16{,}000$. Since $u_{m-j} + \frac{1}{\mathbb{E}[X]} \le 2$ and $\|H\|_{v_1^{-1}} \le \|H\|_{r_0} < 0.01$, the tail (combining both $M+1 \le j \le m$ and $j > m$) is bounded by
+  \[
+    2 (\omega/v_1)^{M+1} \cdot 16{,}000 \cdot 1.01 \;<\; 34{,}000\, e^{-\frac{m}{4N}} \;<\; 34{,}000\, e^{-\frac{\eta_0 m}{30N}}.
+  \]
+\end{enumerate}
+Summing head and tail gives $|y_m - C_{\mathrm{main}}| < 35{,}000\, e^{-\frac{\eta_0 m}{30N}}$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{2pt plus 0.5pt minus 0.5pt}
+
+\bibitem{Boyle2008}
+M.~Boyle, \emph{Open problems in symbolic dynamics}, in \emph{Geometric and Probabilistic Structures in Dynamics}, Contemp.\ Math.\ \textbf{469}, Amer.\ Math.\ Soc., Providence, RI, 2008, pp.~69--118.
+
+\bibitem{BoyleHandelman1991}
+M.~Boyle and D.~Handelman, \emph{The spectra of nonnegative matrices via symbolic dynamics} (with Appendix~4 joint with K.~H.\ Kim and F.~W.\ Roush), Ann.\ of Math.\ (2) \textbf{133} (1991), no.~2, 249--316.
+
+\bibitem{BoyleHandelman1993}
+M.~Boyle and D.~Handelman, \emph{Algebraic shift equivalence and primitive matrices}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{336} (1993), no.~1, 121--149.
+
+\bibitem{BoyleSchmieding2016}
+M.~Boyle and S.~Schmieding, \emph{Strong shift equivalence and the generalized spectral conjecture for nonnegative matrices}, Linear Algebra Appl.\ \textbf{498} (2016), 231--243.
+
+\bibitem{BoyleSchmieding2024}
+M.~Boyle and S.~Schmieding, \emph{Symbolic dynamics and the stable algebra of matrices}, in \emph{Groups and Graphs, Designs and Dynamics} (R.~A.\ Bailey, P.~J.\ Cameron, and Y.~Wu, eds.), London Math.\ Soc.\ Lecture Note Ser.\ \textbf{491}, Cambridge Univ.\ Press, Cambridge, 2024, pp.~266--422. Preprint: \url{https://arxiv.org/abs/2006.01051}
+
+\bibitem{Goel2026BH2}
+D.~Goel, \emph{The Boyle--Handelman (1993) generalized spectral conjecture holds over subfields for repeated non-real and negative-real Jordan blocks}, companion manuscript, December 2026.
+
+\bibitem{Johnson1981}
+C.~R.\ Johnson, \emph{Row stochastic matrices similar to doubly stochastic matrices}, Linear and Multilinear Algebra \textbf{10} (1981), no.~2, 113--130.
+
+\bibitem{KimOrmesRoush2000}
+K.~H.\ Kim, N.~S.\ Ormes, and F.~W.\ Roush, \emph{The spectra of nonnegative integer matrices via formal power series}, J.\ Amer.\ Math.\ Soc.\ \textbf{13} (2000), no.~4, 773--806.
+
+\bibitem{Laffey2012}
+T.~J.\ Laffey, \emph{A constructive version of the Boyle--Handelman theorem on the spectra of nonnegative matrices}, Linear Algebra Appl.\ \textbf{436} (2012), no.~6, 1701--1709.
+
+\bibitem{LoewyLondon1978}
+R.~Loewy and D.~London, \emph{A note on an inverse problem for nonnegative matrices}, Linear and Multilinear Algebra \textbf{6} (1978), no.~1, 83--90.
+
+\bibitem{McNewOrmes2015}
+N.~McNew and N.~Ormes, \emph{Efficient realization of nonzero spectra by polynomial matrices}, Involve \textbf{8} (2015), no.~1, 1--24.
+
+\bibitem{Suleimanova1949}
+H.~R.\ Sule\u{\i}manova, \emph{Stochastic matrices with real characteristic numbers} (Russian), Dokl.\ Akad.\ Nauk SSSR (N.S.) \textbf{66} (1949), 343--345.
+
+\end{thebibliography}
+
+\end{document}
