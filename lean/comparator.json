@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "BoyleHandelman.Registry.theorem_1_boyle_handelman",
+    "BoyleHandelman.Registry.theorem_2_explicit_dimension_bound",
+    "BoyleHandelman.Registry.theorem_2_general_alpha_bound",
+    "BoyleHandelman.Registry.theorem_2_trace_scaling_exponent_eq_one",
+    "BoyleHandelman.Registry.theorem_3_irreducible_periodic",
+    "BoyleHandelman.Registry.corollary_3_1_nonneg",
+    "BoyleHandelman.Registry.corollary_3_2_all_dimensions"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,22 @@
+# Audit Notes
+
+Target paper text: `boyle_handelman_spectral_conjecture.tex` (`v1.15`, 22 pp., 1,303 lines, Zenodo Concept DOI `10.5281/zenodo.24970196`, version DOI `10.5281/zenodo.24970197`, Hexagon `https://hexagonmath.org/2612.00795`, TeX MD5 `a5e6ab8e109970b3e35cfcd1f8d527bd`, PDF MD5 `fe2f7fe6eeff8648bf3dc3861bea5606`).
+
+## Scope & Axiom Summary
+
+- All `29` mapped declarations in `BoyleHandelman.Paper.Statements` are proved **100% unconditionally** in Lean 4.35.0 using only Lean's three standard kernel axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero custom Lean axioms, zero external mathematical `Prop` hypotheses, zero `native_decide`, zero `maxHeartbeats` overrides, and zero `sorry` placeholders anywhere in `lean/BoyleHandelman/` or `lean/RegistrySolution.lean`.
+- `lean/RegistryChallenge.lean` (`233` lines, `module` mode, pure term-mode definitions, zero tactic proof blocks, `7` deliberate `sorry` placeholders as statement-side Comparator scaffolding) directly compares the 7 flagship main theorems (`theorem_1_boyle_handelman`, `theorem_2_explicit_dimension_bound`, `theorem_2_general_alpha_bound`, `theorem_2_trace_scaling_exponent_eq_one`, `theorem_3_irreducible_periodic`, `corollary_3_1_nonneg`, `corollary_3_2_all_dimensions`) against `lean/RegistrySolution.lean`.
+- `comparator/Challenge.lean` (`591` lines, `29` deliberate `sorry` placeholders) leaves all 29 mapped library theorem proofs open for whole-library `lake comparator` verification against `BoyleHandelman`.
+- All four statement/definition files (`BoyleHandelman/Defs/Basic.lean`, `BoyleHandelman/Defs/Construction.lean`, `RegistryChallenge.lean`, `../comparator/Challenge.lean`) were audited against `v1.15` prior to proof authoring and locked in `lean/FROZEN_STATEMENTS_SHA256SUMS` (verified unchanged).
+- Unmapped row in `CLAIM_MAP.tsv` (`NOT COUNTED`): Open Conjecture 6.1 (`conj:gap`, lines 1171–1177).
+
+## Definition Fidelity & Proof-Strategy Notes
+
+1. **Unital subring encoding (`R : Subring ℝ`, `R ≠ ⊥`):** In Mathlib, `Subring ℝ` is unital by definition, and the bottom subring `⊥ : Subring ℝ` is precisely the image of `ℤ → ℝ`. Thus `R ≠ ⊥` captures every unital subring $R \subset \mathbb{R}$ with $R \ne \mathbb{Z}$ (proved equivalent to density of $R_+$ in $(0, \infty)$ in `lemma_2_1_dense`).
+2. **Nonzero spectrum (`HasNonzeroSpectrum`):** Encoded algebraically as `(∀ j, Λ j ≠ 0) ∧ k ≤ D ∧ (A.map Complex.ofReal).charpoly = X ^ (D - k) * pPoly Λ`, avoiding multiset-root ambiguity and directly yielding the reciprocal determinant equivalence `(charMatRecip A).det.map Complex.ofRealHom = qPoly Λ` (`PerronFrobenius.lean`).
+3. **Elementary Wielandt Perron–Frobenius (`PerronFrobenius.lean`):** Proved from scratch using the compact image of the standard simplex under $x \mapsto A^m x / \sum_i (A^m x)_i$, Collatz–Wielandt maximization, complex triangle-inequality phase alignment, and an explicit $Q P = I$ similarity block-diagonalizing $A$ along $\mathbb{C} v \oplus u^\perp$ to establish algebraic simplicity without Jordan normal form.
+4. **Power-trace identity & cyclic normal form (`PerronFrobenius.lean`, `PeriodicAndNonneg.lean`):** `(Matrix.trace (A ^ n) : ℂ) = powerTrace Λ n` and `HasNonzeroSpectrum (A ^ n) (fun j => (Λ j) ^ n)` are proved elementarily via $n$-th roots of unity factorization; Theorem 3 proves `(charMatRecip A).det = (charMatRecip D₀).det.comp (X ^ p)` via diagonal similarity $S^{-1} A S = \omega A$ and Sylvester's rectangular determinant identity `Matrix.charpoly_mul_comm'`.
+5. **Exact kernel arithmetic for Section 5 certificates (`ExamplesCore.lean`, `ExamplesData.lean`, `ExamplesSubdiv.lean`, `Examples.lean`):** All four Section 5 matrices ($D \in \{109, 135, 201, 130\}$) are verified inside Lean's pure kernel using exact integer/dyadic/quadratic-integer (`Dyadic`, `QuadInt`) polynomial arithmetic and `Nat`-bitmask reachability (`decide +kernel`, zero `native_decide`).
+6. **Paper-level synthesis with Kim–Ormes–Roush (2000):** Theorem 1 is formalized and proved in Lean for every dense unital subring $R \subset \mathbb{R}$ with $R \ne \mathbb{Z}$ (`R ≠ ⊥`); combining this with the published Kim–Ormes–Roush (2000) characterization for $R = \mathbb{Z}$ to cover all unital subrings of $\mathbb{R}$ is the paper's external-result deduction, not duplicated in Lean.
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

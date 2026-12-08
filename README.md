@@ -1,26 +1,13 @@
 # The Boyle–Handelman (1991) Spectral Conjecture Is True, and Its Trace Scaling Exponent Equals 1
 
-**Author:** Dave Goel  
-**Version:** 1.15 (First version: December 7, 2026; 22 pages)  
-**Hexagon Math:** https://hexagonmath.org/2612.00795  
-**Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.24970196  
-**Version 1.15 record:** https://doi.org/10.5281/zenodo.24970197
+## What is in this repository
 
-## Abstract
+- [lean/](lean/) — Lean 4 (`v4.35.0`) formalization of all 29 mapped claims (`29` distinct declarations in `BoyleHandelman.Paper.Statements`) of *The Boyle–Handelman (1991) Spectral Conjecture Is True, and Its Trace Scaling Exponent Equals 1* (`v1.15`, Zenodo Concept DOI `10.5281/zenodo.24970196`, v1.15 DOI `10.5281/zenodo.24970197`, Hexagon `https://hexagonmath.org/2612.00795`). Every mapped declaration is proved 100% unconditionally (zero external mathematical hypotheses, zero custom Lean axioms, zero `native_decide`, zero `maxHeartbeats` overrides, and zero `sorry` placeholders anywhere in `lean/BoyleHandelman/` or `lean/RegistrySolution.lean`), depending solely on Lean's three standard kernel axioms (`propext`, `Classical.choice`, `Quot.sound`):
+  - **Theorem 1 (`theorem_1_boyle_handelman`):** Complete iff resolution of the Boyle–Handelman (1991) Spectral Conjecture over every dense unital subring $R \subset \mathbb{R}$ ($R \ne \mathbb{Z}$) for every nonempty tuple $\Lambda$ of nonzero complex numbers ($k \ge 1$), via elementary Wielandt Perron–Frobenius, division-free $R_+$-cycle peeling (Lemma 2.2), Dickman–de Bruijn positivity and $\ell^1(\mu^{-n})$ convex-combination positivity (Lemma 2.3, Proposition 2.4), explicit $(R+2)\times(R+2)$ upper-bidiagonal realization (Lemma 2.5), and linear-size shared companion-chain subdivision (Proposition 2.6). *(Combining this verified theorem for dense unital $R \ne \mathbb{Z}$ with the published Kim–Ormes–Roush (2000) theorem for $R = \mathbb{Z}$ to cover all unital subrings of $\mathbb{R}$ is the paper's external-result synthesis, not duplicated in Lean.)*
+  - **Theorem 2 (`theorem_2_explicit_dimension_bound`, `theorem_2_general_alpha_bound`, `theorem_2_trace_scaling_exponent_eq_one`):** Explicit polynomial dimension bound $D \le (22 k^2 / (M_+(\Lambda) G^2)) \ln^2(21000 k / G) + 4.2 \times 10^8 (k/G)^{2.56} \ln^2(21000 k / G)$ across all dense unital subrings $R \ne \mathbb{Z}$ and all $k \ge 2$, general-$\alpha$ bound for every $\alpha \in (0, 1)$, matching Johnson–Loewy–London lower bound and witness family (`jll_inequality_and_witness`), and exact universal trace scaling exponent $\nu_*(k) = 1$ for all $k \ge 3$ (with Lemma 4.1 zero-subtraction and Appendix A renewal contraction Lemmas A.1–A.3).
+  - **Section 3 (`theorem_3_irreducible_periodic`, `corollary_3_1_nonneg`, `corollary_3_2_all_dimensions`, `corollary_3_2_int_perron_one_rigidity`):** Complete iff characterizations for irreducible periodic-$p$ ($p \ge 1$) and arbitrary nonnegative matrices over all unital $R \ne \mathbb{Z}$, all-dimension realization $N \ge d$ via $R_+$-state-splitting, and integer Perron-root-$1$ rigidity ($d = 1$ primitive, $d = p$ periodic-$p$).
+  - **Sections 5 & 6 (`section_5_example_1..4`, `section_6_*`):** Exact arithmetic kernel verification of all four Section 5 matrix certificates over $\mathbb{Z}[1/2]$ ($D = 109$, $\mathrm{nnz} = 211$, $k_0 = 103$), $\mathbb{Z}[\sqrt{2}]$ ($D = 135$, $\mathrm{nnz} = 268$, $k_0 = 129$), $\mathbb{Z}[2\sqrt{10}]$ ($D = 201$, $\mathrm{nnz} = 395$, $k_0 = 193$), and $\mathbb{Z}[\sqrt{2}]$ ($D = 130$, $\mathrm{nnz} = 264$, $k_0 = 124$) together with $\mathbb{Z}$-impossibility; plus Section 6 non-unital graded necessity, the $2\mathbb{Z}[\sqrt{2}]$ counterexample, and the cyclic Laurent cokernel submatrix determinant identity.
+  - Includes the self-contained Mathlib-only 7-theorem flagship Palomar challenge (`lean/RegistryChallenge.lean`, `233` lines, `module` mode, pure term-mode definitions with 7 deliberate `sorry` placeholders as statement-side Comparator scaffolding), solution entry point (`lean/RegistrySolution.lean`), `lean/PrintAxioms.lean`, `lean/comparator.json`, `lean/formalization.yaml`, reading guide ([lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md)), claim map ([lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv)), proof steps ([lean/PROOF_STEPS.tsv](lean/PROOF_STEPS.tsv)), audit notes ([lean/AUDIT_NOTES.md](lean/AUDIT_NOTES.md)), kernel axiom report ([lean/AUDIT.md](lean/AUDIT.md)), frozen statement checksums ([lean/FROZEN_STATEMENTS_SHA256SUMS](lean/FROZEN_STATEMENTS_SHA256SUMS)), and verification scripts ([lean/scripts/check.sh](lean/scripts/check.sh)). A full single-threaded (`-j1`) cold build peaks at ~10 GB RAM (~18 min on x86_64 Linux).
+- [comparator/](comparator/) — All 29 mapped theorem statements with their proofs left open (`comparator/Challenge.lean`, `591` lines) and configuration (`comparator/comparator.json`) for comparing them against `BoyleHandelman` with `lake comparator`.
 
-We prove the Boyle–Handelman (1991) spectral conjecture. Over every dense unital subring of the real numbers, a finite tuple of nonzero complex numbers is the nonzero spectrum of a primitive nonnegative matrix if and only if it satisfies the Perron, coefficients, and trace conditions; together with the Kim–Ormes–Roush theorem for the integers, this completes the conjecture for all unital subrings of the real numbers. Our proof is short, elementary, and division-free, yielding a direct new proof of Boyle and Handelman's real theorem alongside complete characterizations for irreducible periodic, nonnegative, and all-dimension realizations. Upgrading the construction gives an explicit polynomial dimension bound across all dense unital subrings and vanishing-trace patterns, exponentially improving Laffey's bound and matching the Johnson–Loewy–London lower bound to pin the universal trace scaling exponent to 1.
-
-## Companion Paper
-
-- *The Boyle–Handelman (1993) generalized spectral conjecture holds over subfields for repeated non-real and negative-real Jordan blocks* — Zenodo: https://doi.org/10.5281/zenodo.24970313 | GitHub: https://github.com/david44hello/paper_boyle-handelman-1993-generalized-spectral-conjecture
-
-## Contents
-
-- `Goel_boyle_handelman_spectral_conjecture.pdf` — standalone paper, version 1.15 (22 pages).
-- `boyle_handelman_spectral_conjecture.tex` — self-contained LaTeX source (all five TikZ/pgfplots figures inlined).
-
-## Rights
-
-Copyright (C) Dave Goel. All rights reserved.
-
-(No code is included in version 1.15; the Lean 4 formalization will enter with version 2 under Apache License 2.0.)
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.

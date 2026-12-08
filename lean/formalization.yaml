@@ -1,0 +1,217 @@
+version: v0.4
+project:
+  name: "The Boyle-Handelman (1991) Spectral Conjecture Is True, and Its Trace Scaling Exponent Equals 1"
+  description: >-
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 233 lines,
+    module mode, pure term-mode definitions with zero tactic proof blocks and 7 deliberate sorry
+    placeholders as statement-side Comparator scaffolding, zero external hypotheses) directly
+    compares 7 flagship 100%-unconditional main theorems against lean/RegistrySolution.lean in
+    Lean 4 (v4.35.0) from Lean's three standard kernel axioms alone (propext, Classical.choice,
+    Quot.sound), with zero custom axioms, zero native_decide, zero maxHeartbeats overrides, and
+    zero sorry anywhere in lean/BoyleHandelman/ or lean/RegistrySolution.lean:
+    (1) Theorem 1 (complete iff resolution of the Boyle-Handelman 1991 Spectral Conjecture over
+    every dense unital subring R of the reals with R != Z for every nonempty tuple of nonzero
+    complex numbers; combining this verified result with the published Kim-Ormes-Roush 2000
+    theorem for R = Z to cover all unital subrings of R is the paper's external-result synthesis,
+    not duplicated in Lean);
+    (2) Theorem 2 explicit dimension bound (eq. (1.1), explicit constants 22 and 4.2e8 across all
+    dense unital subrings R != Z and k >= 2);
+    (3) Theorem 2 general-alpha dimension bound (for every alpha in (0, 1), uniform constant C > 0
+    independent of R != Z, k >= 2, and Lambda, with exponent 2 + 2*alpha/(1 - alpha));
+    (4) Universal trace scaling exponent nu_*(k) = 1 (exact infimum of ValidTraceExponent R k for
+    every dense unital subring R != Z and every k >= 3);
+    (5) Theorem 3 (complete iff characterization for irreducible matrices of period p >= 1 over
+    every dense unital subring R != Z);
+    (6) Corollary 3.1 (complete iff characterization for arbitrary nonnegative matrices of
+    dimension D > 0 over every dense unital subring R != Z via finite disjoint union partitions);
+    and (7) Corollary 3.2 (all-dimension realization N >= d via R_+-state-splitting for both
+    primitive and irreducible period-p matrices over every dense unital subring R != Z).
+    The companion library BoyleHandelman.Paper.Statements and 29-target comparator under
+    comparator/ additionally prove and compare all 29 mapped claims of v1.15 unconditionally
+    (including Lemmas 2.1-2.3, Proposition 2.4, Lemma 2.5, Proposition 2.6, Corollary 3.2
+    integer Perron-root-1 rigidity, Lemma 4.1, JLL inequality and witness family, Appendix A
+    renewal contraction Lemmas A.1-A.3, all four Section 5 exact matrix certificates D in
+    {109, 135, 201, 130} plus Z-impossibility via pure Lean kernel arithmetic, and Section 6
+    non-unital graded necessity, 2Z[sqrt(2)] counterexample, and cyclic cokernel submatrix
+    determinant).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.DS
+  - math.SP
+  - math.RA
+  msc2020:
+  - "15B48"
+  - "37B10"
+  - "15A18"
+  - "15A29"
+sources:
+- title: "The Boyle-Handelman (1991) Spectral Conjecture Is True, and Its Trace Scaling Exponent Equals 1"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24970196
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24970196
+  relationship: formalizes
+  note: Concept Zenodo DOI resolving to the formalized v1.15 release (version DOI 10.5281/zenodo.24970197, Hexagon https://hexagonmath.org/2612.00795, 22 pp.; source repository https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture).
+- title: "The Spectra of Nonnegative Matrices Via Symbolic Dynamics"
+  authors:
+  - Mike Boyle
+  - David Handelman
+  id: 10.2307/2944339
+  type: paper
+  relationship: background
+  note: Poses the Boyle-Handelman (1991) spectral conjecture for unital subrings of R and proves the real case R = R; Theorem 1 proves the conjecture for every dense unital subring R != Z by a direct elementary division-free construction.
+- title: "The spectra of nonnegative integer matrices via formal power series"
+  authors:
+  - Ki Hang Kim
+  - Nicholas S. Ormes
+  - Fred W. Roush
+  id: 10.1090/S0894-0347-00-00342-8
+  type: paper
+  relationship: background
+  note: Resolves the integer case R = Z of the Boyle-Handelman spectral conjecture; combined in the paper's introduction with Theorem 1 (R != Z) to cover all unital subrings of R (not formalized in Lean).
+- title: "A note on an inverse problem for nonnegative matrices"
+  authors:
+  - Raphael Loewy
+  - David London
+  id: 10.1080/03081087808817226
+  type: paper
+  relationship: background
+  note: Establishes the Loewy-London power-trace inequalities; companion declaration jll_inequality_and_witness proves the elementary inequality (tr A)^2 <= D tr(A^2) and matching witness family.
+- title: "Row Stochastic Matrices Similar to Doubly Stochastic Matrices"
+  authors:
+  - Charles R. Johnson
+  id: 10.1080/03081088108817402
+  type: paper
+  relationship: background
+  note: Establishes the Johnson-Loewy-London trace inequality used in the lower bound for the universal trace scaling exponent nu_*(k) = 1.
+- title: "A constructive version of the Boyle-Handelman theorem on the spectra of nonnegative matrices"
+  authors:
+  - Thomas J. Laffey
+  id: 10.1016/j.laa.2011.09.023
+  type: paper
+  relationship: background
+  note: Prior constructive dimension bound over R exponentially improved by Theorem 2 across all dense unital subrings R != Z.
+- title: "Symbolic dynamics and the stable algebra of matrices"
+  authors:
+  - Mike Boyle
+  - Scott Schmieding
+  id: https://arxiv.org/abs/2006.01051
+  type: paper
+  location: https://arxiv.org/abs/2006.01051
+  relationship: background
+  note: Survey stating the Boyle-Handelman spectral conjecture as Conjecture 4.6.3 and surveying shift equivalence and nonnegative inverse eigenvalue problems.
+status:
+  scope: >-
+    The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 233 lines,
+    module mode, pure term-mode definitions with zero tactic proof blocks and 7 deliberate sorry
+    placeholders as statement-side Comparator scaffolding, namespace BoyleHandelman.Registry)
+    compares 7 flagship 100%-unconditional main theorems of the v1.15 paper (Theorem 1, Theorem 2
+    explicit eq. (1.1), Theorem 2 general-alpha, Universal Trace Scaling Exponent nu_*(k) = 1,
+    Theorem 3, Corollary 3.1, and Corollary 3.2 all-dimension realization) directly against
+    lean/RegistrySolution.lean in Lean 4.35.0 using only Lean's three standard kernel axioms
+    (propext, Classical.choice, Quot.sound), with zero custom axioms, zero external mathematical
+    Prop hypotheses, zero native_decide, zero maxHeartbeats overrides, and zero sorry anywhere in
+    lean/BoyleHandelman/ or lean/RegistrySolution.lean. The companion library
+    BoyleHandelman.Paper.Statements and 29-target comparator under comparator/ additionally prove
+    and compare all 29 mapped claims of the v1.15 paper unconditionally (Concept Zenodo DOI
+    10.5281/zenodo.24970196, version DOI 10.5281/zenodo.24970197, Hexagon 2612.00795, 22 pp.).
+    Explicitly NOT formalized in Lean: Open Conjecture 6.1 (conj:gap), the published
+    Kim-Ormes-Roush (2000) integer theorem for R = Z (cited in the paper's synthesis), historical
+    introduction, figures, and bibliography.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini sessions authored the Lean 4 formalization,
+      proof modules, and audit scripts; separate Google Gemini sessions with strictly partitioned
+      authoring and verification roles independently audited definitions and statements against
+      the paper, ran cold builds, multi-kernel replay, and comparator verification, and performed
+      an independent final reading review.
+fidelity:
+  divergences: >-
+    All 7 compared targets in lean/RegistryChallenge.lean and all 29 mapped declarations in
+    BoyleHandelman.Paper.Statements match the printed statements of v1.15 directly with zero
+    external mathematical hypotheses. Two representation details are documented explicitly:
+    (1) Unital subrings R of R with R != Z are encoded as (R : Subring ℝ) with (hR : R ≠ ⊥),
+    where Subring ℝ is unital by definition and ⊥ is the canonical image of ℤ in ℝ; Theorem 1
+    proves the iff characterization for all such R != ⊥, while combining it with Kim-Ormes-Roush
+    (2000) for R = ℤ is the paper's external citation.
+    (2) Nonzero spectrum counting algebraic multiplicity is encoded directly via the monic
+    characteristic polynomial identity HasNonzeroSpectrum A Λ (all Λ j != 0, k <= D, and
+    charpoly (A.map Complex.ofReal) = X^(D - k) * prod (X - C (Λ j))), proved equivalent to the
+    reciprocal determinant identity det(I - t A) = q_Λ(t) in BoyleHandelman.Proofs.PerronFrobenius.
+    Representation details are further documented in lean/WHAT_TO_READ.md, lean/AUDIT_NOTES.md,
+    and lean/PROOF_STEPS.tsv.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Independent verifier audited definitions and all 29 statements against v1.15 before proving
+    (zero drift confirmed on final commit via FROZEN_STATEMENTS_SHA256SUMS 4/4 OK and 0 type
+    changes across all 29 statements) and verified a cold checkout in Lean 4.35.0:
+    scripts/check.sh passed in 18m11s (3,089 jobs, 0 errors, 0 warnings, peak RSS ~9.50 GiB
+    single-threaded -j1, default 200k heartbeats, 0 set_option/maxHeartbeats overrides, AUDIT.md
+    exact match across 29 mapped + 1 unmapped rows); independent 36-declaration probe (29
+    BoyleHandelman.Paper + 7 BoyleHandelman.Registry) confirmed strictly [propext,
+    Classical.choice, Quot.sound]; whole-library scripts/kernel_replay.sh passed 6/6 bundled
+    export checkers plus standalone nanoda 0.4.32 = 7/7 whole-library acceptances on one
+    454,137,605-byte export (SHA-256 6705498a..., 720/720 safe constants, 54,186 records;
+    leanchecker 23 leaf modules, leanchecker --from-export, leanchecker-paranoid, lean4lean
+    54,183, bundled nanoda 56,245, con-leche --verified 54,186, con-ron --verified 54,186,
+    standalone nanoda 0.4.32 56,245 in 4m45s); sandboxed lake comparator passed 7/7 runs:
+    lean/comparator.json (7 flagship targets: standard 3m56s, external nanoda 0.4.32 6m40s,
+    --paranoid ~18m [lean4lean 53,036, nanoda, con-leche/con-ron 53,039], plus mutated-definition
+    negative control rejected exit 1) and comparator/comparator.json (all 29 mapped targets:
+    standard 6m37s, external nanoda 0.4.32 12m03s, --paranoid ~39m [lean4lean 53,837, nanoda,
+    con-leche/con-ron 53,840]).
+alignment:
+  namespace: BoyleHandelman.Registry
+  statements:
+  - source: "Theorem 1: Boyle-Handelman (1991) Spectral Conjecture for all unital subrings R != Z"
+    lean: BoyleHandelman.Registry.theorem_1_boyle_handelman
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for every unital subring R : Subring ℝ with R ≠ ⊥ and every nonempty tuple Λ : Fin k → ℂ (1 ≤ k, ∀ j, Λ j ≠ 0): existence of a dimension D : ℕ and a primitive matrix A : Matrix (Fin D) (Fin D) ℝ with entries in R_≥0 (MatrixOverRNonneg R A, IsPrimitive A) and nonzero spectrum Λ (HasNonzeroSpectrum A Λ) holds if and only if Λ satisfies SatisfiesPerron Λ, SatisfiesCoeffs R Λ, and SatisfiesTrace Λ."
+  - source: "Theorem 2 (explicit bound, eq. (1.1)): Explicit polynomial dimension bound over every dense unital subring R != Z"
+    lean: BoyleHandelman.Registry.theorem_2_explicit_dimension_bound
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for every unital subring R : Subring ℝ with R ≠ ⊥, every k ≥ 2, and every tuple Λ : Fin k → ℂ satisfying SatisfiesBH R Λ: there exist D : ℕ and a primitive matrix A over R_≥0 with HasNonzeroSpectrum A Λ and (D : ℝ) ≤ (22 k^2 / (traceFloor Λ * (spectralGap Λ)^2)) * (log (21000 k / spectralGap Λ))^2 + 4.2e8 * (k / spectralGap Λ)^2.56 * (log (21000 k / spectralGap Λ))^2."
+  - source: "Theorem 2 (general-alpha bound): Polynomial dimension bound with exponent 2 + 2*alpha/(1 - alpha)"
+    lean: BoyleHandelman.Registry.theorem_2_general_alpha_bound
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for every α : ℝ with 0 < α and α < 1: there exists a uniform constant C > 0 (independent of R, k, and Λ) such that for every unital subring R ≠ ⊥, every k ≥ 2, and every Λ : Fin k → ℂ satisfying SatisfiesBH R Λ, there exist D : ℕ and a primitive matrix A over R_≥0 with HasNonzeroSpectrum A Λ and (D : ℝ) ≤ C * ((k^2 / (traceFloor Λ * (spectralGap Λ)^2)) * (log (k / spectralGap Λ))^2 + (k / spectralGap Λ)^(2 + 2*α/(1 - α)) * (log (k / spectralGap Λ))^2)."
+  - source: "Theorem 2 (trace scaling exponent): Universal trace scaling exponent nu_*(k) = 1"
+    lean: BoyleHandelman.Registry.theorem_2_trace_scaling_exponent_eq_one
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for every unital subring R : Subring ℝ with R ≠ ⊥ and every k ≥ 3: sInf { ν : ℝ | ValidTraceExponent R k ν } = 1, where ValidTraceExponent R k ν quantifies over all G₀ ∈ (0, 1) and all Λ : Fin k → ℂ satisfying SatisfiesBH R Λ and G₀ ≤ spectralGap Λ."
+  - source: "Theorem 3: Irreducible periodic-p nonzero spectra over all unital subrings R != Z"
+    lean: BoyleHandelman.Registry.theorem_3_irreducible_periodic
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for every unital subring R ≠ ⊥, every period p ≥ 1, and every nonempty tuple Γ : Fin m → ℂ (1 ≤ m, ∀ j, Γ j ≠ 0): existence of D : ℕ and an irreducible period-p matrix A over R_≥0 (IsIrreducibleOfPeriod p A) with HasNonzeroSpectrum A Γ holds if and only if SatisfiesPeriodicBH R p Γ."
+  - source: "Corollary 3.1: Arbitrary nonnegative matrices over all unital subrings R != Z"
+    lean: BoyleHandelman.Registry.corollary_3_1_nonneg
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for every unital subring R ≠ ⊥ and every finite (possibly empty) tuple Γ : Fin k → ℂ of nonzero complex numbers (∀ j, Γ j ≠ 0): existence of D > 0 and a matrix A over R_≥0 with HasNonzeroSpectrum A Γ holds if and only if SatisfiesNonnegPartition R Γ."
+  - source: "Corollary 3.2: All-dimension realization via R_+-state-splitting"
+    lean: BoyleHandelman.Registry.corollary_3_2_all_dimensions
+    module: RegistryChallenge
+    status: proved
+    note: "Proved 100% unconditionally for every unital subring R ≠ ⊥, every tuple Γ : Fin k → ℂ, and every realization A : Matrix (Fin d) (Fin d) ℝ with MatrixOverRNonneg R A and HasNonzeroSpectrum A Γ: if IsPrimitive A (resp. IsIrreducibleOfPeriod p A for any p : ℕ), then for every N ≥ d there exists B : Matrix (Fin N) (Fin N) ℝ over R_≥0 satisfying IsPrimitive B (resp. IsIrreducibleOfPeriod p B) and HasNonzeroSpectrum B Γ."

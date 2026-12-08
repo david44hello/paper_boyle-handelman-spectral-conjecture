@@ -1,0 +1,30 @@
+claim_id	paper_ref	lean_declaration	proof_module	key_dependencies
+C01	Sec. 1 (Cond. 2 equiv)	BoyleHandelman.Paper.section_1_coeffs_equiv_qPoly	BoyleHandelman.Proofs.DenseRing	BoyleHandelman.Defs.Basic
+C01b	Sec. 1 / Fig. 1(b) (k in {1,2})	BoyleHandelman.Paper.section_1_small_k_realization	BoyleHandelman.Proofs.DenseRing	lemma_2_1_dense_proved
+C02	Sec. 1 (G and M_+)	BoyleHandelman.Paper.section_1_trace_floor_pos	BoyleHandelman.Proofs.JLL	BoyleHandelman.Proofs.Dickman
+C03	Theorem 1 (thm:main)	BoyleHandelman.Paper.theorem_1_boyle_handelman	BoyleHandelman.Proofs.PerronFrobenius	DenseRing; CyclePeeling; Positivity; Bidiag; Subdivision
+C04	Lemma 2.1 (lem:dense)	BoyleHandelman.Paper.lemma_2_1_dense	BoyleHandelman.Proofs.DenseRing	BoyleHandelman.Defs.Basic
+C05	Lemma 2.2 (lem:peel)	BoyleHandelman.Paper.lemma_2_2_cycle_peeling	BoyleHandelman.Proofs.CyclePeeling	BoyleHandelman.Proofs.DenseRing
+C06	Lemma 2.3 (lem:dickman)	BoyleHandelman.Paper.lemma_2_3_dickman	BoyleHandelman.Proofs.Dickman	BoyleHandelman.Defs.Construction
+C07	Proposition 2.4 (prop:positivity)	BoyleHandelman.Paper.proposition_2_4_positivity	BoyleHandelman.Proofs.Positivity	BoyleHandelman.Proofs.Dickman
+C08	Lemma 2.5 (lem:bidiag)	BoyleHandelman.Paper.lemma_2_5_bidiag	BoyleHandelman.Proofs.Bidiag	BoyleHandelman.Defs.Construction
+C09	Proposition 2.6 (prop:subdiv)	BoyleHandelman.Paper.proposition_2_6_subdiv	BoyleHandelman.Proofs.Subdivision	BoyleHandelman.Proofs.Bidiag
+C10	Theorem 3 (thm:periodic)	BoyleHandelman.Paper.theorem_3_irreducible_periodic	BoyleHandelman.Proofs.PeriodicAndNonneg	PerronFrobenius; Positivity; Subdivision
+C11	Corollary 3.1 (cor:nonneg)	BoyleHandelman.Paper.corollary_3_1_nonneg	BoyleHandelman.Proofs.PeriodicAndNonneg	theorem_3_irreducible_periodic_proved; det_of_blockUpperTriangular
+C12	Corollary 3.2 (cor:alldim)	BoyleHandelman.Paper.corollary_3_2_all_dimensions	BoyleHandelman.Proofs.PeriodicAndNonneg	DenseRing; PerronFrobenius
+C13	Corollary 3.2 (Z rigidity)	BoyleHandelman.Paper.corollary_3_2_int_perron_one_rigidity	BoyleHandelman.Proofs.PeriodicAndNonneg	cyclic_normal_form; PerronFrobenius
+C14	Lemma 4.1 (lem:zerosub)	BoyleHandelman.Paper.lemma_4_1_zerosub	BoyleHandelman.Proofs.ZeroSub	BoyleHandelman.Defs.Construction
+C15	Theorem 2 (thm:size, eq. 1.1)	BoyleHandelman.Paper.theorem_2_explicit_dimension_bound	BoyleHandelman.Proofs.SizeBound	SizeBoundCore; AdaptivePeeling; RenewalRate; ZeroSub; Subdivision
+C16	Theorem 2 (thm:size, general alpha)	BoyleHandelman.Paper.theorem_2_general_alpha_bound	BoyleHandelman.Proofs.SizeBound	SizeBoundCore; AdaptivePeeling; RenewalRate; ZeroSub; Subdivision
+C17	Sec. 1 (JLL witness)	BoyleHandelman.Paper.jll_inequality_and_witness	BoyleHandelman.Proofs.JLL	BoyleHandelman.Proofs.Dickman
+C18	Title / Abstract / Fig. 1(b) / Sec. 1	BoyleHandelman.Paper.theorem_2_trace_scaling_exponent_eq_one	BoyleHandelman.Proofs.SizeBound	JLL; SizeBound; Subdivision
+C19	Lemma A.1 (lem:app_lower)	BoyleHandelman.Paper.lemma_A_1_renewal_lower	BoyleHandelman.Proofs.RenewalContraction	BoyleHandelman.Defs.Construction
+C20	Lemma A.2 (lem:app_dobrushin)	BoyleHandelman.Paper.lemma_A_2_dobrushin_contraction	BoyleHandelman.Proofs.RenewalContraction	lemma_A_1_renewal_lower_proved
+C21	Lemma A.3 (lem:app_ym)	BoyleHandelman.Paper.lemma_A_3_ym_rate	BoyleHandelman.Proofs.RenewalRate	RenewalContraction; Dickman
+C22	Sec. 5 (Table 2, Ex. 1)	BoyleHandelman.Paper.section_5_example_1_z_half	BoyleHandelman.Proofs.Examples	ExamplesCore; ExamplesData; ExamplesSubdiv
+C23	Sec. 5 (Table 2, Ex. 2)	BoyleHandelman.Paper.section_5_example_2_z_sqrt2	BoyleHandelman.Proofs.Examples	ExamplesCore; ExamplesData; ExamplesSubdiv
+C24	Sec. 5 (Table 2, Ex. 3)	BoyleHandelman.Paper.section_5_example_3_z_2sqrt10	BoyleHandelman.Proofs.Examples	ExamplesCore; ExamplesData; ExamplesSubdiv
+C25	Sec. 5 (Table 2, Ex. 4)	BoyleHandelman.Paper.section_5_example_4_z_sqrt2_and_z_impossibility	BoyleHandelman.Proofs.Examples	ExamplesCore; ExamplesData; ExamplesSubdiv; JLL
+C25b	Sec. 6 (Graded necessity)	BoyleHandelman.Paper.section_6_nonunital_graded_necessity	BoyleHandelman.Proofs.DenseRing	BoyleHandelman.Defs.Basic
+C26	Sec. 6 (Non-unital ex.)	BoyleHandelman.Paper.section_6_nonunital_counterexample	BoyleHandelman.Proofs.DenseRing	section_6_nonunital_graded_necessity_proved
+C27	Sec. 6 (Cyclic cokernel)	BoyleHandelman.Paper.section_6_cyclic_cokernel_submatrix_det	BoyleHandelman.Proofs.Bidiag	BoyleHandelman.Defs.Construction
