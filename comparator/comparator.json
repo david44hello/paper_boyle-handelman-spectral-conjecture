@@ -1,0 +1,41 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BoyleHandelman",
+  "theorem_names": [
+    "BoyleHandelman.Paper.section_1_coeffs_equiv_qPoly",
+    "BoyleHandelman.Paper.section_1_small_k_realization",
+    "BoyleHandelman.Paper.section_1_trace_floor_pos",
+    "BoyleHandelman.Paper.theorem_1_boyle_handelman",
+    "BoyleHandelman.Paper.lemma_2_1_dense",
+    "BoyleHandelman.Paper.lemma_2_2_cycle_peeling",
+    "BoyleHandelman.Paper.lemma_2_3_dickman",
+    "BoyleHandelman.Paper.proposition_2_4_positivity",
+    "BoyleHandelman.Paper.lemma_2_5_bidiag",
+    "BoyleHandelman.Paper.proposition_2_6_subdiv",
+    "BoyleHandelman.Paper.theorem_3_irreducible_periodic",
+    "BoyleHandelman.Paper.corollary_3_1_nonneg",
+    "BoyleHandelman.Paper.corollary_3_2_all_dimensions",
+    "BoyleHandelman.Paper.corollary_3_2_int_perron_one_rigidity",
+    "BoyleHandelman.Paper.lemma_4_1_zerosub",
+    "BoyleHandelman.Paper.theorem_2_explicit_dimension_bound",
+    "BoyleHandelman.Paper.theorem_2_general_alpha_bound",
+    "BoyleHandelman.Paper.jll_inequality_and_witness",
+    "BoyleHandelman.Paper.theorem_2_trace_scaling_exponent_eq_one",
+    "BoyleHandelman.Paper.lemma_A_1_renewal_lower",
+    "BoyleHandelman.Paper.lemma_A_2_dobrushin_contraction",
+    "BoyleHandelman.Paper.lemma_A_3_ym_rate",
+    "BoyleHandelman.Paper.section_5_example_1_z_half",
+    "BoyleHandelman.Paper.section_5_example_2_z_sqrt2",
+    "BoyleHandelman.Paper.section_5_example_3_z_2sqrt10",
+    "BoyleHandelman.Paper.section_5_example_4_z_sqrt2_and_z_impossibility",
+    "BoyleHandelman.Paper.section_6_nonunital_graded_necessity",
+    "BoyleHandelman.Paper.section_6_nonunital_counterexample",
+    "BoyleHandelman.Paper.section_6_cyclic_cokernel_submatrix_det"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
