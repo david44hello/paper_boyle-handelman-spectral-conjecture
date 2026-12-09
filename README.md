@@ -1,18 +1,18 @@
 # The Boyle–Handelman (1991) Spectral Conjecture Is True, and Its Trace Scaling Exponent Equals 1
 
 **Author:** Dave Goel  
-**Version:** 1.15 (First version: December 7, 2026; 22 pages)  
+**Version:** 2.00 (First version: December 7, 2026; This version: December 9, 2026; 22 pages)  
 **Hexagon Math:** https://hexagonmath.org/2612.00795  
 **Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.24970196  
-**Version 1.15 record:** https://doi.org/10.5281/zenodo.24970197
+**Version 2.00 record:** https://doi.org/10.5281/zenodo.25012679
 
 ## Abstract
 
-We prove the Boyle–Handelman (1991) spectral conjecture. Over every dense unital subring of the real numbers, a finite tuple of nonzero complex numbers is the nonzero spectrum of a primitive nonnegative matrix if and only if it satisfies the Perron, coefficients, and trace conditions; together with the Kim–Ormes–Roush theorem for the integers, this completes the conjecture for all unital subrings of the real numbers. Our proof is short, elementary, and division-free, yielding a direct new proof of Boyle and Handelman's real theorem alongside complete characterizations for irreducible periodic, nonnegative, and all-dimension realizations. Upgrading the construction gives an explicit polynomial dimension bound across all dense unital subrings and vanishing-trace patterns, exponentially improving Laffey's bound and matching the Johnson–Loewy–London lower bound to pin the universal trace scaling exponent to 1.
+We prove the Boyle–Handelman (1991) spectral conjecture. Over every dense unital subring of the real numbers, a finite tuple of nonzero complex numbers is the nonzero spectrum of a primitive nonnegative matrix if and only if it satisfies the Perron, coefficients, and trace conditions; together with the Kim–Ormes–Roush theorem for the integers, this completes the conjecture for all unital subrings of the real numbers. Our proof is short, elementary, and division-free, yielding a direct new proof of Boyle and Handelman's real theorem alongside complete characterizations for irreducible periodic, nonnegative, and all-dimension realizations. Upgrading the construction gives an explicit polynomial dimension bound across all dense unital subrings and vanishing-trace patterns, exponentially improving Laffey's bound and matching the Johnson–Loewy–London lower bound to pin the universal trace scaling exponent to 1. These results are verified in Lean.
 
 ## Companion Paper
 
-- *The Boyle–Handelman (1993) generalized spectral conjecture holds over subfields for repeated non-real and negative-real Jordan blocks* — Zenodo: https://doi.org/10.5281/zenodo.24970313 | GitHub: https://github.com/david44hello/paper_boyle-handelman-1993-generalized-spectral-conjecture
+- *The Boyle–Handelman (1993) generalized spectral conjecture holds over subfields for repeated non-real and negative-real Jordan blocks* — Hexagon: https://hexagonmath.org/2612.00797 | Zenodo: https://doi.org/10.5281/zenodo.24970312 | GitHub: https://github.com/david44hello/paper_boyle-handelman-1993-generalized-spectral-conjecture
 
 ## Lean 4 Formalization and Palomar Registry
 
@@ -22,7 +22,7 @@ We prove the Boyle–Handelman (1991) spectral conjecture. Over every dense unit
 
 ## Contents
 
-- `Goel_boyle_handelman_spectral_conjecture.pdf` — standalone paper, version 1.15 (22 pages).
+- `Goel_boyle_handelman_spectral_conjecture.pdf` — standalone paper, version 2.00 (22 pages).
 - `boyle_handelman_spectral_conjecture.tex` — self-contained LaTeX source (all five TikZ/pgfplots figures inlined).
 - `lean/` — Lean 4 formalization, Palomar registry challenge/solution pair (`RegistryChallenge.lean`, `RegistrySolution.lean`, `formalization.yaml`), and verification scripts.
 - `comparator/` — Full 29-target `lake comparator` challenge and configuration.

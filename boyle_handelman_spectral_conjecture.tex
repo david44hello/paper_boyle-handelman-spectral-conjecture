@@ -36,15 +36,16 @@
 
 \title{\vspace{-1.8em}\textbf{The Boyle--Handelman (1991) Spectral Conjecture Is True, and Its Trace Scaling Exponent Equals 1}}
 \author{Dave Goel}
-\date{First version: December 7, 2026.\quad This version (1.15): December 8, 2026.}
+\date{First version: December 7, 2026.\quad This version (2.00): December 9, 2026.}
 
 \begin{document}
 \maketitle
 \vspace{-0.8em}
 
 \begin{abstract}
-We prove the Boyle--Handelman (1991) spectral conjecture. Over every dense unital subring of the real numbers, a finite tuple of nonzero complex numbers is the nonzero spectrum of a primitive nonnegative matrix if and only if it satisfies the Perron, coefficients, and trace conditions; together with the Kim--Ormes--Roush theorem for the integers, this completes the conjecture for all unital subrings of the real numbers. Our proof is short, elementary, and division-free, yielding a direct new proof of Boyle and Handelman's real theorem alongside complete characterizations for irreducible periodic, nonnegative, and all-dimension realizations. Upgrading the construction gives an explicit polynomial dimension bound across all dense unital subrings and vanishing-trace patterns, exponentially improving Laffey's bound and matching the Johnson--Loewy--London lower bound to pin the universal trace scaling exponent to $1$.
+We prove the Boyle--Handelman (1991) spectral conjecture. Over every dense unital subring of the real numbers, a finite tuple of nonzero complex numbers is the nonzero spectrum of a primitive nonnegative matrix if and only if it satisfies the Perron, coefficients, and trace conditions; together with the Kim--Ormes--Roush theorem for the integers, this completes the conjecture for all unital subrings of the real numbers. Our proof is short, elementary, and division-free, yielding a direct new proof of Boyle and Handelman's real theorem alongside complete characterizations for irreducible periodic, nonnegative, and all-dimension realizations. Upgrading the construction gives an explicit polynomial dimension bound across all dense unital subrings and vanishing-trace patterns, exponentially improving Laffey's bound and matching the Johnson--Loewy--London lower bound to pin the universal trace scaling exponent to $1$. These results are verified in Lean.\footnotemark
 \end{abstract}
+\footnotetext{Theorems~\ref{thm:main}, \ref{thm:size}, and~\ref{thm:periodic} and Corollaries~\ref{cor:nonneg} and~\ref{cor:alldim} (all 29 mapped claims over dense unital subrings $\mathcal{R} \neq \mathbb{Z}$; the $\mathcal{R} = \mathbb{Z}$ case cites \cite{KimOrmesRoush2000}) are proved in Lean~4 from Lean's three standard axioms alone, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32, and registered on Palomar: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-09-000011&version=1}\\Lean source: \url{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/v2.00/lean}}
 
 \vspace*{-0.4em}
 \section{Introduction}
@@ -361,6 +362,8 @@ which is polynomial in $(k, M_+(\Lambda)^{-1}, G^{-1})$ and sub-cubic in each pa
 Theorem~\ref{thm:size} removes both structural restrictions of Laffey's theorem \cite{Laffey2012} (working over all dense unital subrings rather than rings containing $\mathbb{Q}$, and allowing arbitrary vanishing-trace patterns rather than $s_n > 0$ for all $n \ge 2$) while replacing the super-exponential bound $\kappa_k (M G)^{-k}$ ($\kappa_k \ge k^k$) with an explicit polynomial bound in $(k, M_+^{-1}, G^{-1})$ that is linear in $M_+^{-1}$ and sub-cubic in $k$ and in $G^{-1}$ separately. Boyle and Schmieding \cite[Propositions~4.12.12--4.12.13]{BoyleSchmieding2024} showed that neither $M_+^{-1}$ nor $G^{-1}$ can be omitted from any dimension bound; on their JLL witness family $\Lambda_\varepsilon = (1, i\sqrt{(1-\varepsilon)/2}, -i\sqrt{(1-\varepsilon)/2})$ ($k = 3$, $s_1 = 1$, $s_2 = \varepsilon = M_+(\Lambda_\varepsilon)$), the JLL inequality $s_1(\Lambda_\varepsilon)^2 \le D(\Lambda_\varepsilon)\, s_2(\Lambda_\varepsilon)$ forces $D(\Lambda_\varepsilon) \ge \varepsilon^{-1}$ (hence any universal bound $D(\Lambda) = O_{k,G}(M_+(\Lambda)^{-\nu})$ requires $\nu \ge 1$). While the specific closed-left-half-plane family $\Lambda_\varepsilon$ itself admits specialized real realizations of size $\lceil \varepsilon^{-1}\rceil$, comparing universal bounds on $\Lambda_\varepsilon$ contrasts Laffey's $O(\varepsilon^{-3})$ bound (and $O(M_+^{-k})$ for general $k$) against Theorem~\ref{thm:size}'s universal $O(M_+^{-1})$ scaling across all dense unital subrings and all $k \ge 2$. Together with the JLL lower bound, this pins the universal trace scaling exponent (with respect to the trace floor $M_+(\Lambda)$) to the exact value $\nu_*(k) = 1$ for every $k \ge 3$ (Figures~\ref{fig:before_after}(b) and~\ref{fig:jll_bounds}; for $k \in \{1, 2\}$, $D(\Lambda) = k$ trivially).
 
 To keep the main proof narrative unobstructed, Section~\ref{sec:size} presents the conceptual proof of Theorem~\ref{thm:size} (the zero-subtraction identities, degree-adaptive peeling, tight pole-ratio bracket, and final dimension assembly), while Appendix~\ref{app:renewal} supplies the elementary Dobrushin renewal-contraction estimates (with no complex analysis). Finally, Section~\ref{sec:examples} documents four concrete exact-arithmetic primitive matrix realizations over $\mathbb{Z}[1/2]$, $\mathbb{Z}[\sqrt{2}]$, and the non-PID, non-integrally closed order $\mathbb{Z}[2\sqrt{10}]$ (including a trace-zero spectrum over $\mathbb{Z}[\sqrt{2}]$ that is impossible over $\mathbb{Z}_{\ge 0}$), and Section~\ref{sec:discussion} discusses the necessity of unitality $1 \in \mathcal{R}$, open quantitative exponents, and the companion extensions to the generalized spectral conjecture and non-unital subrings developed in \cite{Goel2026BH2}.
+
+\emph{Machine-checked verification.} All twenty-nine mapped claims of this paper---including Theorems~\ref{thm:main}, \ref{thm:size}, and~\ref{thm:periodic}, Corollaries~\ref{cor:nonneg} and~\ref{cor:alldim}, every intermediate lemma and proposition in Sections~\ref{sec:thm1}--\ref{sec:size} and Appendix~\ref{app:renewal}, the four exact-arithmetic matrix realizations in Section~\ref{sec:examples}, and the non-unitality counterexample in Section~\ref{sec:discussion} (the $\mathcal{R} = \mathbb{Z}$ case cites Kim, Ormes, and Roush \cite{KimOrmesRoush2000}, and open Conjecture~\ref{conj:gap} is not formalized)---are formally proved in Lean~4 (v4.35.0) from Lean's three standard axioms alone, independently verified with \texttt{lake comparator} and \texttt{nanoda}~0.4.32, and permanently registered on Palomar (\texttt{PALOMAR-2026-12-09-000011}, version~1).
 
 \section{Proof of Theorem~\texorpdfstring{\ref{thm:main}}{1}}
 \label{sec:thm1}
@@ -1255,12 +1258,15 @@ into the head $N+1 \le j \le M$ and the tail $j \ge M + 1$:
 Summing head and tail gives $|y_m - C_{\mathrm{main}}| < 35{,}000\, e^{-\frac{\eta_0 m}{30N}}$.
 \end{proof}
 
+\vspace{-0.4em}
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. Following extensive verification, including multi-kernel machine-checked formalization (Lean 4, Comparator, and nanoda; registered on Palomar), the author stands unreservedly behind every result and claim in this paper and takes full responsibility for it.
 
+\vspace{-0.4em}
 \begin{thebibliography}{99}
 \small
-\setlength{\itemsep}{2pt plus 0.5pt minus 0.5pt}
+\setlength{\itemsep}{0.5pt plus 0.3pt minus 0.3pt}
+\setlength{\parskip}{0pt}
 
 \bibitem{Boyle2008}
 M.~Boyle, \emph{Open problems in symbolic dynamics}, in \emph{Geometric and Probabilistic Structures in Dynamics}, Contemp.\ Math.\ \textbf{469}, Amer.\ Math.\ Soc., Providence, RI, 2008, pp.~69--118.
@@ -1278,7 +1284,7 @@ M.~Boyle and S.~Schmieding, \emph{Strong shift equivalence and the generalized s
 M.~Boyle and S.~Schmieding, \emph{Symbolic dynamics and the stable algebra of matrices}, in \emph{Groups and Graphs, Designs and Dynamics} (R.~A.\ Bailey, P.~J.\ Cameron, and Y.~Wu, eds.), London Math.\ Soc.\ Lecture Note Ser.\ \textbf{491}, Cambridge Univ.\ Press, Cambridge, 2024, pp.~266--422. Preprint: \url{https://arxiv.org/abs/2006.01051}
 
 \bibitem{Goel2026BH2}
-D.~Goel, \emph{The Boyle--Handelman (1993) generalized spectral conjecture holds over subfields for repeated non-real and negative-real Jordan blocks}, companion manuscript, December 2026.
+D.~Goel, \emph{The Boyle--Handelman (1993) generalized spectral conjecture holds over subfields for repeated non-real and negative-real Jordan blocks}, companion preprint, December 2026.\\Hexagon: \url{https://hexagonmath.org/2612.00797}\\Zenodo: \url{https://doi.org/10.5281/zenodo.24970312}
 
 \bibitem{Johnson1981}
 C.~R.\ Johnson, \emph{Row stochastic matrices similar to doubly stochastic matrices}, Linear and Multilinear Algebra \textbf{10} (1981), no.~2, 113--130.
