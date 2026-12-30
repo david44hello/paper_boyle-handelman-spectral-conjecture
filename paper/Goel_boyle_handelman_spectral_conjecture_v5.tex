@@ -20,6 +20,7 @@
 \newtheorem{lemma}[proposition]{Lemma}
 \newtheorem{corollary}[proposition]{Corollary}
 \newtheorem{conjecture}[proposition]{Conjecture}
+\newtheorem{question}[proposition]{Open Question}
 
 \theoremstyle{definition}
 \newtheorem{definition}[proposition]{Definition}
@@ -50,16 +51,17 @@
 \vspace{-0.4em}
 
 \begin{abstract}
-We prove the Boyle--Handelman (1991) spectral conjecture. Over every dense unital subring of the real numbers, a finite tuple of nonzero complex numbers is the nonzero spectrum of a primitive nonnegative matrix if and only if it satisfies the Perron, coefficients, and trace conditions; together with the Kim--Ormes--Roush theorem for the integers, this completes the conjecture for all unital subrings of the real numbers. Our proof is short, elementary, and division-free, yielding a direct new proof of Boyle and Handelman's real theorem alongside complete characterizations for irreducible periodic, nonnegative, and all-dimension realizations. Upgrading the construction gives an explicit polynomial dimension bound across all dense unital subrings and vanishing-trace patterns, exponentially improving Laffey's bound and matching the Johnson--Loewy--London lower bound to pin the universal trace scaling exponent to $1$.\hspace{0.2em}\footnotemark[2]
+We prove the Boyle--Handelman (1991) spectral conjecture. Over every dense unital subring of the real numbers, a nonempty finite tuple of $k$ nonzero complex numbers is the nonzero spectrum of a primitive nonnegative matrix if and only if it satisfies the Perron, coefficients, and trace conditions; together with the Kim--Ormes--Roush theorem for the integers, this completes the conjecture for all unital subrings of the real numbers. Our proof is short, elementary, and division-free, yielding a direct new proof of Boyle and Handelman's real theorem alongside complete characterizations for irreducible periodic and nonnegative realizations, and realization in every dimension above any realizing dimension. For $k \ge 2$, upgrading the construction gives an explicit polynomial dimension bound across all dense unital subrings and admissible vanishing-trace patterns, exponentially improving Laffey's bound and matching the Johnson--Loewy--London lower bound to pin the universal trace scaling exponent to~$1$ (for $k \ge 3$).\hspace{0.2em}\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-08, 10:13 UTC} --- v1.15: \href{https://doi.org/10.5281/zenodo.24970197}{doi:10.5281/zenodo.24970197} (latest \href{https://doi.org/10.5281/zenodo.24970196}{24970196}) $\cdot$ \href{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/v1.15}{GitHub v1.15} $\cdot$ \href{https://hexagonmath.org/2612.00795}{Hexagon 2612.00795}
 \item \textbf{2026-12-09, 13:41 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.25012679}{doi:10.5281/zenodo.25012679} $\cdot$ \href{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/v2.00}{GitHub v2.00}
 \item \textbf{2026-12-20, 17:38 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25457787}{doi:10.5281/zenodo.25457787} $\cdot$ \href{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/v3}{GitHub v3}
-\item \textbf{2026-12-23, 14:30 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25568341}{doi:10.5281/zenodo.25568341} $\cdot$ \href{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/v4}{GitHub v4}
+\item \textbf{2026-12-23, 14:36 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25568341}{doi:10.5281/zenodo.25568341} $\cdot$ \href{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/v4}{GitHub v4}
+\item \textbf{2026-12-30, 12:45 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25791044}{doi:10.5281/zenodo.25791044} $\cdot$ \href{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/v5}{GitHub v5}
 \end{itemize}}
-\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/v2.00/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-09-000011} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-09-000011&version=1} registers 7 selected statements, covering Theorems~1--3 and Corollaries~3.1--3.2 over dense unital subrings, on tag \url{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/v2.01/lean} ). All 29 checked statements (Theorems~1--3, Corollaries~3.1--3.2, Lemmas~2.1--2.3, 2.5, 4.1, and~A.1--A.3, Propositions~2.4 and~2.6, the exact arithmetic examples of~Section~5, and the~Section~6 results on non-unital subrings and the submatrix determinant identity) are proved unconditionally using only Lean's three standard axioms (the integer case is cited from Kim, Ormes, and Roush~\cite{KimOrmesRoush2000}, and Conjecture~6.1 remains open).}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_boyle-handelman-spectral-conjecture/tree/main/lean}}
 \setcounter{footnote}{2}
 
 \vspace*{-0.4em}
@@ -284,7 +286,7 @@ Which finite lists of complex numbers occur as the eigenvalues of a square matri
   q_\Lambda(t) := \prod_{j=1}^k (1 - \lambda_j t) = t^k p_\Lambda(t^{-1}), \qquad
   s_n(\Lambda) := \sum_{j=1}^k \lambda_j^n \quad (n \ge 1).
 \]
-In their 1991 \emph{Annals of Mathematics} paper \cite{BoyleHandelman1991}, Boyle and Handelman formulated the \emph{Spectral Conjecture}—featured in Boyle's AMS open-problems collection \cite{Boyle2008} and Boyle and Schmieding's LMS survey \cite[Conjecture~4.6.3]{BoyleSchmieding2024}—asserting that three elementary necessary conditions are sufficient over every unital subring $\mathcal{R} \subset \mathbb{R}$:
+In their 1991 \emph{Annals of Mathematics} paper \cite{BoyleHandelman1991}, Boyle and Handelman formulated the \emph{Spectral Conjecture}---featured in Boyle's AMS open-problems collection \cite{Boyle2008} and Boyle and Schmieding's LMS survey \cite[Conjecture~4.6.3]{BoyleSchmieding2024}---asserting that three elementary necessary conditions are sufficient over every unital subring $\mathcal{R} \subset \mathbb{R}$:
 \begin{enumerate}[label=(\arabic*), leftmargin=2.4em, itemsep=1pt, topsep=3pt]
   \item \emph{Perron Condition:} $\Lambda$ contains a unique element of strictly maximal modulus, which is a positive real number (ordered as $\lambda_1 > \max_{2 \le j \le k} |\lambda_j|$ for $k \ge 2$);
   \item \emph{Coefficients Condition:} $p_\Lambda(t) \in \mathcal{R}[t]$ (equivalently $q_\Lambda(t) \in 1 + t\mathcal{R}[t]$);
@@ -298,7 +300,7 @@ Over the ensuing thirty-five years, major cases were settled by deep, specialize
   \item \emph{The integer and rational cases $\mathcal{R} = \mathbb{Z}, \mathbb{Q}$ (and subrings $\mathcal{R} \subseteq \mathbb{Q}$):} proved for $\mathcal{R} = \mathbb{Z}$ by Kim, Ormes, and Roush \cite{KimOrmesRoush2000} via formal power series, immediately yielding $\mathcal{R} = \mathbb{Q}$ \cite[Corollary~4.8.2]{BoyleSchmieding2024} and, by clearing denominators with a large invertible integer power, every unital subring $\mathcal{R} \subseteq \mathbb{Q}$.
   \item \emph{Positive higher traces over rings containing $\mathbb{Q}$:} Laffey \cite{Laffey2012} gave a constructive proof over $\mathbb{R}$, extending via division by integers to any subfield $K \subseteq \mathbb{R}$ (and any unital $\mathbb{Q}$-algebra $\mathcal{R} \subseteq \mathbb{R}$), under the restriction $s_n(\Lambda) > 0$ for all $n \ge 2$, bounding the minimum primitive realizing dimension $D(\Lambda)$ over $\mathcal{R}_{\ge 0}$ super-exponentially by $D(\Lambda) \le \kappa_k (M G)^{-k}$ ($\kappa_k \ge k^k$; see \cite[\S4.10, (4.10.1)]{BoyleSchmieding2024}), where $G := 1 - \max_{j \ge 2} |\lambda_j|/\lambda_1$ and $M := \inf_{n \ge 2} s_n/\lambda_1^n$; McNew and Ormes \cite{McNewOrmes2015} obtained polynomial-matrix bounds in further restricted positive-trace real cases.
 \end{itemize}
-For thirty-five years, the trace-zero regime ($s_1(\Lambda) = 0$) over irrational unital subrings $\mathcal{R} \subsetneq \mathbb{R}$ (recall that every unital subring $\mathcal{R} \neq \mathbb{Z}$ of $\mathbb{R}$ is automatically dense in $\mathbb{R}$; Lemma~\ref{lem:dense})—both irrational rings not containing $\mathbb{Q}$ such as $\mathbb{Z}[\sqrt{2}]$ or non-PID orders such as $\mathbb{Z}[2\sqrt{10}]$, and irrational subfields such as $\mathbb{Q}(\sqrt{2})$ with vanishing higher traces—remained open. As Boyle and Schmieding remarked \cite[Remark~4.7.6]{BoyleSchmieding2024}: \emph{``Suppose $R \neq \mathbb{Z}$. It would be very satisfying to see the Spectral Conjecture proved in the remaining case, $\operatorname{trace}(\Lambda) = 0$, by some analogous perturbation argument. I have no idea how to do this, or if it can be done.''}
+For thirty-five years, the trace-zero regime ($s_1(\Lambda) = 0$) over irrational unital subrings $\mathcal{R} \subsetneq \mathbb{R}$ (recall that every unital subring $\mathcal{R} \neq \mathbb{Z}$ of $\mathbb{R}$ is automatically dense in $\mathbb{R}$; Lemma~\ref{lem:dense})---both irrational rings not containing $\mathbb{Q}$ such as $\mathbb{Z}[\sqrt{2}]$ or non-PID orders such as $\mathbb{Z}[2\sqrt{10}]$, and irrational subfields such as $\mathbb{Q}(\sqrt{2})$ with vanishing higher traces---remained open. As Boyle and Schmieding remarked \cite[Remark~4.7.6]{BoyleSchmieding2024}: \emph{``Suppose $R \neq \mathbb{Z}$. It would be very satisfying to see the Spectral Conjecture proved in the remaining case, $\operatorname{trace}(\Lambda) = 0$, by some analogous perturbation argument. I have no idea how to do this, or if it can be done.''}
 
 \begin{table}[t]
   \centering
@@ -1072,7 +1074,7 @@ Substituting into $S_R \le 2 N_\alpha^2 + \frac{4 k^2 N_\alpha^2}{M_+(\Lambda)} 
 \section{Explicit Realizations over Non-Field and Non-PID Subrings}
 \label{sec:examples}
 
-Although every proof in Sections~\ref{sec:thm1}--\ref{sec:size} is completely computer-free, our construction is directly executable. To illustrate how small the realized matrices are in practice—even in the trace-zero, non-field, and non-PID regimes that stood open for thirty-five years—we instantiated Lemma~\ref{lem:peel}, Proposition~\ref{prop:positivity}, Lemma~\ref{lem:bidiag}, and Proposition~\ref{prop:subdiv} on four trace-zero benchmark spectra, using in each case the smallest peeling order $N \in \{6, 8\}$ for which direct positivity of the coefficients $\alpha_n$ and $v_j, v_0$ succeeds (well below the uniform worst-case threshold $N \ge 10$ of Proposition~\ref{prop:positivity}). Every resulting scalar matrix $A \in M_D(\mathcal{R}_{\ge 0})$ was verified in exact, floating-point-free arithmetic over $\mathcal{R}$: entrywise nonnegativity in $\mathcal{R}_{\ge 0}$, exact Schur-complement identity $\det(I - tA) = q_\Lambda(t)$, exact power traces $\tr(A^n) = s_n(\Lambda)$ for $1 \le n \le 20$, and exact two-sided primitivity certification (verifying both that $A^{k_0}$ is entrywise strictly positive and exhibiting an explicit zero coordinate $(i_0, j_0)$ of $A^{k_0 - 1}$).
+Although every proof in Sections~\ref{sec:thm1}--\ref{sec:size} is completely computer-free, our construction is directly executable. To illustrate how small the realized matrices are in practice---even in the trace-zero, non-field, and non-PID regimes that stood open for thirty-five years---we instantiated Lemma~\ref{lem:peel}, Proposition~\ref{prop:positivity}, Lemma~\ref{lem:bidiag}, and Proposition~\ref{prop:subdiv} on four trace-zero benchmark spectra, using in each case the smallest peeling order $N \in \{6, 8\}$ for which direct positivity of the coefficients $\alpha_n$ and $v_j, v_0$ succeeds (well below the uniform worst-case threshold $N \ge 10$ of Proposition~\ref{prop:positivity}). Every resulting scalar matrix $A \in M_D(\mathcal{R}_{\ge 0})$ was verified in exact, floating-point-free arithmetic over $\mathcal{R}$: entrywise nonnegativity in $\mathcal{R}_{\ge 0}$, exact Schur-complement identity $\det(I - tA) = q_\Lambda(t)$, exact power traces $\tr(A^n) = s_n(\Lambda)$ for $1 \le n \le 20$, and exact two-sided primitivity certification (verifying both that $A^{k_0}$ is entrywise strictly positive and exhibiting an explicit zero coordinate $(i_0, j_0)$ of $A^{k_0 - 1}$).
 
 \begin{figure}[htb]
   \centering
@@ -1183,15 +1185,28 @@ Theorem~\ref{thm:main} completes the Boyle--Handelman (1991) Spectral Conjecture
 
 \emph{Cyclic cokernels and the Generalized Spectral Conjecture.} In Lemma~\ref{lem:bidiag}, deleting the bottom row and first column of $I - B(t)$ leaves a lower-triangular $(R+1) \times (R+1)$ submatrix with determinant $(-1)^{R+1} t^{L - 1 + S_R}$, which is a unit in the Laurent polynomial ring $\mathcal{R}[t, t^{-1}]$. Combined with Proposition~\ref{prop:subdiv}(ii), our realizing matrix $A$ automatically has cyclic Laurent cokernel $\mathcal{R}[t, t^{-1}]/(q_\Lambda(t))$, meaning that over $\operatorname{Frac}(\mathcal{R})$ its nonsingular part is always nonderogatory. Extending these upper-bidiagonal peeling tools to non-unital subrings and to derogatory Jordan canonical forms for the Boyle--Handelman Generalized Spectral Conjectures \cite{BoyleHandelman1993,BoyleSchmieding2016,BoyleSchmieding2024} is developed in our companion article \cite{Goel2026BH2}.
 
-\emph{Sharp dependence on the spectral gap $G$.} Theorem~\ref{thm:size} achieves $D(\Lambda) = \widetilde{O}_\varepsilon\bigl(k^2/(M_+ G^2) + (k/G)^{2+\varepsilon}\bigr)$ for every $\varepsilon > 0$, matching the JLL $\Omega(M_+^{-1})$ lower bound to exact exponent~$1$. On the other hand, our peeling length $N \asymp G^{-1}\ln(k/G)$ enters quadratically through the cycle-peeling degree sum $S_R$ (while the denominator degree $2N$ enters linearly), and Boyle and Schmieding's compactness argument \cite[Proposition~4.12.13]{BoyleSchmieding2024} shows that $D(\Lambda)$ must diverge as $G \to 0$ even when $M_+$ is bounded below. Motivated by this quadratic barrier in $N$ and by the fact that the JLL lower bound scales linearly in $M_+^{-1}$, we suspect that the additional $(k/G)^{\varepsilon}$ loss in Theorem~\ref{thm:size} can be removed and the mixed term sharpened toward linear dependence in $k/(M_+ G)$.
-
-\begin{conjecture}[Sharp spectral-gap exponent]
-\label{conj:gap}
-There exists an absolute constant $C > 0$ such that every tuple $\Lambda = (\lambda_1, \dots, \lambda_k)$ ($k \ge 2$) satisfying Conditions~(1)--(3) over a dense unital subring $\mathcal{R} \subset \mathbb{R}$ admits a primitive realization over $\mathcal{R}_{\ge 0}$ of dimension
+\emph{Sharp dependence on $(k, M_+, G)$ and refutation of the earlier Conjecture~6.1.} Theorem~\ref{thm:size} achieves $D(\Lambda) = \widetilde{O}_\varepsilon\bigl(k^2/(M_+ G^2) + (k/G)^{2+\varepsilon}\bigr)$ for every $\varepsilon > 0$, matching the JLL $\Omega(M_+^{-1})$ lower bound to exact exponent~$1$. Earlier versions (v1--v4) of this paper conjectured (\emph{Conjecture~6.1}) that the mixed term $k^2/(M_+ G^2)$ could be tightened to linear dependence in $k$, namely $D(\Lambda) \le C\bigl(k/(M_+ G) + k^2/G^2\bigr)\operatorname{polylog}(k/G)$. Eriksson \cite[Theorem~1.1]{Eriksson2026} refuted that conjecture unconditionally: for any integer $m \ge 4$, rational $r \in (0, 1)$ with $mr^2 \ge 2$ (fixed spectral gap $G = 1 - r$), and rational $b > 0$ with $0 < \varepsilon := 1 + mr^2 - 2mb^2 < 1$, the rational cancellation family
 \[
-  D(\Lambda) \;\le\; C \left(\frac{k}{M_+(\Lambda)\, G} + \frac{k^2}{G^2}\right) \operatorname{polylog}\!\left(\frac{k}{G}\right).
+  \Lambda_{m,b} \;=\; \bigl(1,\, r^m,\, (ib)^m,\, (-ib)^m\bigr) \qquad (k = 3m + 1)
 \]
-\end{conjecture}
+obeys $2b^6 < r^6$ and $s_n(\Lambda_{m,b}) > 1$ for every $n \ge 3$, pinning $M_+(\Lambda_{m,b}) = s_2(\Lambda_{m,b}) = \varepsilon$ while keeping $s_1(\Lambda_{m,b}) = 1 + mr = \Theta(k)$. The JLL inequality $D \cdot s_2 \ge s_1^2$ therefore forces
+\[
+  D(\Lambda_{m,b}) \;\ge\; \frac{(1 + mr)^2}{M_+(\Lambda_{m,b})} \;=\; \Omega\!\left(\frac{k^2}{M_+(\Lambda_{m,b})}\right),
+\]
+which exceeds the earlier conjectured bound by $\Omega\bigl(k/\operatorname{polylog}(k)\bigr) \to \infty$ (for $r = 3/4$ and $\varepsilon \le k^{-3}$). Thus Eriksson's theorem establishes that the quadratic numerator $k^2/M_+$ in Theorem~\ref{thm:size} is sharp and cannot be reduced to $o(k^2/M_+)$.
+
+In the same work, Eriksson \cite[Theorem~1.2]{Eriksson2026} quantifies Boyle and Schmieding's compactness divergence as $G \to 0$ at bounded trace floor \cite[Proposition~4.12.13]{BoyleSchmieding2024}: whereas $k = 3$ conjugate triples with $M_+ \ge 1$ force $\theta = O(G)$, the $k = 5$ phase-locked family $\Lambda_G^{(5)} = \bigl(1, 1 - G, 1 - G, (1 - G)e^{\pm i\theta}\bigr)$ with $\theta \asymp \sqrt{2G}$ maintains $s_n \ge 1$ for all $n \ge 1$ ($M_+ \ge 1$) yet drives $D(\Lambda_G^{(5)}) = \Omega(G^{-1/2})$ via the Dmitriev--Dynkin--Karpelevich boundary. Eriksson \cite[Theorem~1.3]{Eriksson2026} also applies our upper-bidiagonal cycle-peeling construction (Lemma~\ref{lem:bidiag} and Proposition~\ref{prop:subdiv}) to $\Lambda = (1, 3/4, \pm 3i/4)$ ($D(\Lambda) \ge 7$) to produce an explicit primitive $58 \times 58$ rational realization, illustrating how much smaller individual realizations from the construction can be than the worst-case universal bound of Theorem~\ref{thm:size} ($> 10^{13}$ at $k = 4$, $G = 1/4$, $M_+ = 7/16$).
+
+With the quadratic $k^2/M_+$ scaling now established as sharp by \cite{Eriksson2026}, the principal remaining quantitative problem is to pin down the sharp dependence on the spectral gap $G$:
+
+\begin{question}[Sharp spectral-gap exponents]
+\label{q:gap}
+For tuples $\Lambda = (\lambda_1, \dots, \lambda_k)$ ($k \ge 2$) satisfying Conditions~(1)--(3) over a dense unital subring $\mathcal{R} \subset \mathbb{R}$, determine the optimal exponents $\beta, \gamma, \delta$ in a universal bound of the form
+\[
+  D(\Lambda) \;\le\; C \left(\frac{k^2}{M_+(\Lambda)\, G^{\beta}} + \frac{k^{\gamma}}{G^{\delta}}\right) \operatorname{polylog}\!\left(\frac{k}{G}\right).
+\]
+Theorem~\ref{thm:size} gives $\beta \le 2$ and $\gamma, \delta \le 2 + \varepsilon$ for every $\varepsilon > 0$, while Eriksson \cite{Eriksson2026} establishes the lower bounds $\Omega(k^2/M_+)$ (locking the $k^2/M_+$ factor) and $\Omega(G^{-1/2})$ at fixed $k = 5$ and $M_+ \ge 1$ (giving $\delta \ge 1/2$). In particular, it remains open whether the $(k/G)^\varepsilon$ loss in Theorem~\ref{thm:size} can be removed and whether $\beta$ can be reduced below~$2$.
+\end{question}
 
 \appendix
 \section{Elementary Renewal-Contraction Estimates}
@@ -1274,7 +1289,7 @@ Summing head and tail gives $|y_m - C_{\mathrm{main}}| < 35{,}000\, e^{-\frac{\e
 
 \vspace{-0.4em}
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+The author thanks Lluis Eriksson for correspondence. This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \vspace{-0.4em}
 \begin{thebibliography}{99}
@@ -1296,6 +1311,9 @@ M.~Boyle and S.~Schmieding, \emph{Strong shift equivalence and the generalized s
 
 \bibitem{BoyleSchmieding2024}
 M.~Boyle and S.~Schmieding, \emph{Symbolic dynamics and the stable algebra of matrices}, in \emph{Groups and Graphs, Designs and Dynamics} (R.~A.\ Bailey, P.~J.\ Cameron, and Y.~Wu, eds.), London Math.\ Soc.\ Lecture Note Ser.\ \textbf{491}, Cambridge Univ.\ Press, Cambridge, 2024, pp.~266--422. Preprint: \url{https://arxiv.org/abs/2006.01051}
+
+\bibitem{Eriksson2026}
+L.~Eriksson, \emph{Sharp spectral-gap barriers, conjecture falsification, and Birkhoff dimension jumps in the nonnegative inverse eigenvalue problem}, AIRR Research Records, Record ARR-2026-12YWQGRDNN8WEVSV (v2, December 27, 2026), \url{https://airr.science/papers/ARR-2026-12YWQGRDNN8WEVSV/}
 
 \bibitem{Goel2026BH2}
 D.~Goel, \emph{The Boyle--Handelman (1993) generalized spectral conjecture holds over subfields for repeated non-real and negative-real Jordan blocks}, companion preprint, December 2026.\\Hexagon: \url{https://hexagonmath.org/2612.00797}\\Zenodo: \url{https://doi.org/10.5281/zenodo.24970312}
